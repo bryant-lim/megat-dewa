@@ -46,7 +46,7 @@ function makeWorld(D,scene,U){
   {const poly=[[1669,-2421],[1624,-2460],[1567,-2415],[1541,-2445],[1446,-2395],[1544,-2296],[1639,-2368],[1624,-2387]],inP=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!==(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};W.inP=inP;W.paved=(x,z)=>x>1440&&x<1960&&z>-2460&&z<-2290&&W.yards.some(P=>inP(P,x,z));}
   smkPrep(W);
   W.keep=(x,z)=>{for(const k of[W.shelter,W.mill])if(k&&Math.hypot(x-k[0],z-k[1])<(k===W.mill?25:3.4))return true;return!!(W.smkCourt&&Math.hypot(x-W.smkCourt[0],z-W.smkCourt[1])<19)||W.wshopKeep(x,z)};
-  pmPrep(W);wbPrep(W);khPrep(W);W.RG=RG;brPrep(W,D);millPrep(W);placesPrep(W);
+  pmPrep(W);wbPrep(W);khPrep(W);cnyPrep(W);W.RG=RG;brPrep(W,D);millPrep(W);placesPrep(W);
   // ---- buildings index
   const BG=new Grid(50),BC=new Map(),ck=(x,z)=>Math.floor(x/CH)+','+Math.floor(z/CH),push=(m,k,v)=>{const a=m.get(k);a?a.push(v):m.set(k,[v])};
   for(const b of BL){BG.add(b.x,b.z,b);push(BC,ck(b.x,b.z),b)}

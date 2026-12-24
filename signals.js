@@ -39,8 +39,8 @@ function lampsChunk(W,key,grp){const L=SL.map&&SL.map.get(key);if(!L)return;for(
 // ---- the light the lamps throw. Seen from straight above, a small map around the rider holds how much light arrives (blue),
 // the way to the lamp (red, green) and the lamp's height (alpha). film.js lights every surface from it: road, walls, trees, cars.
 const LF={n:512,s:1.5,at:null,cnt:0,all:null,
-  // reach, spread and strength of each kind: tall steel, short, pole
-  K:[[36,10.5,1],[20,6.2,.62],[21,7,.42]],
+  // reach, spread and strength of each kind: tall steel, short, pole, festival lanterns, lanterns under a porch, a lit stage
+  K:[[36,10.5,1],[20,6.2,.62],[21,7,.42],[17,7,.70],[9,3.6,.42],[15,6.5,1]],
   spots(){const o=[];for(const l of SL.list){const f=l.big?2.88:1.16;o.push([l.x+Math.sin(l.a)*f,l.y+(l.big?8.97:5.52),l.z+Math.cos(l.a)*f,l.big?0:1])}for(const l of SL.poles)o.push([l.x+Math.cos(l.a)*1.9,l.y+6.95,l.z-Math.sin(l.a)*1.9,2]);return o.concat(SL.more)},
   tick(w,on,x,z,yaw){w.lfo.value.w=on?1:0;if(!on)return;const cnt=SL.list.length+SL.poles.length+SL.more.length;x-=Math.sin(yaw)*190;z-=Math.cos(yaw)*190;if(this.at&&cnt===this.cnt&&Math.hypot(x-this.at[0],z-this.at[1])<60)return;
     if(cnt!==this.cnt||!this.all){this.all=this.spots();this.cnt=cnt}const n=this.n,s=this.s,x0=Math.round(x/s-n/2)*s,z0=Math.round(z/s-n/2)*s;this.at=[x,z];
