@@ -36,7 +36,7 @@ The roads and most building positions come from real map data. The four traffic-
 | B | Bell |
 | N | Music on or off |
 
-The **Places** button opens a list of landmarks. Pick one to go there straight away.
+The **中文 / EN** button at the top switches language. The **Places** button opens a list of landmarks. Pick one to go there straight away.
 
 On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
 

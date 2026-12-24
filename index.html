@@ -69,7 +69,8 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 .act{border-radius:50%;width:68px;height:68px;padding:0;font-size:14px;line-height:1.1;touch-action:none}#be{right:calc(204px + env(safe-area-inset-right,0px));bottom:calc(18px + var(--b))}#wk{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(128px + var(--b));width:76px;height:76px}.foot #spr{right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--b));width:92px;height:92px}
 #spr{background:#12181ba6;color:#fff}}
 @media(pointer:coarse) and (max-height:430px){#drawer .note{display:none}#drawer header{padding-top:8px;padding-bottom:8px}#dl .go{min-height:46px}}
-@media(pointer:coarse) and (orientation:portrait){#tools{top:10px;max-width:calc(100% - 118px)}#where{top:112px;left:112px}#spd{top:160px}}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:760px){#spd{top:106px}}
+@media(pointer:coarse) and (orientation:portrait){#tools{top:10px;max-width:calc(100% - 118px)}#where{top:112px;left:112px}#spd{top:160px}#be{right:calc(124px + env(safe-area-inset-right,0px));bottom:calc(104px + var(--b))}}
 @media(max-height:560px){.lang{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#drawer,#fade{transition:none!important}}
 </style></head><body>
@@ -78,7 +79,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
  <div id="where"><b id="pl"></b><span id="rd"></span></div>
  <button id="mini" aria-label="Open the map"><canvas width="248" height="248"></canvas></button>
  <button id="pb" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 1a6.5 6.5 0 0 0-6.5 6.5C3.5 12.3 10 19 10 19s6.5-6.700 6.5-11.500A6.5 6.5 0 0 0 10 1zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Places</span><kbd>P</kbd></button>
- <div id="tools"><span id="fnd"></span><span id="gd"></span><button id="vw"><span>View</span><kbd>V</kbd></button><button id="li" aria-pressed="false"><span>Light</span><kbd>L</kbd></button><button id="au" class="bk" aria-pressed="false"><span>Auto ride</span><kbd>R</kbd></button><button id="mu" aria-pressed="false"><span>Music</span><kbd>N</kbd></button><button id="mb"><span>Map</span><kbd>M</kbd></button><button id="st"><span>Menu</span></button></div>
+ <div id="tools"><span id="fnd"></span><span id="gd"></span><button id="vw"><span>View</span><kbd>V</kbd></button><button id="li" aria-pressed="false"><span>Light</span><kbd>L</kbd></button><button id="au" class="bk" aria-pressed="false"><span>Auto ride</span><kbd>R</kbd></button><button id="mu" aria-pressed="false"><span>Music</span><kbd>N</kbd></button><button id="mb"><span>Map</span><kbd>M</kbd></button><button id="lg" lang="zh" aria-label="切换到中文">中文</button><button id="st"><span>Menu</span></button></div>
  <div id="spd"><b id="kmh">0</b> <span id="ku">km/h</span><div id="dist"></div></div>
  <div id="msg" role="status"></div>
  <div id="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><em>Move</em></span><span><kbd>Mouse</kbd><em>Look</em></span><span><kbd>Shift</kbd><em id="ls">Sprint</em></span><span class="bk"><kbd>Space</kbd><em>Wheelie</em></span></div>
