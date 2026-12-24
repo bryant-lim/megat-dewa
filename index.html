@@ -118,6 +118,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 @media(pointer:coarse) and (orientation:portrait){#where{max-width:42vw;top:calc(62px + var(--t))}#spd{left:calc(16px + var(--sl));bottom:calc(154px + var(--b));transform:none}}
 @media(max-height:560px){.lang{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#drawer,#fade{transition:none!important}}
+#seth{user-select:none;-webkit-user-select:none;touch-action:manipulation}
 </style></head><body>
 <canvas id="view" aria-label="3D view from the bicycle"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -165,7 +166,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <button id="go" disabled>Loading map</button>
 <p class="note" id="gb" hidden></p><p class="note touch">Left thumb: move. Right thumb: buttons. Change mode any time in the menu.</p></div></section>
 <div id="scrim" hidden></div>
-<section id="set" class="card" hidden><header><h2>Settings</h2><button id="sx">Close</button></header><div class="body">
+<section id="set" class="card" hidden><header><h2 id="seth">Settings</h2><button id="sx">Close</button></header><div class="body">
 <fieldset data-k="mode" class="mode"><legend>Mode</legend><button data-v="ride"><svg class="i" aria-hidden="true"><use href="#i-bike"/></svg><span>Ride</span></button><button data-v="drive"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><span>Drive</span></button><button data-v="walk"><svg class="i" aria-hidden="true"><use href="#i-walk"/></svg><span>Walk</span></button></fieldset>
 <fieldset data-k="lang"><legend>Language</legend><button data-v="en">English</button><button data-v="zh">中文</button></fieldset>
 <fieldset data-k="gfx"><legend>Graphics</legend><button data-v="low">Low</button><button data-v="med">Medium</button><button data-v="high">High</button></fieldset>
@@ -174,7 +175,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <label>Go to<select id="to2"></select></label>
 <fieldset data-k="paddy"><legend>Paddy season</legend><button data-v="0">Flooded</button><button data-v="1">Green</button><button data-v="2">Golden</button></fieldset>
 <fieldset data-k="who"><legend>Gender</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
-<fieldset data-k="mus"><legend>Music</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset><fieldset data-k="src"><legend>Music source</legend><button data-v="melody">FM Live</button><button data-v="soft">Soft music</button></fieldset><fieldset data-k="snd"><legend>Sound effects</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset>
+<fieldset data-k="mus"><legend>Music</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset><fieldset data-k="src"><legend>Music source</legend><button data-v="melody">FM Live</button><button data-v="soft">Soft music</button><button data-v="cny">New Year songs</button></fieldset><fieldset data-k="snd"><legend>Sound effects</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset>
 <fieldset data-k="trn"><legend>Train passes every</legend><button data-v="r">3–5 min</button><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="0">Off</button></fieldset><p class="note" id="tn"></p><button id="tc" style="border:2px solid var(--line)">Call a train now</button>
 <fieldset data-k="lab"><legend>Place labels</legend><button data-v="1">Show</button><button data-v="0">Hide</button></fieldset></div></section>
 <div id="map" hidden><canvas></canvas><div class="bar"><p>Tap to ride from there</p><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="mx">Close</button></div>
@@ -193,7 +194,7 @@ st.addEventListener('change',e=>{const n=S.findIndex(s=>s[1]===e.target.value);i
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // photo textures first, then the game. A picture that fails is replaced by flat grey.
-window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','rider.js','folk.js','autos.js','beetle.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','signals.js','mok.js','train.js','crossing.js','music.js','radio.js','lifts.js','world.js','nav.js','game.js'];let n=0;
+window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','rider.js','folk.js','autos.js','beetle.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','signals.js','mok.js','train.js','crossing.js','cny.js','music.js','radio.js','lifts.js','world.js','nav.js','game.js'];let n=0;
 // fetch the code, the map and the rider alongside the photos, so they are ready when their turn comes
 const pre=(as,h)=>{const l=document.createElement('link');l.rel='preload';l.as=as;l.href=h;if(as==='fetch')l.crossOrigin='anonymous';document.head.appendChild(l)};F.forEach(f=>pre('script',f));pre('fetch','world.json');
 let who='guy';try{who=JSON.parse(localStorage.getItem('mdbike')||'{}').cfg.who||who}catch(e){}pre('fetch',`rider-${who==='girl'?'girl':'guy'}.json`);

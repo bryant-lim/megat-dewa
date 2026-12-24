@@ -49,7 +49,9 @@ Self Ride and Self Drive show their plan as a blue path on the road. With a dest
 
 A train passes at a random time, 3 to 5 minutes after the last one. A banner appears 30 seconds before, with a button that takes you to the railway crossing to watch. Under **Menu** you can choose every 5 or 10 minutes instead, turn trains off, or call one straight away (key **T**). The times are the game's own, not the KTM timetable. At the crossing the lights flash, a bell rings and the barriers come down until the train has passed.
 
-The ride plays live radio by default (Melody FM). It uses the station's own stream and mobile data, and is not affiliated with this project. Under **Menu**, Music source switches to soft music that needs no data.
+During Lunar New Year (5 to 20 February 2027) the village is dressed with lanterns, the yard of Keng Heng Beow has three giant dragon joss sticks, the red hall opposite is lit up, relatives and children gather in front of Ah Gong House, visitors pray and stroll at the temple, there is a barbecue in front of Hui Car Paint Workshop, and the ride opens with festive songs: 拜新年, 新年好 and 茉莉花, all traditional tunes played live by the browser. The rider wears a red silk jacket, and the Beetle gets red paper-cuts, a silk ball, small lanterns, and mandarin oranges on the dashboard.
+
+Live radio (Melody FM) is under **Menu > Music source**. It uses the station's own stream and mobile data, and is not affiliated with this project. Soft music and New Year songs need no data.
 
 ## Run it yourself
 
@@ -84,6 +86,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `beetle.js` | The car you can drive, and its engine sound |
 | `folk.js`, `folk.json` | Villagers |
 | `signals.js` | Traffic lights and street lamps |
+| `cny.js` | Lunar New Year: lanterns, dragon joss sticks, family and visitors, the decorated car, songs |
 | `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
 | `train.js` | The old diesel train and its sounds |
 | `crossing.js` | Barriers, lights and bell at the railway crossing |
