@@ -16,7 +16,7 @@ function brPrep(W,D){const N=W.N;BR.pts.forEach(p=>{let d=9,k=-1;for(let i=0;i<N
   const BL=W.buildings;for(const p of[[1292.6,1093.4],[1315.6,1092.2]])offB(nearestB(BL,...p));
   const f=(u,v,w,d)=>{const p=OH.at(u,v);solid(BL,p[0],p[1],w,d,OH.fz,-OH.fx)};f(0,.5,36.8,29);f(-16.6,17,2,4.6);f(-10.8,16.4,2.2,4.4);f(-7.6,17.2,4.4,1.5);
   const k=W.keep,q=PM.inside,near=(x,z)=>x>1225&&x<1747&&z>925&&z<1175;BR.oh=(x,z)=>{const[u,v]=OH.to(x,z);return u>-36&&u<25&&v>-16&&v<27};
-  const RL=[];for(const l of D.rail)for(let i=2;i<l.length;i+=2)RL.push(mkSeg(l[i-2]/10,l[i-1]/10,l[i]/10,l[i+1]/10,{}));W.rl=RL;const rail=(x,z,d)=>RL.some(s=>segD(x,z,s).d<d);
+  const RL=[];for(const l of D.rail)for(let i=2;i<l.length;i+=2)RL.push(mkSeg(l[i-2]/10,l[i-1]/10,l[i]/10,l[i+1]/10,{}));W.rl=RL;for(const s of RL){s.x0=Math.min(s.ax,s.ax+s.dx);s.x1=Math.max(s.ax,s.ax+s.dx);s.z0=Math.min(s.az,s.az+s.dz);s.z1=Math.max(s.az,s.az+s.dz)}const rail=(x,z,d)=>{for(const s of RL)if(x>s.x0-d&&x<s.x1+d&&z>s.z0-d&&z<s.z1+d&&segD(x,z,s).d<d)return true;return false};
   W.keep=(x,z)=>{if(k(x,z)||rail(x,z,8.5))return true;if(!near(x,z))return false;if(BR.oh(x,z))return true;const b=BR.at(x,z);return b.d<8&&b.m>0&&b.m<BR.L};
   W.farkeep=(x,z)=>{if(rail(x,z,12))return true;const b=near(x,z)&&BR.at(x,z);return b&&(b.d<16||BR.oh(x,z))};
   PM.inside=(x,z)=>q(x,z)||near(x,z)&&(BR.at(x,z).d<6.2||BR.oh(x,z))}

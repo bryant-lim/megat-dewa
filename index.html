@@ -80,8 +80,11 @@ label{display:grid;gap:4px;font-size:15px}.note{font-size:14px;margin:0;color:#4
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // photo textures first, then the game. A picture that fails is replaced by flat grey.
-window.IMG={};(async()=>{const go=document.getElementById('go'),L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','walls_n','leaf','rice','env'];let n=0;
-await Promise.all(L.map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;n++;go.textContent=`Loading photos, ${n} of ${L.length}`;r()};i.onerror=()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.fillStyle=/_n$/.test(k)?'#8080ff':'#888';g.fillRect(0,0,8,8);IMG[k]=c;console.warn('photo missing',k);r()};i.src='tex/'+k+'.webp'})));
-for(const f of['film.js','models.js','rider.js','autos.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','world.js','game.js'])await new Promise((r,x)=>{const e=document.createElement('script');e.src=f;e.onload=r;e.onerror=x;document.body.appendChild(e)})})().catch(e=>{console.error(e);document.getElementById('go').textContent='The game did not load. Reload to try again.'});
+window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','rider.js','autos.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','world.js','game.js'];let n=0;
+// fetch the code, the map and the rider alongside the photos, so they are ready when their turn comes
+const pre=(as,h)=>{const l=document.createElement('link');l.rel='preload';l.as=as;l.href=h;if(as==='fetch')l.crossOrigin='anonymous';document.head.appendChild(l)};F.forEach(f=>pre('script',f));pre('fetch','world.json');
+let who='guy';try{who=JSON.parse(localStorage.getItem('mdbike')||'{}').cfg.who||who}catch(e){}pre('fetch',`rider-${who==='girl'?'girl':'guy'}.json`);
+await Promise.all(L.map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;n++;go.textContent=`Loading photos, ${n} of ${L.length}`;r()};i.onerror=()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.fillStyle=/_n$/.test(k)?'#8080ff':'#888';g.fillRect(0,0,8,8);IMG[k]=c;console.warn('photo missing',k);r()};i.src=(lite&&!/rice|env/.test(k)?'tex/m/':'tex/')+k+'.webp'})));
+await Promise.all(F.map(f=>new Promise((r,x)=>{const e=document.createElement('script');e.async=false;e.src=f;e.onload=r;e.onerror=x;document.body.appendChild(e)})))})().catch(e=>{console.error(e);document.getElementById('go').textContent='The game did not load. Reload to try again.'});
 </script>
 </body></html>
