@@ -1,26 +1,81 @@
-# megat-dewa
-Free roam in my hometown (Megat Dewa)
+# Megat Dewa by bicycle
 
-A 3D bicycle ride through Megat Dewa and Padang Sera, Kedah, in the browser. Plain HTML and JavaScript, with no build step.
+A tribute to my hometown, Megat Dewa in Kedah, Malaysia, where I lived about 30 years ago. I'm trying to bring it back to life, for the nostalgia: the kampung roads, the paddy fields, the school, the temples, and the old house.
 
-## Run it
-Serve this folder with any static web server and open `index.html`, for example:
+Get on the bicycle and ride around, right in your browser.
 
-    python3 -m http.server 8000
+![Riding past Tok Wan House, with the K106 railway bridge on the right](docs/tok-wan-house.jpg)
 
-Then go to http://localhost:8000. Opening the file directly will not work, because the page loads its map data over HTTP.
+**[Play it here](https://claude.ai/artifact/BkgP4ArXp9M7oQW4fbEZPV)**
+
+## Places to find
+
+- Tok Wan House, my old house and the starting point
+- The K106 bridge over the railway, with paddy fields on both sides
+- SJK(C) Pei Min and SMK Megat Dewa
+- Keng Heng Beow (庆兴庙) and Wat Boonyaram (วัดบุญญาราม) in Padang Sera
+- Masjid Jame' Assalam
+- The rice mill with the green silos
+- Hui Car Paint Workshop
+
+The roads and most building positions come from real map data. The buildings, vehicles and people are modelled by eye, so they are likenesses and not exact copies. Some details are guesses. If you know the place better, please correct them.
 
 ## Controls
-- W A S D or arrow keys to ride, mouse to look, Shift to sprint, Space for a wheelie
-- V view, R auto ride, B bell, M map
-- On a phone: hold it sideways and use the on-screen joystick and buttons
+
+| Key | Action |
+|---|---|
+| W A S D or arrow keys | Ride and brake |
+| Mouse | Look around |
+| Shift | Sprint |
+| Space | Wheelie |
+| V | First or third person |
+| R | Auto ride to your destination |
+| M | Map |
+| L | Bicycle light |
+| B | Bell |
+
+On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
+
+## Run it yourself
+
+There is nothing to build. Serve the folder with any web server:
+
+    git clone https://github.com/bryant-lim/megat-dewa
+    cd megat-dewa
+    python3 -m http.server 8000
+
+Then open http://localhost:8000. Opening `index.html` directly won't work, because the page loads its map data over HTTP. You need an internet connection for three.js and the font.
+
+## Contributing
+
+Feel free to contribute, especially if you grew up in Megat Dewa or Padang Sera. These all help:
+
+- Old photos, or memories of how a place used to look
+- Corrections to names, colours, signs or positions
+- Places that are missing
+- Bug reports, and how it runs on your phone
+- Code: open an issue or send a pull request
+
+Please share only photos you took or have permission to use, and avoid ones that show people who haven't agreed to it.
+
+### Where things are
+
+| File | What it holds |
+|---|---|
+| `game.js` | Riding, traffic, people, menus and sound |
+| `world.js`, `world.json`, `hills.json` | Terrain, roads, buildings and map data |
+| `rider.js`, `rider-guy.json`, `rider-girl.json` | The bicycle and riders |
+| `film.js` | Lighting, clouds and haze |
+| `models.js`, `autos.js` | Trees, people, cars and motorbikes |
+| `tokwan.js`, `bridge.js` | Tok Wan House and the K106 bridge |
+| `mill.js`, `places.js`, `landmarks.js` and the rest | Landmarks |
+| `tex/` | Surface textures |
 
 ## Credits
-- Map data: OpenStreetMap contributors (ODbL)
+
+- Map data: © OpenStreetMap contributors (ODbL)
 - Buildings and places: Overture Maps (Microsoft, Google, Meta)
 - Land cover: ESA WorldCover. Elevation: SRTM via Terrain Tiles
 - Surface photos: Poly Haven and ambientCG (CC0). Leaves: ez-tree (MIT)
-- Lighting methods follow the guides in code-frames/claude-3d-worlds (MIT)
-- Weather: Open-Meteo. 3D engine: three.js (MIT)
-
-Buildings and people are modelled by eye. They are likenesses, not exact copies.
+- Lighting methods follow the guides in [code-frames/claude-3d-worlds](https://github.com/code-frames/claude-3d-worlds) (MIT)
+- 3D engine: three.js (MIT). Weather: Open-Meteo
