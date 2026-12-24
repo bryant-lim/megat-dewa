@@ -1,8 +1,9 @@
 // Lunar New Year: lanterns at the house, the workshop, the school and the temples, three giant dragon joss sticks
 // in the yard of Keng Heng Beow, the red hall lit up opposite, family and visitors, red clothes for the two on the bench, and festive songs.
-// CNY.on is what this visitor sees. Set live to true to put it up for everyone; it comes down by itself after Chap Goh Meh.
-const CNY={live:false,on:false,end:Date.UTC(2027,1,20,16), // midnight in Malaysia at the end of 20 February 2027
-  season:()=>CNY.live&&Date.now()<CNY.end,
+// CNY.on is what this visitor sees. It goes up for everyone on Lunar New Year's Eve and comes down
+// after Chap Goh Meh, by the date on the visitor's own phone or computer, checked when the page opens.
+const CNY={on:false,start:Date.UTC(2027,1,4,16),end:Date.UTC(2027,1,20,16), // midnight in Malaysia as 5 February 2027 begins, and as 20 February 2027 ends
+  season:()=>Date.now()>=CNY.start&&Date.now()<CNY.end,
   bbq:[-6.9,5.8],table:[-10.4,2],sites:[],solids:[],lights:[],smoke:[],glow:[],folk:[],built:false,
   // where the joss sticks stand, in the temple's own frame, and the four tall poles that carry the lantern ropes over the yard
   joss:[-3.4,32.2],khP:[[-16.6,25],[8.2,23.2],[5.2,43.4],[-8.4,42.4]],
