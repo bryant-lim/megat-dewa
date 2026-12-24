@@ -131,17 +131,18 @@ function overtake(dt,f){const S=NAV.pts,v=Math.max(0,P.v);OT.rest-=dt;NAV.want=0
     if(OT.on)NAV.want=-2*k}
   if(car.round>T)NAV.want=car.rs*2*Math.min(1.9,(S?S[NAV.k].c.s.hw:2)*.46);const q=Math.min(2.4,.4+v*.35)*dt;NAV.sh+=clamp(NAV.want-NAV.sh,-q,q)}
 // the next turning, on a sign that floats over the road just right of the blue path
-const TAG={k:'',on:false,x:0,y:0,fresh:true,v:new V3(),set(w,a,b){const e=$('gd'),k=w+a+'|'+b;this.on=!!a;if(k===this.k)return;this.k=k;e.querySelector('path').setAttribute('d',w<0?'M18 20v-7a4 4 0 0 0-4-4H5M9.500 4.500 5 9l4.500 4.500':w>0?'M6 20v-7a4 4 0 0 1 4-4h9M14.500 4.500 19 9l-4.500 4.500':'M12 20V4M6.500 9.500 12 4l5.500 5.500');e.querySelector('b').textContent=a;e.querySelector('span').textContent=b;this.w=0},
+const dest=(a,b)=>{const e=$('ds'),k=a+'|'+b;if(e.k===k)return;e.k=k;e.hidden=!a;e.firstElementChild.nextElementSibling.textContent=a;e.lastElementChild.textContent=b||''};
+const TAG={k:'',on:false,x:0,y:0,fresh:true,v:new V3(),set(w,a){const e=$('gd'),k=w+a;this.on=!!a;if(k===this.k)return;this.k=k;e.querySelector('path').setAttribute('d',w<0?'M18 20v-7a4 4 0 0 0-4-4H5M9.500 4.500 5 9l4.500 4.500':w>0?'M6 20v-7a4 4 0 0 1 4-4h9M14.500 4.500 19 9l-4.500 4.500':'M12 20V4M6.500 9.500 12 4l5.500 5.500');e.querySelector('b').textContent=a;this.w=0},
   // follow the path on screen, clear of the buttons on both sides
   put(dt){const e=$('gd'),show=this.on&&riding&&NAV.pts&&NAV.M.visible;if(e.hidden===show)e.hidden=!show;if(!show){this.fresh=true;return}if(!this.w){this.w=e.offsetWidth;this.h=e.offsetHeight}const W2=innerWidth,H2=innerHeight,m=Math.min(view.tp?drive?11:6:drive?17:11,NAV.left()),p=NAV.p(m),h=view.tp?.1:.9,o=NAV.sh-(drive?.9:.45),v=this.v.set(p.x+p.dz*o,0,p.z-p.dx*o);v.y=W.segY(v.x,v.z,p.c.s)+h;v.applyMatrix4(cam.matrixWorldInverse.copy(cam.matrixWorld).invert());let x=W2*.5,y=H2*.4;if(v.z<-1){v.applyMatrix4(cam.projectionMatrix);x=(v.x*.5+.5)*W2+16;y=(.5-v.y*.5)*H2-this.h/2}
     const q=$('side').getBoundingClientRect(),R1=(q.width&&q.left>W2*.4?q.left:W2)-this.w-12;x=clamp(x,Math.min(W2*.3,R1),R1);y=clamp(y,Math.max(70,H2*.2),H2*.62);const k=this.fresh?1:1-Math.exp(-dt*9);this.fresh=false;this.x+=(x-this.x)*k;this.y+=(y-this.y)*k;e.style.transform=`translate(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px)`}};
 let jam=0;let gT=0;function guide(dt){const o=navO(),act=route||auto;
   if(act){if(!auto){if(!NAV.n||NAV.free)plan();NAV.track(P,o);NAV.sh=NAV.want=0}}else if(NAV.n)NAV.clear();
   NAV.draw(P,{show:!!act,car:drive,w:drive?1.5:foot?.42:.62,len:drive?34+Math.abs(P.v)*2.2:foot?22:30+Math.abs(P.v)*1.4,nose:drive?view.tp?2.1:2.6:foot?.5:1},T,dark);
-  gT-=dt;if(gT>0)return;gT=.15;const t=act&&NAV.n&&NAV.pts?NAV.turn():null,near=t&&t.m<600,tn=near?t.m<15?tr('now'):Math.round(t.m/10)*10+' m':'',way=near?t.a<0?-1:1:0;if(!route){if(!auto)TAG.set(0,'','');else if(NAV.sig&&!near)TAG.set(NAV.sig>0?-1:1,tr('next junction'),'');else TAG.set(way,tn||tr('Straight on'),'');return}
+  gT-=dt;if(gT>0)return;gT=.15;const t=act&&NAV.n&&NAV.pts?NAV.turn():null,near=t&&t.m<=150,tn=near?t.m<15?tr('now'):Math.round(t.m/10)*10+' m':'',way=near?t.a<0?-1:1:0;TAG.set(way,tn);if(!route){dest('');return}
   if(!NAV.pts||NAV.d>40){if(++route.off>14){route.off=0;NAV.clear();setRoute(route.name);return}}else route.off=0;const i=NAV.i;route.i=i;const left=Math.max(0,route.c[route.c.length-1]-(route.c[i]||0)-NAV.off());
   if(left<(drive?14:10)||NAV.last&&NAV.pts&&NAV.left()<(drive?12:8)){say(tr('You have arrived: {0}',tr(route.name)),5);if(auto){setAuto(false);car.park=drive}route=null;NAV.clear();cfg.to='';$('to').value=$('to2').value='';save();return}
-  const km=left>950?(left/1000).toFixed(1)+' km':Math.round(left/10)*10+' m';TAG.set(way,tn||km,tn?`${tr(route.name)} \u00b7 ${km}`:tr(route.name))}
+  const km=left>950?(left/1000).toFixed(1)+' km':Math.round(left/10)*10+' m';dest(tr(route.name),km)}
 function setAuto(v){if(v&&(foot||getoff)){say(tr('Get on the bicycle or in the car first'));return}auto=v;sgn=0;if(v||!route)NAV.clear();$('au').setAttribute('aria-pressed',v);if(v)say(route?tr(drive?'Auto drive: following the way to {0}':'Auto ride: following the way to {0}',tr(route.name)):tr(drive?'Auto drive on. Steer to choose a turning.':'Auto ride on. Steer to choose a turning.'))}
 
 // ---- traffic, train and egrets
