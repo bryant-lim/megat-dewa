@@ -51,6 +51,8 @@ A train passes at a random time, 3 to 5 minutes after the last one. A banner app
 
 During Lunar New Year (5 to 20 February 2027) the village is dressed with lanterns, the yard of Keng Heng Beow has three giant dragon joss sticks, the red hall opposite is lit up, relatives and children gather in front of Ah Gong House, visitors pray and stroll at the temple, there is a barbecue in front of Hui Car Paint Workshop, and the ride opens with festive songs: 拜新年, 新年好 and 茉莉花, all traditional tunes played live by the browser. The rider wears a red silk jacket, and the Beetle gets red paper-cuts, a silk ball, small lanterns, and mandarin oranges on the dashboard.
 
+At 00:00 on 1 January 2027, Malaysia time, fireworks go up wherever you are: a ten-second countdown, a three-minute show, then a few stray ones until 1 am. The view tilts up to the sky for the show. Press **View** to go back.
+
 Live radio (Melody FM) is under **Menu > Music source**. It uses the station's own stream and mobile data, and is not affiliated with this project. Soft music and New Year songs need no data.
 
 ## Run it yourself
@@ -87,6 +89,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `folk.js`, `folk.json` | Villagers |
 | `signals.js` | Traffic lights and street lamps |
 | `cny.js` | Lunar New Year: lanterns, dragon joss sticks, family and visitors, the decorated car, songs |
+| `fireworks.js` | New Year countdown and fireworks |
 | `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
 | `train.js` | The old diesel train and its sounds |
 | `crossing.js` | Barriers, lights and bell at the railway crossing |

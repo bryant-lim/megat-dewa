@@ -80,7 +80,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
     for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const k=j*(nx+1)+i,q=k+nx+1;ix.push(k,q,k+1,k+1,q,q+1)}
     const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));o.setIndex(ix);const t=new THREE.Mesh(o,gm);t.receiveShadow=true;scene.add(t)}
   // a skirt of plain beyond the mapped land
-  const far=new THREE.Mesh(new THREE.PlaneGeometry(60000,60000),new THREE.MeshPhongMaterial({color:0x46682a,specular:0}));far.rotation.x=-Math.PI/2;far.position.y=-1.5;scene.add(far);
+  const far=new THREE.Mesh(new THREE.PlaneGeometry(60000,60000,60,60),new THREE.MeshPhongMaterial({color:0x46682a,specular:0}));far.rotation.x=-Math.PI/2;far.position.y=-1.5;scene.add(far);
   // ---- ribbons for roads, verges, canals and rail
   const tiles=new Map(),TS=1000;
   const buf=(kind,x,z)=>{const k=kind+'|'+Math.floor(x/TS)+','+Math.floor(z/TS);let b=tiles.get(k);if(!b)tiles.set(k,b={kind,p:[],u:[],ix:[]});return b};
