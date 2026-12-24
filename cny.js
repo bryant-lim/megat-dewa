@@ -1,14 +1,19 @@
 // Lunar New Year: lanterns at the house, the workshop, the school and the temples, three giant dragon joss sticks
 // in the yard of Keng Heng Beow, the red hall lit up opposite, family and visitors, red clothes for the two on the bench, and festive songs. One switch in the menu
-// (CNY.on) takes all of it down again.
-const CNY={on:true,sites:[],solids:[],lights:[],smoke:[],glow:[],folk:[],built:false,
+// (CNY.on) takes all of it down again. It comes down by itself after Chap Goh Meh.
+const CNY={on:true,end:Date.UTC(2027,1,20,16), // midnight in Malaysia at the end of 20 February 2027
+  season:()=>Date.now()<CNY.end,
+  bbq:[-6.9,5.8],table:[-10.4,2],sites:[],solids:[],lights:[],smoke:[],glow:[],folk:[],built:false,
   // where the joss sticks stand, in the temple's own frame, and the four tall poles that carry the lantern ropes over the yard
   joss:[-3.4,32.2],khP:[[-16.6,25],[8.2,23.2],[5.2,43.4],[-8.4,42.4]],
   wbS:[15.5,22,28.5,35,42],pmZ:[34,42,50,58,66],
+  // the stone stools round the garden table (workshop.js)
+  stools:[0,1,2,3].map(i=>[-10.4+Math.cos(i*1.57+.5)*1.15,2+Math.sin(i*1.57+.5)*1.15]),
   // the two smaller temples: roof centre of the mapped building and the road sign in front
   small:[{x:-1902.5,z:-3637.2,sx:-1897.1,sz:-3623.8},{x:5466.7,z:-3190.3,sx:5473.5,sz:-3155.1}]};
 function cnyPrep(W){const BL=W.buildings,add=(p,w,d,fx,fz)=>{solid(BL,p[0],p[1],w,d,fz,-fx);const b=BL[BL.length-1];CNY.solids.push([b,w,d])};
   add(KH.at(...CNY.joss),4.3,1.3,KH.fx,KH.fz);for(const p of CNY.khP)add(KH.at(...p),.3,.3,KH.fx,KH.fz);
+  add(WSHOP.at(...CNY.bbq),1.6,.6,WSHOP.fx,WSHOP.fz);add(WSHOP.at(...CNY.table),1.3,1.3,WSHOP.fx,WSHOP.fz);add(WSHOP.at(-5.2,5.9),.7,.45,WSHOP.fx,WSHOP.fz);
   for(const s of CNY.wbS)for(const u of[-3.9,3.9])add(WB.at(u,s),.25,.25,WB.fx,WB.fz);for(const z of CNY.pmZ)add(PM.at(16.2,z),.25,.25,PM.fx,PM.fz);
   for(const t of CNY.small){const b=nearestB(BL.filter(b=>b.k!==9),t.x,t.z);t.b=b;t.F={x:b.x,z:b.z,fx:-b.s,fz:b.c}}}
 // the lane across the temple yard is closed to cars while people are about
@@ -84,7 +89,24 @@ function cnyBuild(W,scene){const K=W.km,{flat,glossy,plas}=K,gd=[.88,.62,.15],rd
     const cf='"KaiTi","STKaiti","Kaiti SC","BiauKai","DFKai-SB",'+CJK,pap=(w,h,W2,H2,x,y,f)=>{const q=K.pic(w,h,W2,H2,(g,a,b)=>{g.fillStyle='#c01420';g.fillRect(0,0,a,b);grain(g,a,b,.18);g.strokeStyle='#e2ad3c';g.lineWidth=5;g.strokeRect(6,6,a-12,b-12);g.fillStyle='#f0c050';g.textAlign='center';g.textBaseline='middle';f(g,a,b)});q.position.set(x,y,12.47);S.G.add(q)},col=s=>(g,a,b)=>{g.font=`700 ${a*.66}px ${cf}`;[...s].forEach((c,i)=>g.fillText(c,a/2,b*(i+.62)/(s.length+.24)))};
     pap(112,680,.34,2.06,X+5.02,1.42,col('春满乾坤福满门'));pap(112,680,.34,2.06,X+6.76,1.42,col('天增岁月人增寿'));pap(460,112,1.36,.33,X+5.89,2.78,(g,a,b)=>{g.font=`700 82px ${cf}`;[...'四季平安'].forEach((c,i)=>g.fillText(c,a*(i+.5)/4,b/2+4))});S.done()}
   // Hui workshop: along the tiled awning, then out to the two yard trees
-  {const S=site(WSHOP,gy(WSHOP),800);S.rope([-6.9,3.30,1.06],[7.3,3.30,1.06],15,.03,.19);S.rope([-6.6,3.35,1.1],[-6.9,4.6,15.6],9,.55,.21,.8);S.rope([7,3.35,1.1],[9.8,4.6,16.4],9,.55,.21,.8);S.rope([-6.9,4.7,15.6],[9.8,4.7,16.4],11,.8,.23,.8);for(const p of[[-4,2.8,1.4],[4,2.8,1.4],[-6.8,3.6,9],[8.4,3.6,9],[1.5,3.6,16]])S.light(...p);S.done()}
+  {const S=site(WSHOP,gy(WSHOP),800);S.rope([-6.9,3.30,1.06],[7.3,3.30,1.06],15,.03,.19);S.rope([-6.6,3.35,1.1],[-6.9,4.6,15.6],9,.55,.21,.8);S.rope([7,3.35,1.1],[9.8,4.6,16.4],9,.55,.21,.8);S.rope([-6.9,4.7,15.6],[9.8,4.7,16.4],11,.8,.23,.8);for(const p of[[-4,2.8,1.4],[4,2.8,1.4],[-6.8,3.6,9],[8.4,3.6,9],[1.5,3.6,16]])S.light(...p);
+    // barbecue in front of the red shrine: charcoal trough on legs, wings and satay, food on the round stone table, an ice box
+    {const k=S.k,y0=0,[X,Z]=CNY.bbq,[U,V]=CNY.table,bk=[.09,.09,.10],st=[.55,.56,.57],r=rng(77),cy=(x,y,z,a,b,h,c,n)=>k.add(plas,new THREE.CylinderGeometry(a,b,h,n||14),M4(x,y0+y+h/2,z),c);
+      k.b(flat,X,y0+.62,Z,1.5,.03,.44,bk);for(const s of[-1,1]){k.b(flat,X,y0+.62,Z+s*.22,1.5,.20,.025,bk);k.b(flat,X+s*.74,y0+.62,Z,.025,.20,.44,bk);for(const e of[-1,1])k.beam(flat,[X+s*.66,y0+.64,Z+e*.18],[X+s*.74,y0,Z+e*.26],.03,.03,st);k.b(flat,X+s*.81,y0+.74,Z,.10,.025,.22,st)}
+      const E=new Kit();for(let i=0;i<64;i++){const x=X-.68+r()*1.36,z=Z-.18+r()*.36;k.add(flat,new THREE.DodecahedronGeometry(.035+r()*.02,0),M4(x,y0+.68,z,r()*3,r()*3,0),r()<.4?[.42,.40,.38]:[.07,.06,.06])}
+      const co=new THREE.Mesh(new THREE.PlaneGeometry(1.42,.38),new THREE.MeshBasicMaterial({color:0xff5a18}));CNY.coal=co.material;co.rotation.x=-Math.PI/2;co.position.set(X,y0+.672,Z);S.G.add(co);
+      for(let i=0;i<=22;i++)k.b(flat,X-.71+i*1.42/22,y0+.80,Z,.006,.006,.44,st);for(const s of[-1,0,1])k.b(flat,X,y0+.796,Z+s*.18,1.46,.008,.01,st);
+      for(let i=0;i<11;i++){const x=X-.62+(i%6)*.115,z=Z+(i<6?-.10:.09),a=r()*.7-.35,c=[.52+r()*.16,.22+r()*.07,.06];k.add(CNY.orn,new THREE.SphereGeometry(1,9,7),M4(x,y0+.83,z,0,a,0,.045,.022,.030),c);k.add(CNY.orn,new THREE.SphereGeometry(1,9,7),M4(x+.035,y0+.83,z+.035,0,a+.9,0,.040,.018,.020),c)}
+      for(let i=0;i<11;i++){const x=X+.10+i*.052;k.b(flat,x,y0+.812,Z+.02,.004,.004,.42,[.78,.62,.38]);for(let j=0;j<4;j++)k.add(CNY.orn,new THREE.SphereGeometry(1,7,5),M4(x,y0+.822,Z-.13+j*.052,0,0,0,.015,.013,.028),[.58+r()*.1,.30,.08])}
+      // round table: plates of food, cups, big bottles, mandarin oranges
+      const wh=[.90,.89,.85];for(const[x,z,c,n]of[[-.42,-.12,[.56,.25,.07],7],[.02,.38,[.78,.60,.22],9],[.40,.10,[.56,.25,.07],7],[.10,-.40,[.30,.50,.16],8]]){cy(U+x,.84,V+z,.15,.11,.022,wh,18);for(let i=0;i<n;i++){const a=i*2.4,q=.025*Math.sqrt(i)*1.4;k.add(CNY.orn,new THREE.SphereGeometry(1,7,5),M4(U+x+Math.cos(a)*q,y0+.875+(i<2?.018:0),V+z+Math.sin(a)*q,0,a,0,.036,.02,.024),c.map(v=>v*(.85+r()*.3)))}}
+      for(let i=0;i<6;i++)cy(U+Math.cos(i*1.05+.25)*.61,.84,V+Math.sin(i*1.05+.25)*.61,.034,.027,.095,i%3?[.85,.16,.14]:wh,12);for(const[x,c]of[[-.14,[.72,.30,.05]],[-.03,[.10,.42,.16]]]){cy(U+x,.84,V-.1,.045,.045,.20,c);cy(U+x,1.04,V-.1,.016,.045,.06,c);cy(U+x,1.10,V-.1,.018,.018,.025,[.85,.12,.10])}
+      cy(U-.12,.84,V+.10,.12,.08,.04,[.70,.08,.08],18);for(let i=0;i<7;i++)k.add(CNY.orn,new THREE.SphereGeometry(.04,10,8),M4(U-.12+(i<6?Math.cos(i*1.05)*.062:0),y0+(i<6?.90:.96),V+.10+(i<6?Math.sin(i*1.05)*.062:0)),[.96,.48,.05]);
+      // ice box, sack of charcoal
+      k.b(plas,X+1.7,y0,Z+.1,.66,.36,.40,[.12,.30,.62]);k.b(plas,X+1.7,y0+.36,Z+.1,.69,.07,.43,wh);k.b(flat,X-1.25,y0,Z-.1,.34,.44,.24,[.36,.28,.19]);k.b(flat,X-1.25,y0+.44,Z-.1,.26,.05,.10,[.30,.23,.15]);
+      S.rope([-6.7,3.3,1.1],[-8.6,3.25,7.2],6,.22,.19,.8);S.light(X,3.1,Z+.6,3);S.light(U,2.9,V,4);
+      const w=WSHOP.at(X,Z);CNY.smoke.push(...cnySmoke(scene,w[0],gy(WSHOP)+y0+.85,w[1],5,.55))}
+    S.done()}
   // Wat Boonyaram: under the gate arch, then an avenue of lanterns over the drive
   {const F={x:WB.x,z:WB.z,fx:WB.fx,fz:WB.fz,wb:1},S=site(F,gy(WB),1000),A=CNY.wbS;S.rope([-3.3,4.62,-10.2],[3.3,4.62,-10.2],5,.02,.23);A.forEach((s,i)=>{for(const x of[-3.9,3.9]){S.pole(x,-s,5.2);if(i)S.rope([x,5.1,-A[i-1]],[x,5.1,-s],4,.35,.20)}S.rope([-3.9,5.1,-s],[3.9,5.1,-s],5,.42,.24,.8);S.light(0,4.4,-s)});S.light(0,4.2,-9);S.done()}
   // SJK(C) Pei Min: the gate, the drive and the front of the main block
@@ -97,7 +119,7 @@ function cnyBuild(W,scene){const K=W.km,{flat,glossy,plas}=K,gd=[.88,.62,.15],rd
   cnySet(W,CNY.on)}
 
 // ---- smoke: a few soft puffs per stick that rise, widen and drift
-let smokeT=null;function cnySmoke(scene,x,y,z,n){smokeT=smokeT||canvasTex(64,64,(g,w,h)=>{const d=g.createRadialGradient(32,32,2,32,32,31);d.addColorStop(0,'rgba(255,255,255,.85)');d.addColorStop(.5,'rgba(255,255,255,.32)');d.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=d;g.fillRect(0,0,w,h)});const o=[];for(let i=0;i<(LITE?6:9);i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeT,transparent:true,depthWrite:false,opacity:0}));s.visible=false;s.u={x,y,z,p:i/(LITE?6:9),n:n*2.1+i};scene.add(s);o.push(s)}return o}
+let smokeT=null;function cnySmoke(scene,x,y,z,n,k){smokeT=smokeT||canvasTex(64,64,(g,w,h)=>{const d=g.createRadialGradient(32,32,2,32,32,31);d.addColorStop(0,'rgba(255,255,255,.85)');d.addColorStop(.5,'rgba(255,255,255,.32)');d.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=d;g.fillRect(0,0,w,h)});const o=[];for(let i=0;i<(LITE?6:9);i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeT,transparent:true,depthWrite:false,opacity:0}));s.visible=false;s.u={x,y,z,k:k||1,p:i/(LITE?6:9),n:n*2.1+i};scene.add(s);o.push(s)}return o}
 // ---- people who come for the festival: the family in front of Ah Gong House and visitors at Keng Heng Beow.
 // Places are in the frame of the house or temple; f is what they look at. Most wanted first, small phones get fewer.
 const POSE={
@@ -109,12 +131,24 @@ const POSE={
   look:(B,t)=>{B[3].rotation.set(.42,.12*Math.sin(t*.4),0);B[2].rotation.x=.06},
   point:(B,t)=>{B[4].rotation.set(1.95+.04*Math.sin(t*1.3),0,.10);B[5].rotation.set(.12,0,0);B[3].rotation.set(.36,0,0)},
   lean:(B,t)=>{B[1].rotation.x=-.10;for(const[i,s]of[[4,1],[8,-1]]){B[i].rotation.set(.50,0,s*.18);B[i+1].rotation.set(.70,0,-s*.2)}B[3].rotation.set(-.08,.3*Math.sin(t*.35),0)}};
+Object.assign(POSE,{
+  sit:(B,t)=>{B[0].position.y=-.43;for(const[i,s]of[[4,1],[8,-1]]){B[i+2].rotation.set(1.50,0,s*.10);B[i+3].rotation.x=-1.46;B[i].rotation.set(.48,0,-s*.04);B[i+1].rotation.set(.95,0,-s*.25)}B[1].rotation.x=-.07;B[3].rotation.set(-.05+.05*Math.sin(t*1.9),.35*Math.sin(t*.45),0)},
+  eat:(B,t)=>{POSE.sit(B,t);const q=Math.max(0,Math.sin(t*.9));B[4].rotation.set(.50+.25*q,0,-.06);B[5].rotation.set(1.05+1.0*q,0,-.38)},
+  grill:(B,t)=>{const q=Math.sin(t*1.5);B[1].rotation.x=-.10;B[3].rotation.set(-.34,.12*Math.sin(t*.5),0);B[4].rotation.set(.62+.05*q,.12*Math.sin(t*.6),-.02);B[5].rotation.set(.62+.12*q,0,-.10);B[8].rotation.set(.12,0,-.18);B[9].rotation.set(.75,0,.5)},
+  fan:(B,t)=>{B[1].rotation.x=-.12;B[3].rotation.set(-.30,0,0);B[4].rotation.set(.50,0,.05);B[5].rotation.set(.62+.26*Math.sin(t*9),0,-.2)}});
 const CR=[0xc3141f,0xa80f2a,0xd8323a,0xb3202c,0x9c1226],PEOPLE=[
   // family: red packets by the bench, children chasing each other, relatives chatting, somebody waving at the road
   {F:'OH',k:'w',top:CR[0],bot:0x2a2226,at:[-12.55,14.35],f:[-13.35,14.75],pose:'give',prop:'packet'},{F:'OH',k:'s',top:CR[2],bot:0x23304a,kid:.66,at:[-13.45,14.85],f:[-12.55,14.35],pose:'take'},
   {F:'OH',k:'s',top:0xe0a526,bot:0xa3182a,kid:.60,run:[-15.4,20.35,1.6,.62,0]},{F:'OH',k:'w',top:0xb8385a,bot:0x9c1a30,kid:.70,run:[-15.4,20.35,1.6,.62,2.1]},
   {F:'OH',k:'m',top:CR[1],bot:0x2b3440,at:[-12.95,18.7],f:[-12.1,19.5],pose:'talk'},{F:'OH',k:'m',top:0xe9e2d2,bot:0x3a342c,old:1,at:[-12.0,19.65],f:[-12.9,18.8]},{F:'OH',k:'w',top:0xd98a2b,bot:0x5a1622,at:[-13.0,19.85],f:[-12.4,19.1],prop:'bag'},
   {F:'OH',k:'w',top:CR[3],bot:0xc8b89a,at:[-9.3,20.2],f:[-6,30],pose:'wave'},{F:'OH',k:'s',top:CR[4],bot:0x6d6250,at:[-8.55,20.45],f:[-5.5,30]},{F:'OH',k:'w',top:0xf0c23a,bot:0xc3141f,kid:.52,at:[-9.75,20.75],f:[-7,30]},
+  // workshop: the barbecue by the round table and the shrine, then a chat in the yard, children running round, somebody waving at the road
+  {F:'WS',k:'m',top:CR[1],bot:0x2b3440,at:[-6.95,5.1],f:[-6.9,6.0],pose:'grill',prop:'tongs'},{F:'WS',k:'s',top:0xe0a526,bot:0x5a5e4e,at:[-7.85,5.15],f:[-7.5,6.0],pose:'fan',prop:'fan'},
+  {F:'WS',k:'m',top:CR[2],bot:0x33425c,sit:0,f:[-10.4,2],pose:'eat',prop:'satay'},{F:'WS',k:'w',top:CR[0],bot:0x2a2226,sit:1,f:[-10.4,2],pose:'sit'},{F:'WS',k:'s',top:0xf0c23a,bot:0xa3182a,kid:.64,at:[-7.45,6.75],f:[-7.2,5.8]},
+  {F:'WS',k:'w',top:0xd98a2b,bot:0x5a1622,sit:2,f:[-10.4,2],pose:'eat',prop:'satay'},{F:'WS',k:'m',top:CR[3],bot:0x4a4338,at:[3.3,6.3],f:[4.2,7.0],pose:'talk'},{F:'WS',k:'m',top:0xe9e2d2,bot:0x3a342c,old:1,at:[4.3,7.1],f:[3.3,6.3]},
+  {F:'WS',k:'s',top:CR[0],bot:0x23304a,kid:.62,run:[3.6,11.6,2.5,1.4,0]},{F:'WS',k:'w',top:0xb8385a,bot:0x9c1a30,kid:.68,run:[3.6,11.6,2.5,1.4,2.3]},{F:'WS',k:'m',top:0x8c1a22,bot:0x26292d,sit:3,f:[-10.4,2],pose:'sit'},
+  {F:'WS',k:'m',top:CR[4],bot:0x6d6250,at:[-6.2,6.9],f:[-6.8,5.6],pose:'talk',prop:'cup'},{F:'WS',k:'w',top:CR[4],bot:0xb9a88a,at:[-5.35,7.3],f:[-6.2,6.7],prop:'cup'},
+  {F:'WS',k:'w',top:CR[2],bot:0x2a2226,at:[3.15,7.45],f:[4.2,7.0],prop:'bag'},{F:'WS',k:'w',top:CR[1],bot:0xc8b89a,at:[-3.4,13.2],f:[1,32],pose:'wave'},{F:'WS',k:'m',top:CR[0],bot:0x2b3440,at:[-4.3,13.5],f:[0,32]},
   // temple: joss sticks at the drum and at the altar, families looking up at the dragons, strollers, a few upstairs in the hall
   {F:'KH',k:'m',top:CR[0],bot:0x2b3440,at:[-3.9,36.0],f:[-3.5,32.2],pose:'pray',prop:'joss'},{F:'KH',k:'w',top:CR[2],bot:0x2a2226,at:[-2.7,36.2],f:[-3.2,32.2],pose:'pray',prop:'joss'},
   {F:'KH',k:'m',top:0xe9e2d2,bot:0x3a342c,at:[.9,35.0],f:[-2.6,32.2],pose:'point'},{F:'KH',k:'w',top:CR[1],bot:0xb9a88a,at:[1.75,34.5],f:[-2.6,32.2],pose:'look'},{F:'KH',k:'s',top:0xe0a526,bot:0x7e1420,kid:.62,at:[.35,35.6],f:[-3,32.2],pose:'look'},
@@ -127,19 +161,23 @@ const CR=[0xc3141f,0xa80f2a,0xd8323a,0xb3202c,0x9c1226],PEOPLE=[
 function cnyProp(g,kind){const B=g.bones,box=(w,h,d,c)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c})),on=(i,o,x,y,z)=>{const w=g.wrist[i];o.position.set(w[0]+x,w[1]+y,w[2]+z);B[i?9:5].add(o);return o};
   if(kind==='packet'){on(0,box(.085,.16,.008,0xc8101c),-.03,-.13,-.02).rotation.x=-1.2}
   else if(kind==='bag'){on(0,box(.24,.28,.11,0xc4182a),.02,-.36,0);on(0,box(.12,.13,.005,0xe8b440),.02,-.36,-.058);on(0,box(.10,.16,.008,0x7a0f18),.02,-.15,0)}
+  else if(kind==='tongs')for(const s of[-1,1])on(0,box(.012,.30,.006,0xb9bcc0),-.03+s*.014,-.21,-.02).rotation.z=s*.04;
+  else if(kind==='fan'){on(0,box(.26,.24,.006,0xd9b36a),-.02,-.22,-.02);on(0,box(.018,.14,.012,0x7a4a22),-.02,-.09,-.02)}
+  else if(kind==='cup'){const o=new THREE.Mesh(new THREE.CylinderGeometry(.036,.028,.10,12),new THREE.MeshLambertMaterial({color:0xd02a24}));on(0,o,-.03,-.07,-.05).rotation.x=-1.4}
+  else if(kind==='satay'){on(0,box(.005,.24,.005,0xc9a066),-.03,-.10,-.08).rotation.x=-.9;on(0,box(.02,.11,.018,0x8a4a16),-.03,-.13,-.12).rotation.x=-.9}
   else if(kind==='joss')for(let i=0;i<3;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.36,5),new THREE.MeshLambertMaterial({color:0xa8342c})),e=new THREE.Mesh(new THREE.SphereGeometry(.007,6,5),new THREE.MeshBasicMaterial({color:new THREE.Color(3,.8,.2)}));e.position.y=.185;s.add(e);on(0,s,-.055+i*.012,-.06,-.12).rotation.set(-1.75,0,(i-1)*.07)}}
-function cnyFolk(P,dt,T,gfx,bump){const n=gfx==='low'?[6,8]:gfx==='med'?[10,15]:[99,99],L=CNY.folk;let made=false;
-  if(!L.length){const c=[0,0];for(const d of PEOPLE){const h=d.F==='OH'?0:1;L.push({d,h,i:c[h]++,g:null,ph:0,yaw:null,s:0})}}
-  for(const q of L){const d=q.d,C=q.h?KH:OH,near=CNY.on&&q.i<n[q.h]&&Math.hypot(P.x-C.x,P.z-C.z)<150;if(!near){if(q.g)q.g.visible=false;continue}
+function cnyFolk(P,dt,T,gfx,bump){const n=gfx==='low'?[6,8,8]:gfx==='med'?[10,15,12]:[99,99,99],L=CNY.folk;let made=false;
+  if(!L.length){const c=[0,0,0];for(const d of PEOPLE){const h=d.F==='OH'?0:d.F==='WS'?2:1;if(d.sit!==undefined)d.at=CNY.stools[d.sit];L.push({d,h,i:c[h]++,g:null,ph:0,yaw:null,s:0})}}
+  for(const q of L){const d=q.d,C=[OH,KH,WSHOP][q.h],near=CNY.on&&q.i<n[q.h]&&Math.hypot(P.x-C.x,P.z-C.z)<150;if(!near){if(q.g)q.g.visible=false;continue}
     if(!q.g){if(made)continue;const g=villager(rng(900+q.i+q.h*50),{...d,pose:d.pose&&((B,t)=>POSE[d.pose](B,t+q.i*1.7))});if(!g)return;made=true;if(d.prop)cnyProp(g,d.prop);g.userData.keep=true;CNY.scene.add(g);q.g=g;q.ph=q.i}
     const g=q.g,w=(u,v)=>{if(d.F==='HL'){const h=CNY.hall(u,0,v);u=h[0];v=h[2]}return C.at(u,v)},put=p=>{g.position.set(p[0],d.F==='HL'?CNY.W.H(KH.x,KH.z)+2.72:CNY.W.ground(p[0],p[1]).y,p[1])};g.visible=true;
-    if(d.run||d.path){const a=g.position,ahead=q.dx!==undefined&&Math.hypot(P.x-a.x-q.dx*.9,P.z-a.z-q.dz*.9)<1.15;let v=ahead?0:d.run?2.0+.35*Math.sin(T*.7+q.i):.85,p,e;
+    if(d.run||d.path){const a=g.position,ahead=q.dx!==undefined&&Math.hypot(P.x-a.x-q.dx*.9,P.z-a.z-q.dz*.9)<1.15;const gap=d.run?Math.min(...L.filter(z=>z!==q&&z.d.run&&z.d.F===d.F).map(z=>(((z.s+z.d.run[4]-q.s-d.run[4])%TAU)+TAU)%TAU)):9;let v=ahead||gap<1?0:d.run?2.0+.35*Math.sin(T*.7+q.i):.85,p,e;
       if(d.run){const[u0,v0,A,B,o]=d.run,f=x=>w(u0+A*Math.cos(x),v0+B*Math.sin(x));q.s+=v*dt/Math.hypot(A*Math.sin(q.s+o),B*Math.cos(q.s+o));p=f(q.s+o);e=f(q.s+o+.12)}
       else{const[a0,b0,a1,b1]=d.path,l=Math.hypot(a1-a0,b1-b0),per=2*l+8;let m=q.s%per;if(m>=l&&m<l+4||m>=2*l+4){if(v)q.s+=dt;v=0}else q.s+=v*dt;const back=m>=l,t=clamp(back?1-(m-l-4)/l:m/l,0,1);p=w(lerp(a0,a1,t),lerp(b0,b1,t));const k=back&&m<2*l+4?-1:1,z=w(lerp(a0,a1,t)+(a1-a0)*.05*k,lerp(b0,b1,t)+(b1-b0)*.05*k);e=z}
       put(p);const dx=e[0]-p[0],dz=e[1]-p[1],l=Math.hypot(dx,dz)||1;q.dx=dx/l;q.dz=dz/l;const y=Math.atan2(-dx,-dz);if(q.yaw===null)q.yaw=y;q.yaw+=Math.atan2(Math.sin(y-q.yaw),Math.cos(y-q.yaw))*Math.min(1,dt*7);g.rotation.y=q.yaw;q.ph+=dt*v*g.stride/(d.kid||1)*.8;g.walk(q.ph,v,T+q.i*3)}
     else{if(q.yaw===null){const p=w(...d.at),f=w(...d.f);put(p);q.yaw=g.rotation.y=Math.atan2(p[0]-f[0],p[1]-f[1])}g.walk(0,0,T+q.i*3)}
     if(d.F!=='HL')bump(g.position,dt)}}
-function cnyTick(P,dt,T,dark,gfx,bump){if(!CNY.built)return;for(const m of CNY.glow)m.emissiveIntensity=dark?.55:.2;if(CNY.bulb)dark?CNY.bulb.color.setRGB(3.0,1.9,.75):CNY.bulb.color.setRGB(.85,.78,.55);cnyFolk(P,dt,T,gfx,bump);const p=KH.at(...CNY.joss),near=CNY.on&&Math.hypot(P.x-p[0],P.z-p[1])<140;for(const s of CNY.smoke){s.visible=near;if(!near)continue;const u=s.u,t=(T*.11+u.p)%1;s.position.set(u.x+t*t*1.5+Math.sin(T*.8+u.n)*.10*t*2,u.y+t*2.6,u.z+t*t*.7+Math.cos(T*.6+u.n*1.7)*.10*t*2);s.scale.setScalar(.10+t*.95);s.material.opacity=.42*Math.min(1,t*9)*Math.pow(1-t,1.6);s.material.color.setScalar(dark?.32:.86)}}
+function cnyTick(P,dt,T,dark,gfx,bump){if(!CNY.built)return;for(const m of CNY.glow)m.emissiveIntensity=dark?.55:.2;if(CNY.bulb)dark?CNY.bulb.color.setRGB(3.0,1.9,.75):CNY.bulb.color.setRGB(.85,.78,.55);cnyFolk(P,dt,T,gfx,bump);if(CNY.coal){const q=.8+.12*Math.sin(T*2.3)+.08*Math.sin(T*7.1);dark?CNY.coal.color.setRGB(2.6*q,.62*q,.10*q):CNY.coal.color.setRGB(.95*q,.26*q,.06*q)}for(const s of CNY.smoke){const near=CNY.on&&Math.hypot(P.x-s.u.x,P.z-s.u.z)<140;s.visible=near;if(!near)continue;const u=s.u,t=(T*.11+u.p)%1;s.position.set(u.x+t*t*1.5+Math.sin(T*.8+u.n)*.10*t*2,u.y+t*2.6,u.z+t*t*.7+Math.cos(T*.6+u.n*1.7)*.10*t*2);s.scale.setScalar((.10+t*.95)*(.4+.6*u.k));s.material.opacity=.42*u.k*Math.min(1,t*9)*Math.pow(1-t,1.6);s.material.color.setScalar(dark?.32:.86)}}
 
 // ---- festive songs, played live by the browser: plucked strings, bamboo flute, lion-dance drum, gong and cymbals.
 // The tunes are traditional and free to use: 拜新年 (Shanxi folk song), 新年好 (to the old tune of Clementine)
