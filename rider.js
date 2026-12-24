@@ -79,7 +79,7 @@ function buildRig(){
   const set=(i,m)=>{bones[i].matrix.copy(m);bones[i].matrixWorldNeedsUpdate=true},cm=(p,q)=>new THREE.Matrix4().compose(p,q,one);
   // pose blending: remember where every part was, then ease from there into the next motion
   let was=null,wasT=0;const all=()=>[...bones.map(b=>{const p=new V3(),q=new THREE.Quaternion();b.matrix.decompose(p,q,new V3());return{p,q}}),...hands.concat(feet).map(o=>({p:o.position.clone(),q:o.quaternion.clone()}))];
-  const ease=dt=>{if(!was)return;wasT+=dt;const u=clamp(wasT/.38,0,1),k=u*u*(3-2*u);if(u>=1){was=null;return}const now=all();now.forEach((n,i)=>{if(!was[i])return;n.p.lerpVectors(was[i].p,n.p.clone(),k);const q=was[i].q.clone().slerp(n.q,k);if(i<12)set(i,cm(n.p,q));else{const o=hands.concat(feet)[i-12];o.position.copy(n.p);o.quaternion.copy(q)}})};
+  let easeT=.38;const ease=dt=>{if(!was)return;wasT+=dt;const u=clamp(wasT/easeT,0,1),k=u*u*(3-2*u);if(u>=1){was=null;return}const now=all();now.forEach((n,i)=>{if(!was[i])return;n.p.lerpVectors(was[i].p,n.p.clone(),k);const q=was[i].q.clone().slerp(n.q,k);if(i<12)set(i,cm(n.p,q));else{const o=hands.concat(feet)[i-12];o.position.copy(n.p);o.quaternion.copy(q)}})};
   // walking and jogging: feet roll heel to toe, hips and shoulders counter-turn, arms swing against the legs
   let gp=0,ga=0,gj=0,gx=0,gz=-1,foot=0;
   const stride=(dt,vf,vs,turn)=>{tm+=dt;const sp=Math.hypot(vf,vs),go=sp>.15||Math.abs(turn)>.6,k=Math.min(1,dt*8);ga+=((go?1:0)-ga)*k;gj+=(clamp((sp-1.7)/.9,0,1)-gj)*Math.min(1,dt*6);if(sp>.15){gx+=(vs/sp-gx)*k;gz+=(-vf/sp-gz)*k}
@@ -102,11 +102,18 @@ function buildRig(){
     sk=new THREE.Skeleton(bones,inv.map(m=>m.invert()));for(const[k,m]of[['shirt','shirt'],['trou','trou'],['arms','skin'],['legs','skin'],['head','skin'],['eyes','eye'],['hair','hair']]){const o=new THREE.SkinnedMesh(partGeo(D[k]),M[m]);o.frustumCulled=false;o.castShadow=o.receiveShadow=true;o.bindMode='attached';rider.add(o);o.bind(sk,new THREE.Matrix4());parts[k]=o}
     for(const s of[1,-1]){const h=new THREE.Mesh(partGeo(D.hand,s<0),M.skinR);h.castShadow=true;rider.add(h);hands.push(h);const f=new THREE.Group();for(const[k,m]of[['foot','skinR'],['slip','slip']]){const o=new THREE.Mesh(partGeo(D[k],s<0),M[m]);o.castShadow=true;f.add(o)}rider.add(f);feet.push(f)}
     api.fp(fpv);api.fresh=true;api.update(0,0,false,0,0)};
-    const api={group:rig,bike,stride,get step(){return foot},stand(on){std[0].visible=!on;std[1].visible=on;bar.rotation.y=on?.42:0},snap(x,z){was=all();wasT=0;for(const o of was){o.p.x+=x;o.p.z+=z}eye.x+=x;eye.z+=z},frame,bar,lcd,lcdT,lamp,tail,visor:new THREE.Object3D(),eye,get mode(){return mode},get t(){return mt},
+    const api={group:rig,bike,stride,get step(){return foot},stand(on){std[0].visible=!on;std[1].visible=on;bar.rotation.y=on?.42:0},snap(x,z,t){was=all();wasT=0;easeT=t||.38;for(const o of was){o.p.x+=x;o.p.z+=z}eye.x+=x;eye.z+=z},frame,bar,lcd,lcdT,lamp,tail,visor:new THREE.Object3D(),eye,get mode(){return mode},get t(){return mt},
     who(w){const g=w==='girl';M.shirt.color.set(g?0x7f939c:0x9a5d4e);M.trou.color.set(g?0x4a4a52:0x59604f);const s=g?0xd09a78:0xbd8560;M.skin.color.set(s);M.skinR.color.set(s);M.hair.color.set(g?0x3a2b24:0x302824);return load(w)},
     fp(on){fpv=on;for(const k of['shirt','head','eyes','hair'])if(parts[k])parts[k].visible=!on},
     light(on){lamp.material.color.set(on?0xfffbe0:0x8c928f);if(on)lamp.material.color.multiplyScalar(2.2);tail.material.color.set(on?0xff2a1c:0x7a1410)},
     reset(){mode='stand';mt=still=0;ang=Math.PI;was=null},seat(){mode='ride';mt=MT},
+    // sitting at a steering wheel: o has the seat, the wheel (place, tilt, turn) and the pedals (gas, brake)
+    sit(dt,o){tm+=dt;foot=0;if(!D)return;const H=o.seat.clone(),LN=.20+Math.sin(tm*1.6)*.004,gz=o.look||0,QP=new THREE.Quaternion().setFromEuler(eu.set(LN*.9,0,0)),QC=new THREE.Quaternion().setFromEuler(eu.set(LN,-gz*.05,-gz*.03)),PS=v3(0,.12,0).applyQuaternion(QP).add(H),PC=v3(0,.16,0).applyQuaternion(QC).add(PS),PH=v3(0,.302,-.012).applyQuaternion(QC).add(PC);
+      set(0,cm(H,QP));set(1,cm(PS,QC));set(2,cm(PC,QC));set(3,cm(PH,new THREE.Quaternion().setFromEuler(eu.set(LN*.15-.02,gz*.45+Math.sin(tm*.37)*.05,0))));const QW=new THREE.Quaternion().setFromEuler(eu.set(-o.tilt,0,0)),n=v3(0,0,1);
+      [1,-1].forEach((s,i)=>{const S=i?'L':'R',b=D.bind[S],sh=v3(b.sh[0],b.sh[1]-.28,b.sh[2]).applyQuaternion(QC).add(PC),a=(s>0?.30:Math.PI-.30)+clamp(o.turn,-1.15,1.15)*.72,R=v3(Math.cos(a),Math.sin(a),0),X=v3(Math.sin(a),-Math.cos(a),0),q=.42,Y=R.clone().multiplyScalar(Math.cos(q)).addScaledVector(n,-Math.sin(q)),Z=new V3().crossVectors(X,Y);
+        hands[i].quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z)).premultiply(QW);hands[i].position.copy(R).multiplyScalar(.192).applyQuaternion(QW).add(o.wheelAt);const wr=v3(-s*.001,.004,.100).applyQuaternion(hands[i].quaternion).add(hands[i].position),k=ik(sh,wr,UA,FA,v3(s*.55,-.85,.25));set(4+i*4,lim(sh,k.k.clone().sub(sh),k.N));set(5+i*4,lim(k.k,k.e.clone().sub(k.k),k.N));
+        const hj=v3(...b.hp).applyQuaternion(QP).add(H),pt=i?.62:.74-.20*o.gas,an=v3(o.seat.x+(i?-.165:o.brake?.0:.10),i?.372:.378-.012*o.gas,i?-.395:-.375),l=ik(hj,an,TH,SH,v3(s*.16,1,-.25));set(6+i*4,lim(hj,l.k.clone().sub(hj),l.N));set(7+i*4,lim(l.k,l.e.clone().sub(l.k),l.N));feet[i].position.copy(l.e);feet[i].quaternion.setFromEuler(eu.set(pt,-s*.05,0))});
+      ease(dt);const k=dt?Math.min(1,dt*12):1;eye.x+=(PH.x-eye.x)*k;eye.y+=(PH.y+.045-eye.y)*k;eye.z+=(PH.z-.06-eye.z)*k},
     // drives getting on and off; returns the speed the rider can reach at this moment
     want(dt,go,br,v){if(v>3.2&&mode!=='ride')this.seat();
       if(mode==='stand'){if(go){mode='mount';mt=0;ang=Math.PI}return go?0:null}
