@@ -1,6 +1,6 @@
-// Live radio in place of the soft music: Melody FM's own stream, played straight from its server.
-// Nothing is fetched until somebody picks it, and leaving it stops the download.
-const RADIO={list:{melody:['Melody FM','https://stream.rcs.revma.com/2u1n6dtbv4uvv']},
+// Live radio, the default music: Melody FM's own stream, played straight from its server.
+// Nothing is fetched until the ride starts, and switching music off or to the soft music stops the download.
+const RADIO={list:{melody:['FM Live','https://stream.rcs.revma.com/2u1n6dtbv4uvv']},
   a:null,cur:null,timer:0,
   // called from taps and key presses, because browsers only let sound start from one
   set(k,tell){const s=this.list[k];if(!s){this.stop();return}if(this.cur===k)return;this.stop();this.cur=k;const a=this.a=new Audio();a.preload='none';a.volume=.45;let done=false;

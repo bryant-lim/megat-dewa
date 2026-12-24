@@ -40,7 +40,7 @@ The **Places** button opens a list of landmarks. Pick one to go there straight a
 
 On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
 
-Under **Menu**, Music source can switch the soft music to Melody FM live. It plays the station's own stream, uses mobile data, and is not affiliated with this project.
+The ride plays live radio by default (Melody FM). It uses the station's own stream and mobile data, and is not affiliated with this project. Under **Menu**, Music source switches to soft music that needs no data.
 
 ## Run it yourself
 
