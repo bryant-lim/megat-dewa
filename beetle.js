@@ -120,7 +120,7 @@ float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);outgoingLight=before+
   const RF=new Map();G.traverse(o=>{const m=o.material;if(m&&m.envMap)RF.set(m,m.reflectivity)});
   let turn=0,dA=0;const api={G,body,gl,DX,seat:v(DX,.615,.235),wheelAt:SW,tilt:TL,get turn(){return turn},get door(){return dA},want:0,
     // steering angle, metres rolled, seconds
-    tick(dt,steer,dist,kmh,night,brake){turn+=(clamp(steer*4.4,-2.1,2.1)-turn)*(dt?Math.min(1,dt*14):1);sw.rotation.z=turn;for(const w of W4){if(w.st.position.z<0)w.st.rotation.y=(w.x<0?Math.PI:0)+steer;w.sp.rotation.x+=(w.x<0?1:-1)*dist/WR}dA+=clamp(this.want-dA,-dt*3.2,dt*2.6);door.rotation.y=-dA;red.emissive.setRGB(brake?1.1:night?.42:0,brake?.05:night?.02:0,.01);head.color.set(night?0xfff6dc:0xaeb3b0);if(night)head.color.multiplyScalar(2.2);lens.emissive.setHex(night?0x6a6350:0);speedo(kmh,night)},
+    tick(dt,steer,dist,kmh,night,brake){turn+=(clamp(steer*4.4,-2.1,2.1)-turn)*(dt?Math.min(1,dt*14):1);sw.rotation.z=turn;for(const w of W4){if(w.st.position.z<0)w.st.rotation.y=(w.x<0?Math.PI:0)+steer;w.sp.rotation.x+=(w.x<0?1:-1)*dist/WR}dA+=clamp(this.want-dA,-dt*3.2,dt*2.6);door.rotation.y=dA;red.emissive.setRGB(brake?1.1:night?.42:0,brake?.05:night?.02:0,.01);head.color.set(night?0xfff6dc:0xaeb3b0);if(night)head.color.multiplyScalar(2.2);lens.emissive.setHex(night?0x6a6350:0);speedo(kmh,night)},
     // daylight 0..1 dims every reflection
     sky(d){for(const[m,k]of RF)m.reflectivity=k*d},
     layer(l){G.traverse(o=>o.layers.set(l));for(const o of gl)o.visible=l===0}};

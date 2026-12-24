@@ -43,9 +43,9 @@ The **中文 / EN** button at the top switches language. The **Places** button o
 
 On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
 
-You can cycle, walk or drive. The cream Beetle waits near where you start and stays where you leave it. Traffic keeps to the left, and so should you.
+You can cycle, walk or drive. The cream Beetle waits near where you start and stays where you leave it. Traffic keeps to the left, and so should you. The car reaches about 90 km/h on the open road, or a little more with Shift.
 
-A train passes at a random time, 3 to 5 minutes after the last one. A banner appears 30 seconds before, with a button that takes you to the railway crossing to watch. Under **Menu** you can choose every 5 or 10 minutes instead, turn trains off, or call one straight away (key **T**). The times are the game's own, not the KTM timetable.
+A train passes at a random time, 3 to 5 minutes after the last one. A banner appears 30 seconds before, with a button that takes you to the railway crossing to watch. Under **Menu** you can choose every 5 or 10 minutes instead, turn trains off, or call one straight away (key **T**). The times are the game's own, not the KTM timetable. At the crossing the lights flash, a bell rings and the barriers come down until the train has passed.
 
 The ride plays live radio by default (Melody FM). It uses the station's own stream and mobile data, and is not affiliated with this project. Under **Menu**, Music source switches to soft music that needs no data.
 
@@ -83,6 +83,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `signals.js` | Traffic lights and street lamps |
 | `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
 | `train.js` | The old diesel train and its sounds |
+| `crossing.js` | Barriers, lights and bell at the railway crossing |
 | `mok.js` | Bukit Mok Cun: hill, cliff, trail and sign |
 | `lifts.js` | Floor heights around the landmarks |
 | `film.js` | Lighting, clouds and haze |
