@@ -48,43 +48,74 @@ label{display:grid;gap:4px;font-size:15px}.note{font-size:14px;margin:0;color:#4
 #map{position:fixed;inset:0;background:#cfdcae;z-index:4}#map canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #map .bar{position:absolute;left:14px;right:14px;top:calc(14px + var(--t));display:flex;gap:8px;align-items:start;pointer-events:none}.bar button{pointer-events:auto}#map p{margin:0 auto 0 0;background:var(--blue);color:#fff;border-radius:8px;padding:12px 14px 9px}
 #map small{position:absolute;left:10px;right:10px;bottom:calc(8px + var(--b));font-size:13px;color:#25362d;pointer-events:none}
+
+/* controls stay on screen in every view */
+kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min-width:21px;height:21px;padding:1px 5px 0;border-radius:5px;background:#ffffff26;box-shadow:inset 0 0 0 1px #ffffff55;margin-left:7px;color:inherit}
+#hud button{transition:background .15s,transform .1s}#hud button:active{transform:scale(.95)}#hud button:hover{background-color:#12181bd9}
+#tools{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 200px)}#tools button span,.act span,#pb span{background:none!important;padding:0!important;min-height:0!important;display:inline!important}
+#pb{position:absolute;left:22px;top:calc(16px + var(--t));display:flex;align-items:center;gap:7px;background:var(--padi);color:var(--ink);font-size:15px;padding:3px 13px 0}#hud #pb:hover{background:#ffd84f}#pb svg{margin-top:-3px}#pb kbd{background:#13241c1f;box-shadow:inset 0 0 0 1px #13241c55;margin-left:2px}
+.act{position:absolute;background:#12181ba6;color:#fff;font-size:15px;padding:3px 13px 0;right:26px}#wk{bottom:calc(152px + var(--b));background:var(--padi);color:var(--ink)}#hud #wk:hover{background:#ffd84f}#wk kbd{background:#13241c1f;box-shadow:inset 0 0 0 1px #13241c55}#be{bottom:calc(102px + var(--b))}
+#keys{position:absolute;left:50%;bottom:calc(20px + var(--b));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;color:#fff;background:#12181b8c;border-radius:10px;padding:8px 14px;font-size:14px;width:max-content;max-width:calc(100% - 560px)}#keys span{display:flex;align-items:center;white-space:nowrap}#keys kbd{margin:0 3px 0 0}#keys em{font-style:normal;margin-left:4px}
+.foot .bk{display:none!important}
+#drawer{position:fixed;left:0;top:0;bottom:0;width:min(370px,88vw);z-index:5;background:#fff;box-shadow:0 0 50px #0007;transform:translateX(-104%);visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left,0px)}#drawer.on{transform:none;visibility:visible;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+#drawer header{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--t)) 14px 12px 18px}#drawer .note{padding:10px 18px 0}
+#dc{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;flex:none;scrollbar-width:none}#dc button{flex:none;border:2px solid var(--line);font-size:14px;min-height:40px;padding:2px 12px 0}#dc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#dl{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 10px calc(14px + var(--b));flex:1}#dl div{display:flex;align-items:center;border-bottom:1px solid #e6ece8}#dl .go{flex:1;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;text-align:left;min-height:52px;padding:4px 8px;border-radius:8px}#dl .go:hover{background:#eef3f0}#dl i{width:11px;height:11px;border-radius:50%}#dl b{font-weight:600;line-height:1.2}#dl span{font-weight:500;font-size:14px;color:#41544a}#dl .rt{font-size:14px;color:var(--blue);background:#e8f0fa;min-height:40px;padding:2px 11px 0}
+#fade{position:fixed;inset:0;background:#10201a;color:#fff;display:grid;place-content:center;font-size:20px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .24s;z-index:6;padding:24px;text-align:center}#fade.on{opacity:1}
+.lang button{min-height:40px!important}
+@media(max-width:1080px) and (pointer:fine){#keys{bottom:calc(160px + var(--b));max-width:60%}}
+@media(pointer:coarse){kbd,#keys,#mb,#fnd{display:none!important}#pb{left:calc(12px + env(safe-area-inset-left,0px));top:112px;font-size:13px;min-height:40px;padding:2px 11px 0}#tools{max-width:calc(100% - 250px)}#tools #gd{max-width:190px;overflow:hidden;text-overflow:ellipsis;display:block;line-height:40px;padding-top:2px}#tools #gd:empty{display:none}
+#spd{top:62px;bottom:auto}#stick{bottom:calc(16px + var(--b))}
+.act{border-radius:50%;width:68px;height:68px;padding:0;font-size:14px;line-height:1.1;touch-action:none}#be{right:calc(204px + env(safe-area-inset-right,0px));bottom:calc(18px + var(--b))}#wk{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(128px + var(--b));width:76px;height:76px}.foot #spr{right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--b));width:92px;height:92px}
+#spr{background:#12181ba6;color:#fff}}
+@media(pointer:coarse) and (max-height:430px){#drawer .note{display:none}#drawer header{padding-top:8px;padding-bottom:8px}#dl .go{min-height:46px}}
+@media(pointer:coarse) and (orientation:portrait){#tools{top:10px;max-width:calc(100% - 118px)}#where{top:112px;left:112px}#spd{top:160px}}
+@media(max-height:560px){.lang{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#drawer,#fade{transition:none!important}}
 </style></head><body>
 <canvas id="view" aria-label="3D view from the bicycle"></canvas>
 <div id="hud" hidden>
  <div id="where"><b id="pl"></b><span id="rd"></span></div>
  <button id="mini" aria-label="Open the map"><canvas width="248" height="248"></canvas></button>
- <div id="tools"><span id="fnd"></span><span id="gd"></span><button id="vw">View</button><button id="au" aria-pressed="false">Auto ride</button><button id="be">Bell</button><button id="st">Menu</button></div>
- <div id="spd"><b id="kmh">0</b> km/h<div id="dist"></div></div>
+ <button id="pb" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 1a6.5 6.5 0 0 0-6.5 6.5C3.5 12.3 10 19 10 19s6.5-6.700 6.5-11.500A6.5 6.5 0 0 0 10 1zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Places</span><kbd>P</kbd></button>
+ <div id="tools"><span id="fnd"></span><span id="gd"></span><button id="vw"><span>View</span><kbd>V</kbd></button><button id="li" aria-pressed="false"><span>Light</span><kbd>L</kbd></button><button id="au" class="bk" aria-pressed="false"><span>Auto ride</span><kbd>R</kbd></button><button id="mu" aria-pressed="false"><span>Music</span><kbd>N</kbd></button><button id="mb"><span>Map</span><kbd>M</kbd></button><button id="st"><span>Menu</span></button></div>
+ <div id="spd"><b id="kmh">0</b> <span id="ku">km/h</span><div id="dist"></div></div>
  <div id="msg" role="status"></div>
- <div id="stick" class="touch"><i></i></div><button id="spr" class="touch">Sprint</button><button id="whl" class="touch">Wheelie</button>
+ <div id="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><em>Move</em></span><span><kbd>Mouse</kbd><em>Look</em></span><span><kbd>Shift</kbd><em id="ls">Sprint</em></span><span class="bk"><kbd>Space</kbd><em>Wheelie</em></span></div>
+ <div id="stick" class="touch"><i></i></div><button id="spr" class="touch"><span id="sl">Sprint</span></button><button id="whl" class="touch bk">Wheelie</button>
+ <button id="be" class="act bk"><span>Bell</span><kbd>B</kbd></button><button id="wk" class="act"><span id="wt">Walk</span><kbd>E</kbd></button>
 </div>
+<aside id="drawer" inert aria-label="Places"><header><h2>Go to a place</h2><button id="dx">Close</button></header><p class="note">Tap a place to go straight there, or Route to ride there.</p><div id="dc"></div><div id="dl"></div></aside>
+<div id="fade" role="status"></div>
 <section id="start" class="card"><header><h1>Megat Dewa by bicycle</h1><p>Real roads and house positions within 5 km of Megat Dewa and Padang Sera.</p></header>
-<div class="body"><fieldset class="who" data-k="who"><legend>Who is riding?</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
+<div class="body"><fieldset data-k="lang" class="lang"><button data-v="en">English</button><button data-v="zh">中文</button></fieldset><fieldset class="who" data-k="who"><legend>Who is riding?</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
 <fieldset data-k="gfx"><legend>Graphics</legend><button data-v="low">Low</button><button data-v="med">Medium</button><button data-v="high">High</button></fieldset>
 <label>Start from<select id="from"></select></label>
 <label>Ride to<select id="to"></select></label>
 <button id="go" disabled>Loading map</button>
-<p class="note keyonly">W A S D or arrows to ride, Space for a wheelie, Shift to sprint, mouse to look. V view, R auto ride, M map, L light, B bell.</p><p class="note touch">Left thumb: joystick. Right thumb: wheelie and sprint. Drag anywhere else to look around.</p></div></section>
+<p class="note keyonly">W A S D or arrows to ride. Move the mouse to look around. All keys are shown on screen.</p><p class="note touch">Left thumb: ride. Right thumb: buttons. Drag anywhere else to look around.</p></div></section>
 <section id="set" class="card" hidden><header><h2>Settings</h2><button id="sx">Close</button></header><div class="body">
+<fieldset data-k="lang"><legend>Language</legend><button data-v="en">English</button><button data-v="zh">中文</button></fieldset>
 <fieldset data-k="gfx"><legend>Graphics</legend><button data-v="low">Low</button><button data-v="med">Medium</button><button data-v="high">High</button></fieldset>
 <label>Time of day<select id="tm"><option value="live">Live, Malaysian time</option><option value="7.6">Morning</option><option value="12.8">Midday</option><option value="18.9">Sunset</option><option value="21.5">Night</option></select></label>
 <label>Weather<select id="wx"><option value="live">Live, Kedah weather</option><option value="clear">Clear</option><option value="cloud">Cloudy</option><option value="rain">Rain</option></select></label><p class="note" id="wn"></p>
 <label>Ride to<select id="to2"></select></label>
 <fieldset data-k="paddy"><legend>Paddy season</legend><button data-v="0">Flooded</button><button data-v="1">Green</button><button data-v="2">Golden</button></fieldset>
 <fieldset data-k="who"><legend>Rider</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
-<fieldset data-k="snd"><legend>Sound</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset>
+<fieldset data-k="mus"><legend>Music</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset><fieldset data-k="snd"><legend>Sound effects</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset>
 <fieldset data-k="lab"><legend>Place labels</legend><button data-v="1">Show</button><button data-v="0">Hide</button></fieldset></div></section>
 <div id="map" hidden><canvas></canvas><div class="bar"><p>Tap to ride from there</p><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="mx">Close</button></div>
 <small>Map data © OpenStreetMap contributors (ODbL). Buildings and places: Overture Maps (Microsoft, Google, Meta). Land cover: ESA WorldCover. Elevation: SRTM via Terrain Tiles. Surface photos: Poly Haven and ambientCG (CC0). Leaves: ez-tree (MIT). Weather: Open-Meteo.</small></div>
 <div id="turn"><svg viewBox="0 0 200 200" fill="none" aria-hidden="true"><g><rect x="58" y="18" width="84" height="164" rx="14" fill="#fff"/><rect x="65" y="30" width="70" height="140" rx="4" fill="#8fc4e0"/><path d="M65 112h70v54a4 4 0 0 1-4 4H69a4 4 0 0 1-4-4z" fill="#7fae3c"/><path d="M96 112h8l16 58H80z" fill="#565b5e"/><circle cx="118" cy="56" r="9" fill="#f5c62c"/></g></svg><h2>Turn your phone sideways</h2><p>The ride is made for landscape. If nothing happens, switch off rotation lock.</p><button id="skip">Ride upright anyway</button></div>
+<script src="lang.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // photo textures first, then the game. A picture that fails is replaced by flat grey.
-window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','rider.js','autos.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','world.js','game.js'];let n=0;
+window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','rider.js','folk.js','autos.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','signals.js','music.js','lifts.js','world.js','game.js'];let n=0;
 // fetch the code, the map and the rider alongside the photos, so they are ready when their turn comes
 const pre=(as,h)=>{const l=document.createElement('link');l.rel='preload';l.as=as;l.href=h;if(as==='fetch')l.crossOrigin='anonymous';document.head.appendChild(l)};F.forEach(f=>pre('script',f));pre('fetch','world.json');
 let who='guy';try{who=JSON.parse(localStorage.getItem('mdbike')||'{}').cfg.who||who}catch(e){}pre('fetch',`rider-${who==='girl'?'girl':'guy'}.json`);
-await Promise.all(L.map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;n++;go.textContent=`Loading photos, ${n} of ${L.length}`;r()};i.onerror=()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.fillStyle=/_n$/.test(k)?'#8080ff':'#888';g.fillRect(0,0,8,8);IMG[k]=c;console.warn('photo missing',k);r()};i.src=(lite&&!/rice|env/.test(k)?'tex/m/':'tex/')+k+'.webp'})));
+await Promise.all(L.map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;n++;go.textContent=`${Math.round(n/L.length*100)}%`;r()};i.onerror=()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.fillStyle=/_n$/.test(k)?'#8080ff':'#888';g.fillRect(0,0,8,8);IMG[k]=c;console.warn('photo missing',k);r()};i.src=(lite&&!/rice|env/.test(k)?'tex/m/':'tex/')+k+'.webp'})));
 await Promise.all(F.map(f=>new Promise((r,x)=>{const e=document.createElement('script');e.async=false;e.src=f;e.onload=r;e.onerror=x;document.body.appendChild(e)})))})().catch(e=>{console.error(e);document.getElementById('go').textContent='The game did not load. Reload to try again.'});
 </script>
 </body></html>

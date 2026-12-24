@@ -68,13 +68,18 @@ if(z<150.){vec3 N=NV(u,P,px);float rw=mix(.55,2.2,smoothstep(4.,60.,z)),R1=min(r
 vec3 r=(cw*vec4(VP(u,1.),0.)).xyz;float L=length(r);r/=L;float lim=min(140.,z*L),ds=lim/float(NF),tr=1.,g=.70,m=dot(r,ld);float ph=(1.-g*g)/pow(1.+g*g-2.*g*m,1.5)*.24+.10;vec3 I=vec3(0.);
 for(int i=0;i<NF;i++){vec3 p=eye+r*((float(i)+j)*ds);float d=mistD*exp(-max(p.y-gy,0.)*.045);float l=1.-exp(-ds*d);I+=tr*l*(aL+sL*ph*farS(p,.0006));tr*=1.-l;}
 gl_FragColor=vec4(I,ao);}`,Object.assign({px:mpx,mistD:wu.mistD,gy:wu.gy,sL:wu.sL,aL:wu.aL},cu,sh));
-   pComp=Pass(`#define SSR ${q==='low'?0:q==='med'?14:22}\n`+COM+GL_SKY+`uniform sampler2D t,ms,nz;uniform vec2 px,mx,fogR;uniform float mistD,gy,sLum,aLum,wet,T,nr0,cs;
+   pComp=Pass(`#define SSR ${q==='low'?0:q==='med'?14:22}\n#define FR ${q==='low'?'1024.':'1536.'}\n`+COM+GL_SKY+`uniform sampler2D t,ms,nz;uniform vec2 px,mx,fogR;uniform float mistD,gy,sLum,aLum,wet,T,nr0,cs;
 vec4 up(float z){vec2 l=u/mx-.5,f=fract(l),b=floor(l)+.5;vec4 s=vec4(0.);float w=0.;for(int i=0;i<2;i++)for(int k=0;k<2;k++){vec2 o=vec2(float(i),float(k)),q=(b+o)*mx;float a=(i==0?1.-f.x:f.x)*(k==0?1.-f.y:f.y)*1.;a=(a+.02)/(.02*z+.004*z*z+abs(Z(q)-z));s+=texture2D(ms,q)*a;w+=a;}return s/w;}
 float n2(vec2 p){return texture2D(nz,p/256.).r;}
 void main(){vec4 s4=texture2D(t,u);vec3 c=s4.rgb;float z=Z(u);if(z<nf.y*.92){vec3 P=VP(u,z),w=(cw*vec4(P,1.)).xyz;vec3 N=normalize((cw*vec4(NV(u,P,px),0.)).xyz);float nl=max(dot(N,ld),0.);
  vec4 m=vec4(0.,0.,0.,1.);float j=ign(gl_FragCoord.xy);
  // long shadows past the reach of the sharp map
- float k=smoothstep(nr0,nr0+9.,length(w-eye));if(k>0.&&sLum>.02){float b=(.35+z*.004)/1400.+.0007,a=j*6.283,r=.0011+z*.0000022,S=0.;for(int i=0;i<5;i++){float f=float(i);vec2 o=vec2(cos(a+f*2.4),sin(a+f*2.4))*r*sqrt((f+.5)/5.);vec4 q=fm*vec4(w+N*.12,1.);q.xy+=o;S+=(q.x<.003||q.y<.003||q.x>.997||q.y>.997)?1.:step(q.z-b,texture2D(fs,q.xy).r);}S/=5.;c*=mix(1.,aLum/(aLum+sLum*nl),(1.-S)*k);}
+ float k=smoothstep(nr0,nr0+9.,length(w-eye));
+#if SSR==0
+ if(sLum>.02&&nl>0.){float b=(.16+z*.004)/1400.+.0004,a=j*6.283,S=0.;vec4 q=fm*vec4(w+N*.16,1.);vec2 e2=abs(q.xy-.5);k=1.-smoothstep(.43,.49,max(e2.x,e2.y));if(k>0.)for(int i=0;i<3;i++){float f=float(i);vec2 o=(q.xy+vec2(cos(a+f*2.1),sin(a+f*2.1))*.0007)*FR-.5,g=fract(o);o=(floor(o)+.5)/FR;float t=1./FR,d=q.z-b;S+=mix(mix(step(d,texture2D(fs,o).r),step(d,texture2D(fs,o+vec2(t,0.)).r),g.x),mix(step(d,texture2D(fs,o+vec2(0.,t)).r),step(d,texture2D(fs,o+vec2(t,t)).r),g.x),g.y);}else S=3.;c*=mix(1.,aLum/(aLum+sLum*nl),(1.-S/3.)*k);}
+#else
+ if(k>0.&&sLum>.02){float b=(.35+z*.004)/1400.+.0007,a=j*6.283,r=.0011+z*.0000022,S=0.;for(int i=0;i<5;i++){float f=float(i);vec2 o=vec2(cos(a+f*2.4),sin(a+f*2.4))*r*sqrt((f+.5)/5.);vec4 q=fm*vec4(w+N*.12,1.);q.xy+=o;S+=(q.x<.003||q.y<.003||q.x>.997||q.y>.997)?1.:step(q.z-b,texture2D(fs,q.xy).r);}S/=5.;c*=mix(1.,aLum/(aLum+sLum*nl),(1.-S)*k);}
+#endif
  // cloud shadow drifting over the padi
  if(cs>0.){vec2 q=(w.xz+vec2(T*7.,T*3.)+ld.xz/max(ld.y,.2)*900.)/2300.*1.;float h=n2(q+.5)*.62+n2(q*2.55+9.)*.38;c*=1.-cs*smoothstep(.55,.72,h);}
  m=up(z);c*=mix(vec3(m.a),vec3(1.),pow(clamp(c,0.,1.),vec3(.8))*.35);
@@ -107,9 +112,9 @@ void main(){vec3 c=src(u);float z=Z(u);float j=ign(gl_FragCoord.xy+fract(T*7.)*6
    size(gfx){R.getDrawingBufferSize(v);for(const o of[rt,fp,mist,comp,...bl])if(o){if(o.depthTexture)o.depthTexture.dispose();o.dispose()}const w=v.x,h=v.y,dt=()=>{const d=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);d.minFilter=d.magFilter=THREE.NearestFilter;return d};
      const mk=(a,b,o)=>{if(two&&gfx!=='low'&&o.ms){const t=new THREE.WebGLMultisampleRenderTarget(a,b,op({depthBuffer:true}));t.samples=4;return t}return new THREE.WebGLRenderTarget(a,b,op({depthBuffer:!!o.d}))};
      rt=mk(w,h,{ms:1,d:1});rt.depthTexture=dt();fp=mk(w,h,{ms:1,d:1});const mw=Math.ceil(w/2),mh=Math.ceil(h/2);mist=mk(mw,mh,{});mist.texture.minFilter=mist.texture.magFilter=THREE.NearestFilter;comp=mk(w,h,{});bl=[4,8,16,32].map(s=>mk(Math.max(2,Math.ceil(w/s)),Math.max(2,Math.ceil(h/s)),{}));mpx.value.set(1/mw,1/mh);cpx.value.set(1/w,1/h);cu.dz.value=rt.depthTexture;first=true;
-     if(tier!==gfx){tier=gfx;build();if(FS){FS.depthTexture.dispose();FS.dispose()}const n=gfx==='high'?2048:gfx==='med'?1536:1024;FS=new THREE.WebGLRenderTarget(n,n,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});FS.depthTexture=new THREE.DepthTexture(n,n,THREE.UnsignedIntType);FS.depthTexture.minFilter=FS.depthTexture.magFilter=THREE.NearestFilter;sh.fs.value=FS.depthTexture;sh.fr.value=gfx==='high'?300:gfx==='med'?260:150;sAt=null}},
+     if(tier!==gfx){tier=gfx;build();if(FS){FS.depthTexture.dispose();FS.dispose()}const n=gfx==='high'?2048:gfx==='med'?1536:1024;FS=new THREE.WebGLRenderTarget(n,n,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});FS.depthTexture=new THREE.DepthTexture(n,n,THREE.UnsignedIntType);FS.depthTexture.minFilter=FS.depthTexture.magFilter=THREE.NearestFilter;sh.fs.value=FS.depthTexture;sh.fr.value=gfx==='high'?300:gfx==='med'?260:80;sAt=null}},
    // sun's view of the surroundings, redrawn only after riding on or when the light turns
-   shadow(dt,x,y,z,dir,on,nch){sT+=dt;if(!on)return;const r=sh.fr.value;if(sAt&&Math.hypot(x-sAt.x,z-sAt.z)<r*.13&&sDir.dot(dir)>.99985&&(sN===nch||sT<1.2))return;sAt=new V(x,y,z);sDir.copy(dir);sT=0;sN=nch;sh.ld.value.copy(dir);
+   shadow(dt,x,y,z,dir,on,nch){sT+=dt;if(!on)return;const r=sh.fr.value;if(sAt&&Math.hypot(x-sAt.x,z-sAt.z)<r*(tier==='low'?.22:.13)&&sDir.dot(dir)>.99985&&(sN===nch||sT<1.2))return;sAt=new V(x,y,z);sDir.copy(dir);sT=0;sN=nch;sh.ld.value.copy(dir);
      Object.assign(sm,{left:-r,right:r,top:r,bottom:-r,near:1,far:1401});sm.position.set(x,y,z).addScaledVector(dir,700);sm.up.set(0,1,0);sm.lookAt(x,y,z);const q=2*r/FS.width;sm.updateMatrixWorld();sm.updateProjectionMatrix();smM.copy(bias).multiply(sm.projectionMatrix).multiply(sm.matrixWorldInverse);
      const h=O.hide().filter(o=>o&&o.visible);h.forEach(o=>o.visible=false);const f=scene.fog,au=R.shadowMap.autoUpdate;scene.fog=null;scene.overrideMaterial=ovr;R.shadowMap.autoUpdate=false;R.setRenderTarget(FS);R.clear();R.render(scene,sm);scene.overrideMaterial=null;scene.fog=f;R.shadowMap.autoUpdate=au;h.forEach(o=>o.visible=true)},
    draw(o){cam.updateMatrixWorld();cu.cw.value.copy(cam.matrixWorld);cu.eye.value.setFromMatrixPosition(cam.matrixWorld);const th=Math.tan(cam.fov*Math.PI/360);cu.tn.value.set(th*cam.aspect,th);cu.nf.value.set(cam.near,cam.far);

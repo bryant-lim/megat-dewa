@@ -2,11 +2,11 @@
 
 A tribute to my hometown, Megat Dewa in Kedah, Malaysia, where I lived about 30 years ago. I'm trying to bring it back to life, for the nostalgia: the kampung roads, the paddy fields, the school, the temples, and the old house.
 
-Get on the bicycle and ride around, right in your browser.
+Ride the bicycle, or get off and walk, right in your browser. In English or 中文.
 
 ![Riding past Tok Wan House, with the K106 railway bridge on the right](docs/tok-wan-house.jpg)
 
-**[Play it here](https://bryant-lim.github.io/megat-dewa/)**
+**[Play it here](https://megatdewa.creativatestudio.my/)**
 
 ## Places to find
 
@@ -18,21 +18,25 @@ Get on the bicycle and ride around, right in your browser.
 - The rice mill with the green silos
 - Hui Car Paint Workshop
 
-The roads and most building positions come from real map data. The buildings, vehicles and people are modelled by eye, so they are likenesses and not exact copies. Some details are guesses. If you know the place better, please correct them.
+The roads and most building positions come from real map data. The four traffic-light junctions are mapped too, but the street lamps are placed by judgement. The buildings, vehicles and people are modelled by eye, so they are likenesses and not exact copies. Some details are guesses. If you know the place better, please correct them.
 
 ## Controls
 
 | Key | Action |
 |---|---|
-| W A S D or arrow keys | Ride and brake |
+| W A S D or arrow keys | Ride and brake, or walk |
+| E | Get off and walk, get back on, or call the bicycle over |
 | Mouse | Look around |
-| Shift | Sprint |
+| Shift | Sprint, or jog on foot |
 | Space | Wheelie |
-| V | First or third person |
+| V | Drone or first-person view |
 | R | Auto ride to your destination |
 | M | Map |
 | L | Bicycle light |
 | B | Bell |
+| N | Music on or off |
+
+The **Places** button opens a list of landmarks. Pick one to go there straight away.
 
 On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
 
@@ -65,6 +69,10 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `game.js` | Riding, traffic, people, menus and sound |
 | `world.js`, `world.json`, `hills.json` | Terrain, roads, buildings and map data |
 | `rider.js`, `rider-guy.json`, `rider-girl.json` | The bicycle and riders |
+| `folk.js`, `folk.json` | Villagers |
+| `signals.js` | Traffic lights and street lamps |
+| `music.js`, `lang.js` | Background music, Chinese text |
+| `lifts.js` | Floor heights around the landmarks |
 | `film.js` | Lighting, clouds and haze |
 | `models.js`, `autos.js` | Trees, people, cars and motorbikes |
 | `tokwan.js`, `bridge.js` | Tok Wan House and the K106 bridge |

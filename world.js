@@ -120,7 +120,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
     if(!L.length)continue;const I=new THREE.InstancedMesh(bg,bm,L.length),c=new THREE.Color();L.forEach((m,i)=>{I.setMatrixAt(i,m);I.setColorAt(i,c.setRGB(...C[i]))});I.frustumCulled=false;I.userData={x:tx+BT/2,z:tz+BT/2};blobs.push(I);scene.add(I)}
   // ---- detailed chunks
   const schools=D.signs.filter(s=>s[1]==='s').map(s=>[s[2]/10,s[3]/10]),geos={palm:palmGeo(),b1:broadGeo(4,1),b2:broadGeo(9,.8),ban:bananaGeo()};
-  W.geos=geos;const poleG=(()=>{const m=new Mesh3();m.add(new THREE.CylinderGeometry(.09,.14,8,6),M4(0,4,0),RGB(0xa7a49a));m.add(new THREE.CylinderGeometry(.139,.146,.85,8),M4(0,1.75,0),[1.05,1.05,1.02]);m.add(new THREE.CylinderGeometry(.147,.152,.55,8),M4(0,.75,0),RGB(0x3c3a38));m.box(0,7.6,0,1.3,.1,.1,RGB(0x77736a));m.box(-1,7,0,1.8,.06,.06,RGB(0x8f8f8a));return m.geo()})(),lampG=new THREE.BoxGeometry(.5,.08,.2);lampG.translate(-1.9,6.95,0);
+  W.geos=geos;W.palmFar=palmGeo(true);const poleG=(()=>{const m=new Mesh3();m.add(new THREE.CylinderGeometry(.09,.14,8,6),M4(0,4,0),RGB(0xa7a49a));m.add(new THREE.CylinderGeometry(.139,.146,.85,8),M4(0,1.75,0),[1.05,1.05,1.02]);m.add(new THREE.CylinderGeometry(.147,.152,.55,8),M4(0,.75,0),RGB(0x3c3a38));m.box(0,7.6,0,1.3,.1,.1,RGB(0x77736a));m.box(-1,7,0,1.8,.06,.06,RGB(0x8f8f8a));return m.geo()})(),lampG=new THREE.BoxGeometry(.5,.08,.2);lampG.translate(-1.9,6.95,0);
   W.lampM=new THREE.MeshBasicMaterial({color:0x99998f});const wireM=new THREE.LineBasicMaterial({color:0x2a2c2c});
   W.make=(cx,cz)=>{const grp=new THREE.Group(),x0=cx*CH,z0=cz*CH,key=cx+','+cz,r=rng(cx*73856+cz*19349+5e6);grp.userData={x:x0+CH/2,z:z0+CH/2,geo:[]};
     if(inside(grp.userData.x,grp.userData.z)>5500)return grp;
@@ -129,9 +129,9 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
     for(let z=z0;z<z0+CH;z+=st)for(let x=x0;x<x0+CH;x+=st){const px=x+r()*st,pz=z+r()*st,k=r(),t=r(),sc=.75+r()*.6,ro=r()*6;if(inside(px,pz)>5300)continue;const v=mask(px,pz,0),w=mask(px,pz,1),h=H(px,pz);if(mask(px,pz,2)>.3)continue;
       const p=(h>4?(w>.3?.8:.4):Math.max(v*.78,w*.85))*(W.thin||1);if(k>p&&k<.9985)continue;const q=W.road(px,pz);if(q&&q.e<2.2)continue;if(W.bld(px,pz,1.6)||W.paved(px,pz)||W.keep(px,pz)||Math.hypot(px-MJ.x,pz-MJ.z)<115)continue;const c=W.canal(px,pz);if(c&&c.e<1.5)continue;
       const ty=h>4?(t<.5?'b1':'b2'):k>=.9985?'palm':t<.44?'palm':t<.56?'ban':t<.8?'b1':'b2',ss=ty==='ban'?sc:ty==='palm'?.95+t*.9+(sc-.75)*.45:sc*(h>4?1.35:1);T[ty].push(M4(px,h-.05,pz,0,ro,0,ss,ss*(.85+t*.3),ss))}
-    for(const k in T)if(T[k].length){const I=new THREE.InstancedMesh(geos[k],VC2,T[k].length);const cc=new THREE.Color();T[k].forEach((m,i)=>{I.setMatrixAt(i,m);const v=.82+r()*.34;I.setColorAt(i,cc.setRGB(v*(.94+r()*.2),v,v*(.85+r()*.2)))});I.customDepthMaterial=VC2d;I.frustumCulled=false;I.castShadow=true;grp.add(I)}
+    for(const k in T)if(T[k].length){const I=new THREE.InstancedMesh(geos[k],VC2,T[k].length);const cc=new THREE.Color();T[k].forEach((m,i)=>{I.setMatrixAt(i,m);const v=.82+r()*.34;I.setColorAt(i,cc.setRGB(v*(.94+r()*.2),v,v*(.85+r()*.2)))});I.customDepthMaterial=VC2d;I.frustumCulled=false;I.castShadow=true;if(k==='palm')I.userData.lod=[geos.palm,W.palmFar];grp.add(I)}
     const po=poles.get(key);if(po){const I=new THREE.InstancedMesh(poleG,VC,po.length),J=new THREE.InstancedMesh(lampG,W.lampM,po.length),L=[];po.forEach((o,i)=>{const m=M4(o.x,o.y,o.z,0,o.a+Math.PI,0);I.setMatrixAt(i,m);J.setMatrixAt(i,m);if(o.p)for(const s of[-.55,.55])for(let k=0;k<4;k++){const f=t=>[lerp(o.p.x,o.x,t)+Math.cos(o.a)*s,lerp(o.p.y,o.y,t)+7.65-2*t*(1-t),lerp(o.p.z,o.z,t)-Math.sin(o.a)*s];L.push(...f(k/4),...f((k+1)/4))}});I.frustumCulled=J.frustumCulled=false;I.castShadow=true;grp.add(I,J);if(L.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(L,3));grp.add(new THREE.LineSegments(g,wireM));grp.userData.geo.push(g)}}
-    return grp};
+    lampsChunk(W,key,grp);return grp};
   // ---- height the wheels sit at
   W.ground=(x,z)=>{const h=H(x,z),q=W.road(x,z);let y=h,on=null;if(q){const e=q.e;if(e<.3){const nx=-q.s.dz/q.s.len,nz=q.s.dx/q.s.len;y=(h>.05?Math.max(h,H(q.x,q.z),H(q.x+nx*3,q.z+nz*3),H(q.x-nx*3,q.z-nz*3)):h)+q.s.y;on=q.s}else if(e<2.4)y=h+lerp(q.s.y,0,(e-.3)/2.1)}
     if(!on&&W.paved(x,z))y=Math.max(y,h+.16);else if(!on&&W.wshopKeep(x,z))y=Math.max(y,h+.19);const c=on?null:W.canal(x,z);if(c&&c.e>0&&c.e<3.4)y=Math.max(y,h+(c.e<2?.27:.27*(3.4-c.e)/1.4));return{y,road:on,q,c}};
@@ -146,7 +146,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
   W.places=W.places.filter(p=>p.n!=='慶興廟');{const p=W.places.find(p=>p.n==='庆兴庙'),a=KH.at(2,18.5);Object.assign(p,{n:'Keng Heng Beow 慶興廟',x:a[0],z:a[1],top:13,nb:true})}{const p=W.places.find(p=>p.n==='Wat Boonyaram');p.nb=true}
   {const a=BR.pos(BR.mc+14,0);W.places.push({n:'K106 Railway Bridge',k:'x',x:a[0],z:a[1],top:12,nb:true})}{const a=OH.at(-12,20);W.places.push({n:'Tok Wan House',k:'x',x:a[0],z:a[1],go:[1326,1113],st:[1280.8,1126.7,-1.08],top:9,nb:true})}{const a=ML.at(36,-10);W.places.push({n:'Megat Dewa Rice Mill',k:'x',x:a[0],z:a[1],go:[1662,961],st:[1628,977,-1.09],top:33,nb:true})}
   W.places.push({n:"Masjid Jame' Assalam",k:'m',x:MJ.x,z:MJ.z,top:27});placesList(W);
-  brGround(W);
+  floors(W);brGround(W);
   landmarks(W,scene);smkBuild(W,scene);W.names=D.names;W.RG=RG;W.BG=BG;return W}
 
 const VC2=new THREE.MeshLambertMaterial({vertexColors:true,map:leafTex,alphaTest:.42,side:THREE.DoubleSide}),VC2d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:leafTex,alphaTest:.42,side:THREE.DoubleSide});
