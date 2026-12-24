@@ -183,9 +183,6 @@ function cycleGeo(top,bot){const m=new Mesh3(),sk=RGB(0xa1704f),t=RGB(top),b=RGB
   T([0,.34,.54],[0,.32,.05],.015,fr);T([0,.32,.05],[0,.86,.24],.018,fr);T([0,.32,.05],[0,.78,-.36],.02,fr);T([0,.34,.54],[0,.8,.22],.013,fr);T([0,.34,-.54],[0,.98,-.38],.018,fr);T([-.27,1.02,-.3],[.27,1.02,-.3],.014,RGB(0x9fa3a6));m.box(0,.89,.27,.16,.06,.25,RGB(0x1b1b1c));
   T([0,.95,.24],[0,1.42,.04],.145,t);T([0,1.42,.04],[0,1.5,0],.06,sk);m.add(new THREE.SphereGeometry(.108,12,9),M4(0,1.62,-.02),sk);m.add(new THREE.SphereGeometry(.116,12,9),M4(0,1.655,.012),RGB(0x17120f));
   for(const s of[-1,1]){T([s*.16,1.36,.04],[s*.25,1.05,-.27],.042,t);T([s*.09,.93,.2],[s*.1,.72+s*.08,-.16],.075,b);T([s*.1,.72+s*.08,-.16],[s*.11,.24+s*.13,.02],.05,b);m.box(s*.12,.2+s*.13,-.04,.09,.06,.24,RGB(0x2a2420))}return m.geo()}
-function coachGeo(nose){const m=new Mesh3(),w=RGB(0xe9ecee),b=RGB(0x1d3f8f),y=RGB(0xf2b91e),g=RGB(0x1c262c);m.box(0,1.75,0,2.8,2.5,22,w);m.box(0,.9,0,2.84,.35,22,b);m.box(0,1.15,0,2.83,.12,22,y);m.box(0,2.15,0,2.85,.7,20.5,g);m.box(0,3.15,0,2.3,.35,21,RGB(0xaeb6ba));
-  if(nose){const k=nose;m.box(0,1.45,-k*12,2.5,1.7,2.2,b);m.box(0,2.3,-k*11.5,2.4,.8,1.4,g);m.box(-.8,1.2,-k*13.12,.3,.2,.05,[1,1,.9]);m.box(.8,1.2,-k*13.12,.3,.2,.05,[1,1,.9])}m.box(0,.4,-7,2,.7,3,RGB(0x333333));m.box(0,.4,7,2,.7,3,RGB(0x333333));return m.geo()}
-
 // ---- the player's bicycle and rider. Forward is -z, ground is y 0.
 function tube(a,b,r,mat,seg){const d=new V3().subVectors(b,a),g=new THREE.CylinderGeometry(r,r,d.length(),seg||8),o=new THREE.Mesh(g,mat);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new V3(0,1,0),d.normalize());return o}
 class Limb{ // two bones joined by a bending joint
