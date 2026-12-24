@@ -71,7 +71,7 @@ function bridge(W,scene,cars){const K=W.km,{mt,lit,R,LG,plas,conc,flat,glossy,ri
   // dish, air-conditioners
   k.add(flat,new THREE.SphereGeometry(.45,14,6,0,TAU,0,.9),M4(6.6,3.7,za-.4,-.9,.5,0),[.82,.82,.8]);for(const[x,y]of[[-.1,5.6],[12.6,4.9],[15.2,5.2]]){k.b(plas,x,y,zw+.2,.8,.55,.32,[.86,.86,.84]);k.add(flat,new THREE.CylinderGeometry(.2,.2,.02,16),M4(x-.12,y+.27,zw+.37,Math.PI/2),[.2,.2,.2])}
   k.b(slab,-.3,-.1,16.9,37.6,.16,9.4,[.52,.50,.46]);k.into(T);
-  for(const[x,z,a]of[[X0+1.75,16.15,Math.PI]]){const o=galant('KC 9701');o.position.set(x,.07,z);o.rotation.y=a;o.castShadow=o.receiveShadow=true;T.add(o)}{const o=new THREE.Mesh(motoGeo(0x23262b,0,true),VCs);o.position.set(X0+11.3,.07,19.7);o.rotation.set(0,Math.PI/2,.12);o.castShadow=true;T.add(o)}
+  for(const[x,z,a]of[[X0+1.75,16.15,Math.PI]]){const o=galant('KK 9701');o.position.set(x,.07,z);o.rotation.y=a;o.castShadow=o.receiveShadow=true;T.add(o)}{const o=new THREE.Mesh(motoGeo(0x23262b,0,true),VCs);o.position.set(X0+11.3,.07,19.7);o.rotation.set(0,Math.PI/2,.12);o.castShadow=true;T.add(o)}
   tokwan(W,T,X0,zw,h0);
   const gs=W.geos,pl=(g,L)=>plant(T,r,g,L);pl(gs.b2,[[1.4,21.2,.62],[3,20.8,.45],[14.8,21,.72],[17.4,20.4,.6],[12,21.4,.42],[-34,-6,1.3],[22,2,.9]]);pl(gs.b1,[[-32,-10,1.4],[-26,-13,1.2],[-20.5,-14.5,1],[-37,4,1.2],[16.2,21.6,.5]]);pl(gs.palm,[[-24,-15.5,1.1],[-34,14,.7],[-30,-14,1.2],[23,-8,1.1]]);
   // ---- railway: twin tracks with masts on both sides, seen from the deck
