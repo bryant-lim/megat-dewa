@@ -40,6 +40,8 @@ The **Places** button opens a list of landmarks. Pick one to go there straight a
 
 On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
 
+Under **Menu**, Music source can switch the soft music to Melody FM live. It plays the station's own stream, uses mobile data, and is not affiliated with this project.
+
 ## Run it yourself
 
 There is nothing to build. Serve the folder with any web server:
@@ -71,7 +73,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `rider.js`, `rider-guy.json`, `rider-girl.json` | The bicycle and riders |
 | `folk.js`, `folk.json` | Villagers |
 | `signals.js` | Traffic lights and street lamps |
-| `music.js`, `lang.js` | Background music, Chinese text |
+| `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
 | `lifts.js` | Floor heights around the landmarks |
 | `film.js` | Lighting, clouds and haze |
 | `models.js`, `autos.js` | Trees, people, cars and motorbikes |
