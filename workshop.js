@@ -3,8 +3,10 @@
 const WSHOP={x:101.2,z:-4144.7,fx:.788,fz:-.616};
 WSHOP.at=(x,z)=>[WSHOP.x+WSHOP.fz*x+WSHOP.fx*z,WSHOP.z-WSHOP.fx*x+WSHOP.fz*z];
 WSHOP.to=(X,Z)=>{const a=X-WSHOP.x,b=Z-WSHOP.z;return[a*WSHOP.fz-b*WSHOP.fx,a*WSHOP.fx+b*WSHOP.fz]};
+// angle of the roadside sign from the house front: it faces traffic coming along the near side
+const WSIGN=1.12;
 // footprints the ride collides with, added before the building index is made
-function wshopPrep(W){const f=(x,z,w,d)=>{const p=WSHOP.at(x,z);W.buildings.push({i:9e4+x,x:p[0],z:p[1],w,d,a:Math.atan2(-WSHOP.fx,WSHOP.fz),c:WSHOP.fz,s:-WSHOP.fx,k:9,f:0})};f(2.6,-9.1,9,8.6);f(14,-11,11.5,9);f(-11,8.4,1.9,2.2);f(-6.9,15.6,.3,.3);f(9.8,16.4,.3,.3);f(5.65,-1.35,1.5,1.8);f(3,-4.3,3.4,.6);
+function wshopPrep(W){const f=(x,z,w,d)=>{const p=WSHOP.at(x,z);W.buildings.push({i:9e4+x,x:p[0],z:p[1],w,d,a:Math.atan2(-WSHOP.fx,WSHOP.fz),c:WSHOP.fz,s:-WSHOP.fx,k:9,f:0})};f(2.6,-9.1,9,8.6);f(14,-11,11.5,9);f(-11,8.4,1.9,2.2);f(-6.9,15.6,.3,.3);f(9.8,16.4,.3,.3);f(5.65,-1.35,1.5,1.8);f(3,-4.3,3.4,.6);f(18.6,21.4,.3,.3);{const p=WSHOP.at(18.2,22),a=Math.atan2(-WSHOP.fx,WSHOP.fz)+WSIGN;W.buildings.push({i:90100,x:p[0],z:p[1],w:1.7,d:.3,a,c:Math.cos(a),s:Math.sin(a),k:9,f:0})}
   let b=null,d=1e9;for(const q of W.buildings){const e=Math.hypot(q.x-119.8,q.z+4119.5);if(q.k!==9&&e<d){d=e;b=q}}if(d<6){b.k=9;W.shoph=b}
   W.wshopKeep=(x,z)=>{if(Math.abs(x-WSHOP.x)>45||Math.abs(z-WSHOP.z)>45)return false;const[u,v]=WSHOP.to(x,z);return u>-13&&u<21&&v>-15&&v<23.6||u>-37&&u<-26&&v>9&&v<22}}
 class Bld extends Mesh3{
@@ -129,3 +131,32 @@ function farHills(D,W,scene,U){const n=2*D.m+1,E=new Float32Array(n*n);let i=0;f
     vertexShader:'varying vec3 N;varying float D;varying float h;void main(){vec3 v=position-cameraPosition;float d=length(v.xz);D=d;h=position.y;N=normalize(normal);v.y-=d*d/14900000.;float t=d<5000.?d:5000.+3300.*(1.-exp(-(d-5000.)/14000.));gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+v*(t/d),1.);}',
     fragmentShader:'varying vec3 N;varying float D;varying float h;uniform vec3 hz,sn,sc;uniform float dy,ra;void main(){float l=.42+.75*max(0.,dot(normalize(N),sn));vec3 c=mix(vec3(.10,.17,.10),vec3(.13,.20,.15),fract(h*.013));c=mix(c,vec3(.40,.39,.35),smoothstep(.52,.22,abs(normalize(N).y))*smoothstep(.35,.75,fract(sin(floor(h*.09))*43.7)*.6+.4*fract(h*.031))*.55);c*=l*(.25+sc)*max(dy,.03);float f=1.-exp(-D/mix(26000.,3800.,ra))*.84;f=max(f,1.-smoothstep(0.,90.,h)*(1.-f));gl_FragColor=vec4(pow(max(mix(c,hz,f),0.),vec3(2.2))*1.25,1.);}'});
   const o=new THREE.Mesh(g,mt);o.frustumCulled=false;o.renderOrder=-1;scene.add(o);W.hills=o;return ix.length/3}
+
+// roadside sign in front of the concrete pole, drawn by hand from the owner's photograph; the same face on both sides
+function wshopSign(W,scene){const{mt,flat,conc}=W.km,p=WSHOP.at(18.2,22),G=new THREE.Group(),k=new Kit(),gold='#dcc487';G.position.set(p[0],W.H(...p)+.02,p[1]);G.rotation.y=Math.atan2(WSHOP.fx,WSHOP.fz)-WSIGN;scene.add(G);W.sites.push({g:G,x:p[0],z:p[1],r:900});
+  const face=canvasTex(1280,1024,(g,w,h)=>{g.fillStyle='#17181a';g.fillRect(0,0,w,h);const F='Impact,"Arial Narrow",Outfit,Arial,sans-serif',txt=(s,x0,x1,y,px,font,c)=>{g.save();g.font=`${px}px ${font}`.replace(/^/,'800 ');g.textAlign='left';g.textBaseline='middle';const t=g.measureText(s).width;g.translate(x0*w,y*h);g.scale((x1-x0)*w/t,1);g.fillStyle=c||gold;g.fillText(s,0,0);g.restore()};
+    txt('BENGKEL MENGECAT KERETA',.045,.53,.115,82,F);'辉昇搥车电漆'.split('').forEach((c,i)=>txt(c,.085+i*.074,.085+i*.074+.056,.215,72,'"PingFang SC","Heiti SC","Noto Sans CJK SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif'));
+    g.save();g.translate(0,h*.085);// the phone number on the real sign is left out on purpose
+    // car outline: a tapered roof line, the window under it, a front wing and the tail
+    const P=(x,y)=>[x*w,y*h],sh=(...a)=>{g.fillStyle=gold;g.beginPath();g.moveTo(...P(...a[0]));for(const q of a.slice(1))q.length===2?g.lineTo(...P(...q)):q.length===4?g.quadraticCurveTo(...P(q[0],q[1]),...P(q[2],q[3])):g.bezierCurveTo(...P(q[0],q[1]),...P(q[2],q[3]),...P(q[4],q[5]));g.closePath();g.fill()};
+    sh([.285,.440],[.340,.335,.400,.285,.480,.285],[.580,.288,.640,.350,.700,.420],[.735,.460,.785,.505],[.785,.535],[.730,.500,.690,.450],[.620,.360,.560,.318,.475,.318],[.410,.318,.350,.360,.315,.455]);
+    sh([.330,.468],[.370,.405,.475,.372],[.405,.420,.385,.452],[.52,.478,.665,.478],[.690,.496],[.655,.503],[.50,.500,.330,.482]);
+    sh([.026,.640],[.030,.555,.125,.500],[.125,.528],[.080,.550,.062,.580],[.056,.640]);sh([.028,.600],[.060,.560,.125,.545],[.125,.555],[.07,.575,.045,.61]);
+    sh([.880,.468],[.918,.400,.940,.372],[.990,.360],[.972,.420,.930,.478]);
+    txt('HS',.118,.318,.572,350,F);txt('2K',.795,.930,.578,262,F);
+    // "Spray" as brush strokes
+    g.strokeStyle=gold;g.lineCap=g.lineJoin='round';const br=(lw,...a)=>{g.lineWidth=lw;g.beginPath();g.moveTo(...P(...a[0]));for(let i=1;i<a.length-1;i++){const m=i===a.length-2?a[i+1]:[(a[i][0]+a[i+1][0])/2,(a[i][1]+a[i+1][1])/2];g.quadraticCurveTo(...P(...a[i]),...P(...m))}g.stroke()};
+    br(21,[.462,.535],[.468,.500],[.420,.500],[.372,.535],[.385,.568],[.440,.590],[.445,.630],[.400,.662],[.345,.655],[.338,.628]);
+    br(17,[.455,.640],[.482,.600],[.494,.578],[.470,.650],[.440,.735]);br(15,[.478,.622],[.505,.572],[.532,.585],[.520,.630],[.492,.648],[.474,.638]);
+    br(16,[.522,.632],[.550,.596],[.556,.570],[.566,.590],[.590,.588],[.572,.622],[.576,.650],[.596,.638]);
+    br(15,[.660,.588],[.632,.570],[.604,.606],[.602,.646],[.630,.644],[.656,.594],[.646,.632],[.656,.650],[.676,.632]);
+    br(16,[.690,.580],[.676,.626],[.694,.650],[.722,.622],[.738,.578],[.722,.650],[.694,.728],[.660,.738],[.668,.708],[.712,.676],[.768,.628]);
+    sh([.325,.690],[.925,.690],[.925,.708],[.325,.708]);g.restore();
+    g.fillStyle='rgba(120,120,112,.05)';const r=rng(817);for(let i=0;i<60;i++)g.fillRect(r()*w,r()*h,2+r()*5,60+r()*200);grain(g,w,h,.12)});
+  const fm=mt(face,1),wh=[.86,.87,.86],w=1.62,h=1.3,y=1.72;for(const s of[1,-1]){const z=s*.125;k.q(fm,[-s*w/2,y,z],[s*w/2,y,z],[s*w/2,y+h,z],[-s*w/2,y+h,z],[1,1,1],[0,0,1,1]);
+    // white frame round each face
+    for(const[X,Y,a,b]of[[0,y-.045,w+.09,.045],[0,y+h,w+.09,.045],[-w/2-.022,y,.045,h],[w/2+.022,y,.045,h]])k.b(flat,X,Y,s*.115,a,b,.05,wh)}
+  k.b(flat,0,y-.02,0,w,h+.04,.2,[.70,.72,.72]);
+  // posts: painted steel on one side, rusty on the other, and the small blank panel on top
+  k.b(flat,-w/2+.10,0,0,.075,y,.075,[.44,.51,.56]);k.b(flat,w/2+.075,0,0,.075,y+h+.02,.11,[.56,.40,.28]);k.b(flat,w/2+.075,.9,.058,.05,1.5,.006,[.46,.25,.14]);k.b(flat,.48,y+h+.05,0,.56,.62,.03,[.90,.92,.92]);k.b(flat,.78,y+h+.05,0,.035,.62,.05,[.40,.27,.18]);
+  k.into(G);const c=new Kit(),q=WSHOP.at(18.6,21.4),L=G.worldToLocal?(G.updateMatrixWorld(true),G.worldToLocal(new V3(q[0],G.position.y,q[1]))):new V3();c.add(conc,new THREE.CylinderGeometry(.10,.165,8.4,8),M4(L.x,4.2,L.z),[.93,.92,.88]);c.into(G)}

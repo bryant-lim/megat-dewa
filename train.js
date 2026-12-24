@@ -1,5 +1,9 @@
 // The old KTM express: a silver diesel with its generator car and five coaches, modelled by eye from a photograph.
 // Front is -z and y 0 is the top of the rail. All paintwork shares one hand-drawn sheet.
+// the road crossing on the lines, south of the K106 bridge
+const LX={x:1350.1,z:862,
+  // no trees between the watching place and the line, or right beside it
+  hooks(W){const k=W.keep;W.keep=(x,z)=>{if(k(x,z))return true;const X=x-this.x,Z=z-this.z;if(Math.abs(X)>90||Math.abs(Z)>90)return false;const a=X*.6+Z*.8,o=X*.8-Z*.6;return Math.abs(a)<85&&o>-9&&o<21||Math.hypot(x-1362.5,z-851.5)<15}}};
 const TRAIN={off:[0,19.7,40.7,61.7,82.7,103.7,124.7],bog:[4.7,7,7,7,7,7,7],
   kind:i=>i===0?0:i===1?1:2,
   make(){const TW=2048,TH=1024,tx=canvasTex(TW,TH,(g,w,h)=>{const r=rng(25110);g.fillStyle='#fff';g.fillRect(0,0,w,h);

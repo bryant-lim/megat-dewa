@@ -17,7 +17,7 @@ Ride the bicycle, or get off and walk, right in your browser. In English or 中�
 - Masjid Jame' Assalam
 - The rice mill with the green silos
 - Hui Car Paint Workshop
-- Bukit Mok Cun (Bukit Kodiang), with a hiking trail to a lookout below the cliff
+- Bukit Mok Cun, with a hiking trail to a lookout below the cliff
 
 The roads and most building positions come from real map data. The four traffic-light junctions are mapped too, but the street lamps are placed by judgement. The buildings, vehicles and people are modelled by eye, so they are likenesses and not exact copies. Some details are guesses. If you know the place better, please correct them.
 
@@ -42,7 +42,7 @@ The **中文 / EN** button at the top switches language. The **Places** button o
 
 On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
 
-A train passes every 5 minutes. Under **Menu** you can change that to 2 or 10 minutes, turn it off, or call one straight away (key **T**). The times are the game's own, not the KTM timetable.
+A train passes at a random time, 3 to 5 minutes after the last one. A banner appears 30 seconds before, with a button that takes you to the railway crossing to watch. Under **Menu** you can choose every 5 or 10 minutes instead, turn trains off, or call one straight away (key **T**). The times are the game's own, not the KTM timetable.
 
 The ride plays live radio by default (Melody FM). It uses the station's own stream and mobile data, and is not affiliated with this project. Under **Menu**, Music source switches to soft music that needs no data.
 
