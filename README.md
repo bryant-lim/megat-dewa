@@ -38,9 +38,9 @@ The roads and most building positions come from real map data. The four traffic-
 | N | Music on or off |
 | T | Call a train |
 
-The **中文 / EN** button at the top switches language. The **Places** button opens a list of landmarks. Pick one to go there straight away.
+The **中文 / EN** button at the top switches language. Choose **Ride, Drive or Walk** on the first page, or later under **Menu**. The **Places** button opens a list of landmarks. Pick one to go there straight away.
 
-On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
+On a phone, turn it sideways and use the on-screen joystick and buttons. Choose Low graphics if it feels slow.
 
 You can cycle, walk or drive. The cream Beetle waits near where you start and stays where you leave it. Traffic keeps to the left, and so should you. The car reaches about 90 km/h on the open road, or a little more with Shift.
 
