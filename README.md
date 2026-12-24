@@ -4,13 +4,13 @@ A tribute to my hometown, Megat Dewa in Kedah, Malaysia, where I lived about 30 
 
 Ride the bicycle, or get off and walk, right in your browser. In English or 中文.
 
-![Riding past Tok Wan House, with the K106 railway bridge on the right](docs/tok-wan-house.jpg)
+![Riding past Ah Gong House, with the K106 railway bridge on the right](docs/ah-gong-house.jpg)
 
 **[Play it here](https://megatdewa.creativatestudio.my/)**
 
 ## Places to find
 
-- Tok Wan House, my old house and the starting point
+- Ah Gong House, my old house and the starting point
 - The K106 bridge over the railway, with paddy fields on both sides
 - SJK(C) Pei Min and SMK Megat Dewa
 - Keng Heng Beow (庆兴庙) and Wat Boonyaram (วัดบุญญาราม) in Padang Sera
@@ -90,7 +90,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `lifts.js` | Floor heights around the landmarks |
 | `film.js` | Lighting, clouds and haze |
 | `models.js`, `autos.js` | Trees, people, cars and motorbikes |
-| `tokwan.js`, `bridge.js` | Tok Wan House and the K106 bridge |
+| `tokwan.js`, `bridge.js` | Ah Gong House and the K106 bridge |
 | `mill.js`, `places.js`, `landmarks.js` and the rest | Landmarks |
 | `tex/` | Surface textures |
 

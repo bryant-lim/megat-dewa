@@ -35,7 +35,7 @@ function coachBus(){const m=new Mesh3(),W=2.48,E=-5.75,L=11.5,gn=[.22,.56,.16],b
   wheelSet(m,.50,[[-1.07,-3.2,.30],[1.07,-3.2,.30],[-1.0,2.6,.50],[1.0,2.6,.50]]);return m.geo()}
 {const f=addAutos;addAutos=k=>{f(k);k.push({g:coachBus(),v:1,big:true,nk:4,wt:2,len:5.8});k.push({g:carGeo(0xa39a8a,'wira'),v:1,nk:5,wt:4})}}
 
-// early-eighties white four-door saloon parked at Tok Wan House, by eye from one photograph
+// early-eighties white four-door saloon parked at Ah Gong House, by eye from one photograph
 CARS.galant={L:2.22,W:.84,belt:.90,roof:1.375,nose:.725,cowl:-.86,wt:-.24,rt:.74,rb:1.36,tail:.93,wz:[-1.35,1.17],r:.295,cf:.055,cr:.05,ce:.035,cp:.40};
 FACE.galant=(m,k,c,S,q)=>{const z=-k.L,e=k.L,bk=[.045,.046,.05],b2=[.075,.077,.082],cr=[.80,.81,.82],ln=[.80,.85,.88],am=[.96,.36,.06],b=q.b;
   // slatted grille between big square lamps with amber corners

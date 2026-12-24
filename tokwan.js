@@ -1,4 +1,4 @@
-// Tok Wan House: the red tractor, the lily pond and the old man on the bench. All modelled by eye.
+// Ah Gong House: the red tractor, the lily pond and the old man on the bench. All modelled by eye.
 function tokTractor(K){const k=new Kit(),{flat,glossy,plas,mt}=K,red=[.74,.07,.08],dr=[.50,.07,.09],blk=[.10,.10,.105],oil=[.17,.16,.155],rim=[.86,.84,.78],rust=[.36,.20,.15],st=[.20,.21,.20],cyl=(m,a,b,h,x,y,z,rx,rz,c,n)=>k.add(m,new THREE.CylinderGeometry(a,b,h,n||20),M4(x,y,z,rx||0,0,rz||0),c),H=Math.PI/2;
   const rub=mt(canvasTex(128,128,(g,w,h)=>{g.fillStyle='#3b3a38';g.fillRect(0,0,w,h);speck(g,0,0,w,h,900,30,110)},true),.5);
   const wheel=(x,y,z,R,w,rr,lug)=>{const s=Math.sign(x);k.add(rub,new THREE.LatheGeometry([[rr,-w/2],[R*.90,-w*.52],[R*.97,-w*.40],[R*(lug?.965:1),-w*.2],[R*(lug?.965:1),w*.2],[R*.97,w*.40],[R*.90,w*.52],[rr,w/2]].map(p=>new THREE.Vector2(...p)),36),M4(x,y,z,0,0,H),[.42,.42,.42]);
