@@ -1,8 +1,8 @@
 // Lunar New Year: lanterns at the house, the workshop, the school and the temples, three giant dragon joss sticks
-// in the yard of Keng Heng Beow, the red hall lit up opposite, family and visitors, red clothes for the two on the bench, and festive songs. One switch in the menu
-// (CNY.on) takes all of it down again. It comes down by itself after Chap Goh Meh.
-const CNY={on:true,end:Date.UTC(2027,1,20,16), // midnight in Malaysia at the end of 20 February 2027
-  season:()=>Date.now()<CNY.end,
+// in the yard of Keng Heng Beow, the red hall lit up opposite, family and visitors, red clothes for the two on the bench, and festive songs.
+// CNY.on is what this visitor sees. Set live to true to put it up for everyone; it comes down by itself after Chap Goh Meh.
+const CNY={live:false,on:false,end:Date.UTC(2027,1,20,16), // midnight in Malaysia at the end of 20 February 2027
+  season:()=>CNY.live&&Date.now()<CNY.end,
   bbq:[-6.9,5.8],table:[-10.4,2],sites:[],solids:[],lights:[],smoke:[],glow:[],folk:[],built:false,
   // where the joss sticks stand, in the temple's own frame, and the four tall poles that carry the lantern ropes over the yard
   joss:[-3.4,32.2],khP:[[-16.6,25],[8.2,23.2],[5.2,43.4],[-8.4,42.4]],
@@ -20,7 +20,7 @@ function cnyPrep(W){const BL=W.buildings,add=(p,w,d,fx,fz)=>{solid(BL,p[0],p[1],
 const cnyShut=s=>{if(!CNY.on||s.c!==3)return false;const[u,v]=KH.to(s.ax+s.dx/2,s.az+s.dz/2);return u>-24&&u<15&&v>18&&v<38};
 // put everything up or take it down
 function cnySet(W,on){for(const s of CNY.sites)s.off=!on;for(const g of CNY.smoke)g.visible=false;for(const[b,w,d]of CNY.solids){b.w=on?w:-9;b.d=on?d:-9}
-  SL.more=SL.more.filter(l=>!l.cny);if(on)SL.more.push(...CNY.lights);LF.at=null;if(W.dress)W.dress(on)}
+  SL.more=SL.more.filter(l=>!l.cny);if(on)SL.more.push(...CNY.lights);LF.at=null;if(W.dress)W.dress(on);if(CNY.car)CNY.car.show(on)}
 
 // ---- one dragon joss stick, foot at y 0, about 5.2 m tall, faces +z
 function jossStick(K,C,seed){const k=new Kit(),{flat,plas}=K,orn=CNY.orn,r=rng(seed),cyl=(a,b,h,y,c,n)=>k.add(plas,new THREE.CylinderGeometry(a,b,h,n||18),M4(0,y+h/2,0),c),red=[.52,.05,.05];
@@ -43,11 +43,44 @@ function jossStick(K,C,seed){const k=new Kit(),{flat,plas}=K,orn=CNY.orn,r=rng(s
   cyl(.215,.20,.09,y1-.02,[.86,.62,.16]);cyl(.150,.165,.34,y1+.05,[.50,.13,.16]);cyl(.146,.150,.05,y1+.39,[.62,.58,.54]);
   return k}
 
+// ---- the Beetle: paper-cuts on the paint, a red silk ball and small lanterns outside, a knot, oranges and ang pows inside
+function cnyCar(W,B){const K=W.km,{flat,plas}=K,orn=CNY.orn,gd=[.88,.62,.15],rd=[.62,.03,.04],G=new THREE.Group(),kf='"KaiTi","STKaiti","Kaiti SC","BiauKai","DFKai-SB",'+CJK,R='#ff0000',Y='#ffff00';B.body.add(G);
+  const bloom=(g,x,y,r,a)=>{g.save();g.translate(x,y);g.rotate(a);for(let i=0;i<5;i++){g.rotate(TAU/5);g.fillStyle=R;g.beginPath();g.ellipse(0,-r*.56,r*.42,r*.46,0,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=r*.07;g.beginPath();g.moveTo(0,-r*.42);g.lineTo(0,-r*.78);g.stroke()}g.fillStyle=Y;g.beginPath();g.arc(0,0,r*.20,0,7);g.fill();g.strokeStyle=Y;g.lineWidth=r*.05;for(let i=0;i<10;i++){g.rotate(TAU/10);g.beginPath();g.moveTo(0,-r*.2);g.lineTo(0,-r*.42);g.stroke();g.beginPath();g.arc(0,-r*.45,r*.055,0,7);g.fill()}g.restore()};
+  // one side of the car, front to the left; q flips the picture but not the writing. 1.62 m by .62 m
+  const side=(g,q)=>{const X=x=>q?1024-x:x,r=rng(12);g.strokeStyle=R;g.lineCap='round';const br=(P,w)=>{for(let i=0;i<24;i++){const f=t=>{const u=1-t;return[u*u*P[0]+2*u*t*P[2]+t*t*P[4],u*u*P[1]+2*u*t*P[3]+t*t*P[5]]},a=f(i/24),b=f((i+1)/24);g.lineWidth=lerp(w,w*.25,i/24);g.beginPath();g.moveTo(X(a[0]),a[1]);g.lineTo(X(b[0]),b[1]);g.stroke()}};
+    br([1010,60,720,30,420,96],15);br([720,56,560,150,610,250],9);br([860,48,800,130,850,205],8);br([560,72,430,30,300,54],7);br([640,120,730,170,745,235],6);
+    for(const[x,y,s]of[[905,70,46],[790,60,40],[850,190,42],[690,110,50],[610,240,44],[560,70,44],[440,88,36],[745,240,34],[330,54,32],[958,130,30]])bloom(g,X(x),y,s,r()*6);
+    for(let i=0;i<16;i++){const x=300+r()*690,y=30+r()*230;g.fillStyle=i%3?R:Y;g.beginPath();g.arc(X(x),y,5+r()*6,0,7);g.fill()}
+    g.font='900 104px '+kf;g.textAlign='center';g.textBaseline='middle';[...'出入平安'].forEach((c,i)=>{const x=X(300)+(i-1.5)*118,y=232;g.fillStyle=R;g.beginPath();g.arc(x,y,55,0,7);g.fill();g.fillStyle=Y;g.font='900 76px '+kf;g.fillText(c,x,y+4);g.strokeStyle=Y;g.lineWidth=3.5;g.beginPath();g.arc(x,y,48,0,7);g.stroke()});
+    for(let i=0;i<9;i++){const x=X(70+i*56),y=338;g.strokeStyle=R;g.lineWidth=9;g.beginPath();g.arc(x,y,22,Math.PI,0);g.stroke();g.strokeStyle=Y;g.lineWidth=4;g.beginPath();g.arc(x,y,10,Math.PI,0);g.stroke()}};
+  const pic=(w,h,f)=>canvasTex(w,h,(g)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);f(g)});
+  B.fest.fS.value=pic(1024,784,g=>{g.save();side(g,true);g.restore();g.translate(0,392);side(g,false)});
+  B.fest.fB.value=pic(512,512,g=>{g.translate(256,256);g.save();g.rotate(Math.PI/4);g.fillStyle=R;g.fillRect(-168,-168,336,336);g.strokeStyle=Y;g.lineWidth=8;g.strokeRect(-150,-150,300,300);g.lineWidth=3;g.strokeRect(-138,-138,276,276);g.restore();g.font='900 250px '+kf;g.textAlign='center';g.textBaseline='middle';g.fillStyle=Y;g.fillText('福',0,8);for(let i=0;i<4;i++){g.save();g.rotate(i*Math.PI/2);g.fillStyle=Y;for(const[x,y,q]of[[0,-176,9],[-15,-162,7],[15,-162,7]]){g.beginPath();g.arc(x,y,q,0,7);g.fill()}g.restore()}});
+  // silk ball on the nose with two short tails
+  {const k=new Kit(),c=new V3(0,.800,-1.850),n=LITE?26:40;k.add(orn,new THREE.SphereGeometry(.075,14,10),M4(c.x,c.y,c.z),rd);for(let i=0;i<n;i++){const y=1-(i+.5)/n*2,a=i*2.39996,q=Math.sqrt(1-y*y),d=new V3(Math.cos(a)*q,y,Math.sin(a)*q),m=new THREE.Matrix4().compose(d.clone().multiplyScalar(.078).add(c),new THREE.Quaternion().setFromUnitVectors(new V3(0,1,0),d).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0,1,0),i*1.3)),new V3(1,1,.62));k.add(orn,new THREE.TorusGeometry(.030,.0135,LITE?5:7,LITE?10:16),m,i%5?rd:[.80,.07,.06])}
+    k.add(orn,new THREE.SphereGeometry(.020,12,8),M4(0,.815,-1.975),gd);
+    for(const s of[-1,1]){for(let j=0;j<3;j++)k.taper(orn,[[s*.03,.77,-1.86+j*.006],[s*(.10+j*.022),.70,-1.885+j*.008],[s*(.13+j*.030),.60,-1.905+j*.008],[s*(.15+j*.034),.52,-1.900+j*.010]],.020,.024,rd,LITE?8:14,6);k.add(orn,new THREE.SphereGeometry(1,8,6),M4(s*.184,.515,-1.893,0,0,0,.055,.010,.022),gd)}
+    // hooks for the small lanterns on both bumpers
+    for(const z of[-1,1])for(const s of[-1,1])k.beam(orn,[s*.49,.607,z*1.955],[s*.49,.604,z*2.085],.010,.010,gd);k.into(G)}
+  const H=[],hang=(x,y,z,w,f)=>{const g=new THREE.Group();g.position.set(x,y,z);G.add(g);const k=new Kit();f(k,g);k.into(g);H.push({g,w,a:0,b:0,va:0,vb:0,p:H.length*1.3})},lamp=(k,g,y,r)=>{const o=new THREE.Mesh(CNY.bulbG,W.lantern);o.scale.setScalar(r);o.position.y=y;g.add(o);const t=new THREE.Mesh(CNY.trimG,CNY.trimM);t.scale.setScalar(r);t.position.y=y;g.add(t)};
+  for(const z of[-1,1])for(const s of[-1,1])hang(s*.49,.602,z*2.085,7,(k,g)=>lamp(k,g,-.078,.057));
+  // a red knot under the mirror
+  hang(0,1.292,-.388,8.5,k=>{const y=-.062,L=.030;k.beam(orn,[0,0,0],[0,y+.034,0],.0022,.0022,rd);for(let i=-2;i<=2;i++)for(const q of[-1,1]){const o=i*.0072,c=Math.SQRT1_2,f=(u,v)=>[(u-v*q)*c*(q>0?1:-1),y+(u+v*q)*c,(i%2?1:-1)*q*.0012],e=(u)=>q>0?f(u,o):f(o,-u);k.beam(orn,e(-L*.72),e(L*.72),.0052,.0040,[.78,.03,.04])}
+    for(const[a,b]of[[1,0],[-1,0],[0,-1],[0,1]])for(const o of a?[-.010,.004]:[0])k.add(orn,new THREE.TorusGeometry(.0085,.0022,6,14),M4(a*(.030+Math.abs(o)*.2),y+b*.030+o+(a?.003:0),0),[.78,.03,.04]);
+    k.add(orn,new THREE.SphereGeometry(.0085,12,10),M4(0,y-.046,0),gd);k.add(orn,new THREE.CylinderGeometry(.0065,.0085,.012,12),M4(0,y-.060,0),gd);for(let i=0;i<9;i++){const a=i/9*TAU;k.beam(orn,[Math.cos(a)*.005,y-.064,Math.sin(a)*.005],[Math.cos(a)*.0095,y-.128,Math.sin(a)*.0095],.0042,.0042,i%3?[.78,.03,.04]:gd)}});
+  // mandarin oranges on the dashboard, ang pows in the cane shelf
+  {const k=new Kit(),o=(x,y,z,r)=>{k.add(orn,new THREE.SphereGeometry(r,18,12),M4(x,y,z,0,0,0,1,.86,1),[.90,.30,.02]);k.beam(flat,[x,y+r*.8,z],[x+.004,y+r*1.12,z],.004,.004,[.20,.24,.06]);k.add(orn,new THREE.SphereGeometry(1,10,6),M4(x+.018,y+r*1.02,z+.004,0,.5,.35,.024,.0025,.011),[.07,.26,.05])};
+    k.add(orn,new THREE.CylinderGeometry(.075,.058,.012,26),M4(-.18,1.050,-.640),rd);k.add(orn,new THREE.TorusGeometry(.074,.0035,6,30),M4(-.18,1.056,-.640,Math.PI/2),gd);o(-.215,1.084,-.632,.033);o(-.146,1.084,-.636,.033);o(-.181,1.128,-.634,.031);
+    const an=K.pic(128,208,.085,.138,(g,a,b)=>{g.fillStyle='#c0121c';g.fillRect(0,0,a,b);g.strokeStyle='#f0c050';g.lineWidth=5;g.strokeRect(7,7,a-14,b-14);g.beginPath();g.arc(a/2,b*.40,37,0,7);g.stroke();g.fillStyle='#f4c955';g.font='900 54px '+kf;g.textAlign='center';g.textBaseline='middle';g.fillText('福',a/2,b*.40+3);g.fillRect(a*.25,b*.72,a*.5,5);g.fillRect(a*.32,b*.79,a*.36,5)});
+    for(const[i,x]of[-.44,-.36,-.29].entries()){const m=new THREE.Mesh(an.geometry||new THREE.PlaneGeometry(.085,.138),an.material||an);m.position.set(x,.783,-.545+i*.006);m.rotation.set(-.38,0,(i-1)*.16);G.add(m)}k.into(G)}
+  G.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});let v0=0;
+  CNY.car={G,show(on){G.visible=on;B.fest.fOn.value=on?1:0},tick(dt,T){if(!G.visible||!dt)return;const v=(B.kmh||0)/3.6,ac=clamp((v-v0)/dt,-6,6)/9.8,la=clamp(v*v*(B.st||0)/24,-.5,.5);v0=v;const h=Math.min(dt,.04);for(const q of H){const n=.012*Math.min(1,v/6)*Math.sin(T*9+q.p);q.va+=((-ac*.7-q.a)*q.w*q.w-q.va*1.6)*h;q.vb+=((la*.8+n-q.b)*q.w*q.w-q.vb*1.6)*h;q.a+=q.va*h;q.b+=q.vb*h;q.g.rotation.set(clamp(q.a,-.6,.6),0,clamp(q.b,-.6,.6))}}}}
+
 // ---- all the decorations
 function cnyBuild(W,scene){const K=W.km,{flat,glossy,plas}=K,gd=[.88,.62,.15],rd=[.62,.05,.05];CNY.orn=K.mt(null,1,{specular:0x777766,shininess:55});CNY.built=true;CNY.W=W;CNY.scene=scene;W.lantern.emissive.setRGB(1,.56,.36);
   // lantern: ribbed bulb with gold caps, a silk tassel and its hook
   const pf=[[.30,-.80],[.56,-.70],[.84,-.45],[1,0],[.84,.45],[.56,.70],[.30,.80]],cv=new THREE.CatmullRomCurve3(pf.map(p=>new V3(p[0],p[1],0))),bulb=new THREE.LatheGeometry(cv.getPoints(LITE?8:14).map(p=>new THREE.Vector2(p.x,p.y)),LITE?14:22);
-  const trim=(()=>{const k=new Kit(),c=(a,b,h,y,q,n)=>k.add(flat,new THREE.CylinderGeometry(a,b,h,n||12),M4(0,y,0),q);c(.34,.36,.14,.84,gd);c(.36,.34,.14,-.84,gd);c(.015,.015,.50,1.12,rd,4);c(.05,.05,.12,-1.0,gd,8);c(.10,.17,.62,-1.36,[.80,.10,.06],9);c(.115,.115,.07,-1.10,gd,9);const G=new THREE.Group();k.into(G);return G.children[0]})();
+  const trim=(()=>{const k=new Kit(),c=(a,b,h,y,q,n)=>k.add(flat,new THREE.CylinderGeometry(a,b,h,n||12),M4(0,y,0),q);c(.34,.36,.14,.84,gd);c(.36,.34,.14,-.84,gd);c(.015,.015,.50,1.12,rd,4);c(.05,.05,.12,-1.0,gd,8);c(.10,.17,.62,-1.36,[.80,.10,.06],9);c(.115,.115,.07,-1.10,gd,9);const G=new THREE.Group();k.into(G);return G.children[0]})();bulb.computeBoundingSphere();trim.geometry.computeBoundingSphere();CNY.bulbG=bulb;CNY.trimG=trim.geometry;CNY.trimM=trim.material;
   const site=(F,y,rad)=>{const G=new THREE.Group(),k=new Kit(),L=[];G.position.set(F.x,y,F.z);G.rotation.y=Math.atan2(F.fx,F.fz);scene.add(G);const s={g:G,x:F.x,z:F.z,r:rad||900};W.sites.push(s);CNY.sites.push(s);
     const at=F.wb?(u,v)=>WB.at(u,-v):(u,v)=>[F.x+F.fz*u+F.fx*v,F.z-F.fx*u+F.fz*v];
     const o={G,k,L,lamp:(x,y,z,R)=>L.push([x,y,z,R]),
@@ -177,7 +210,7 @@ function cnyFolk(P,dt,T,gfx,bump){const n=gfx==='low'?[6,8,8]:gfx==='med'?[10,15
       put(p);const dx=e[0]-p[0],dz=e[1]-p[1],l=Math.hypot(dx,dz)||1;q.dx=dx/l;q.dz=dz/l;const y=Math.atan2(-dx,-dz);if(q.yaw===null)q.yaw=y;q.yaw+=Math.atan2(Math.sin(y-q.yaw),Math.cos(y-q.yaw))*Math.min(1,dt*7);g.rotation.y=q.yaw;q.ph+=dt*v*g.stride/(d.kid||1)*.8;g.walk(q.ph,v,T+q.i*3)}
     else{if(q.yaw===null){const p=w(...d.at),f=w(...d.f);put(p);q.yaw=g.rotation.y=Math.atan2(p[0]-f[0],p[1]-f[1])}g.walk(0,0,T+q.i*3)}
     if(d.F!=='HL')bump(g.position,dt)}}
-function cnyTick(P,dt,T,dark,gfx,bump){if(!CNY.built)return;for(const m of CNY.glow)m.emissiveIntensity=dark?.55:.2;if(CNY.bulb)dark?CNY.bulb.color.setRGB(3.0,1.9,.75):CNY.bulb.color.setRGB(.85,.78,.55);cnyFolk(P,dt,T,gfx,bump);if(CNY.coal){const q=.8+.12*Math.sin(T*2.3)+.08*Math.sin(T*7.1);dark?CNY.coal.color.setRGB(2.6*q,.62*q,.10*q):CNY.coal.color.setRGB(.95*q,.26*q,.06*q)}for(const s of CNY.smoke){const near=CNY.on&&Math.hypot(P.x-s.u.x,P.z-s.u.z)<140;s.visible=near;if(!near)continue;const u=s.u,t=(T*.11+u.p)%1;s.position.set(u.x+t*t*1.5+Math.sin(T*.8+u.n)*.10*t*2,u.y+t*2.6,u.z+t*t*.7+Math.cos(T*.6+u.n*1.7)*.10*t*2);s.scale.setScalar((.10+t*.95)*(.4+.6*u.k));s.material.opacity=.42*u.k*Math.min(1,t*9)*Math.pow(1-t,1.6);s.material.color.setScalar(dark?.32:.86)}}
+function cnyTick(P,dt,T,dark,gfx,bump){if(!CNY.built)return;if(CNY.car)CNY.car.tick(dt,T);for(const m of CNY.glow)m.emissiveIntensity=dark?.55:.2;if(CNY.bulb)dark?CNY.bulb.color.setRGB(3.0,1.9,.75):CNY.bulb.color.setRGB(.85,.78,.55);cnyFolk(P,dt,T,gfx,bump);if(CNY.coal){const q=.8+.12*Math.sin(T*2.3)+.08*Math.sin(T*7.1);dark?CNY.coal.color.setRGB(2.6*q,.62*q,.10*q):CNY.coal.color.setRGB(.95*q,.26*q,.06*q)}for(const s of CNY.smoke){const near=CNY.on&&Math.hypot(P.x-s.u.x,P.z-s.u.z)<140;s.visible=near;if(!near)continue;const u=s.u,t=(T*.11+u.p)%1;s.position.set(u.x+t*t*1.5+Math.sin(T*.8+u.n)*.10*t*2,u.y+t*2.6,u.z+t*t*.7+Math.cos(T*.6+u.n*1.7)*.10*t*2);s.scale.setScalar((.10+t*.95)*(.4+.6*u.k));s.material.opacity=.42*u.k*Math.min(1,t*9)*Math.pow(1-t,1.6);s.material.color.setScalar(dark?.32:.86)}}
 
 // ---- festive songs, played live by the browser: plucked strings, bamboo flute, lion-dance drum, gong and cymbals.
 // The tunes are traditional and free to use: 拜新年 (Shanxi folk song), 新年好 (to the old tune of Clementine)

@@ -29,20 +29,23 @@ float door(vec3 p){vec2 q=p.zy;float a=sm(sm(q.x-.355,-.615-q.x,.10),sm(.335-q.y
   // the sky picture is small, so paint blurs it over a few taps instead of showing its pixels
   const TAP='textureCube( envMap, vec3( flipEnvMap * reflectVec.x, reflectVec.yz ) )',ENVS=THREE.ShaderChunk.envmap_fragment.replace(TAP,'softSky( vec3( flipEnvMap * reflectVec.x, reflectVec.yz ) )'),SOFT='\n#if defined( USE_ENVMAP ) && defined( ENVMAP_TYPE_CUBE )\nvec4 softSky(vec3 v){v=normalize(v);vec3 a=normalize(cross(v,vec3(.3,.9,.2))),b=cross(v,a);vec4 c=textureCube(envMap,v)*.2;for(int i=0;i<8;i++){float t=float(i)*.7854;c+=textureCube(envMap,v+(a*cos(t)+b*sin(t))*(i-(i/2)*2==0?.045:.10))*.1;}return c;}\n#endif\n';if(!THREE.ShaderChunk.envmap_fragment.includes(TAP))console.warn('beetle env');
   const vtx=s=>{s.vertexShader='varying vec3 vB;varying float vK;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;vK=uv.x;')};
-  const mk=(part,o)=>{const m=new THREE.MeshPhongMaterial(Object.assign({color:cream,shininess:110,specular:0x8a8c8c,envMap:ENV,combine:THREE.MixOperation,reflectivity:.17,side:THREE.DoubleSide},o));m.defines={USE_UV:''};m.customProgramCacheKey=()=>'vw-paint'+part;m.onBeforeCompile=s=>{vtx(s);s.fragmentShader='varying vec3 vB;varying float vK;float vShine;\n'+s.fragmentShader.replace('void main() {',cut+SOFT+'void main() {').replace('#include <color_fragment>',`#include <color_fragment>
-{vec3 p=vB;float aa=length(vec2(length(dFdx(p)),length(dFdy(p))))*.75+1e-5;vShine=1.;bool sh=vK<.5;float w=sh?win(p):1.,d=door(p);if(sh){float gw=length(vec2(length(vec2(dFdx(w),dFdy(w)))))/(length(vec2(length(dFdx(p)),length(dFdy(p))))+1e-6);if(w>-.012&&w<.2)w/=clamp(gw*1.15,.22,1.);}bool rd=sh&&p.x>.3&&d<0.;
+  // festive paper-cuts on the paint, off until CNY dresses the car: red channel is paper, green is gold
+  const FU={fOn:{value:0},fS:{value:null},fB:{value:null}};
+  const mk=(part,o)=>{const m=new THREE.MeshPhongMaterial(Object.assign({color:cream,shininess:110,specular:0x8a8c8c,envMap:ENV,combine:THREE.MixOperation,reflectivity:.17,side:THREE.DoubleSide},o));m.defines={USE_UV:''};m.customProgramCacheKey=()=>'vw-paint'+part;m.onBeforeCompile=s=>{vtx(s);Object.assign(s.uniforms,FU);s.fragmentShader='varying vec3 vB;varying float vK;float vShine;uniform float fOn;uniform sampler2D fS;uniform sampler2D fB;\n'+s.fragmentShader.replace('void main() {',cut+SOFT+'void main() {').replace('#include <color_fragment>',`#include <color_fragment>
+{vec3 p=vB;float dk=0.;bool dR=p.x>0.;float dt=(p.z+.62)/1.62,dh=(p.y-.34)/.62;vec2 dq=vec2(.5-p.x/.46,.5+((p.z+1.32)*.95+(p.y-.87)*.33)/.46);vec3 dS=texture2D(fS,vec2(dR?1.-dt:dt,dh*.5+(dR?.5:0.))).rgb,dB=texture2D(fB,dq).rgb;float aa=length(vec2(length(dFdx(p)),length(dFdy(p))))*.75+1e-5;vShine=1.;bool sh=vK<.5;float w=sh?win(p):1.,d=door(p);if(sh){float gw=length(vec2(length(vec2(dFdx(w),dFdy(w)))))/(length(vec2(length(dFdx(p)),length(dFdy(p))))+1e-6);if(w>-.012&&w<.2)w/=clamp(gw*1.15,.22,1.);}bool rd=sh&&p.x>.3&&d<0.;
 ${part?'if(!rd)discard;':'if(rd)discard;'}
 if(w<-.012)discard;
 #define LN(x,h) (1.-smoothstep(h,h+aa*1.6,abs(x)))
 if(!gl_FrontFacing){vec3 hl=vec3(.74,.65,.53),vn=vec3(.62,.53,.43),gm=vec3(.20,.37,.29);vec3 c=sh?(p.z<-.78||p.z>1.12?vec3(.05):mix(vn,p.y>1.385+.03*step(.0,p.z)&&p.z>-.40&&w>.05?hl:gm,smoothstep(.925,.931,p.y))):vec3(.035);if(sh&&abs(p.y-.915)<.007&&p.z>-.6)c=vec3(.50,.49,.46);if(sh&&p.y<.905&&p.y>.35&&p.z>-.78&&p.z<1.12)c*=.66+.34*smoothstep(.0,.006,abs(p.y-.70))*smoothstep(.0,.006,abs(p.z+.46))*smoothstep(.0,.006,abs(p.z-.27));if(sh&&p.y<.34)c=vec3(.08);if(w<.014)c=vec3(.05);diffuseColor.rgb=pow(c,vec3(2.2));vShine=0.;}
 else if(sh){
+ if(fOn>.5){vec3 m=vec3(0.);if(abs(p.x)>.4&&dt>0.&&dt<1.&&dh>0.&&dh<1.)m=dS;else if(p.z<-1.0&&p.y>.6&&abs(dq.x-.5)<.5&&abs(dq.y-.5)<.5)m=dB;dk=m.r;diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.50,.008,.014),vec3(.72,.42,.07),clamp(m.g/max(m.r,.01),0.,1.)),dk);}
  float g=0.;if(p.y>.33)g=max(g,LN(d,.0022)*step(.3,abs(p.x)));
  if(p.z<-.70){float hw=mix(.085,.505,pow(clamp((p.z+1.83)/1.03,0.,1.),.62));float e=max(abs(p.x)-hw,p.z+.80);g=max(g,LN(e,.0022));}
  if(p.z>1.0){float e=box2(vec2(p.x,p.y-.70),vec2(.40-.10*clamp((.95-p.y)/.45,0.,1.),.295),.14);g=max(g,LN(e,.0022));
   float v=box2(vec2(abs(p.x)-.155,p.y-.985+.00),vec2(.125,.030),.012);if(p.y>.9&&v<0.)g=max(g,smoothstep(.1,.25,abs(fract(p.x*62.)-.5)));}
  diffuseColor.rgb*=1.-.88*g;vShine=1.-g;
  float ch=LN(p.y-.968,.0062)*step(.36,abs(p.x))*step(-.80,p.z)*step(p.z,1.10);
- if(p.z<-.86&&p.z>-1.74)ch=max(ch,LN(p.x,.0065)*step(.55,p.y));
+ if(p.z<-.86&&p.z>-1.74)ch=max(ch,LN(p.x,.0065)*step(.55,p.y)*(1.-dk));
  ch=max(ch,smoothstep(aa,-aa,abs(w-.0175)-.0042));
  if(ch>.0){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.27,.28),ch);vShine=mix(vShine,3.2,ch);}
  float ru=smoothstep(.0135+aa,.0135-aa,w);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.004),ru);vShine*=1.-ru*.85;
@@ -141,9 +144,9 @@ float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);outgoingLight=before+
   const W4=[];for(const[x,z]of[[1,FZ],[-1,FZ],[1,RZ],[-1,RZ]]){const st=new THREE.Group(),sp=new THREE.Group();wG.into(sp);if(x<0)sp.scale.x=1;st.rotation.y=x<0?Math.PI:0;st.position.set(x*.655,WR,z);st.add(sp);G.add(st);W4.push({st,sp,x})}
   G.traverse(o=>{if(o.isMesh&&!gl.includes(o)&&o.geometry!==shell)o.castShadow=true});
   const RF=new Map();G.traverse(o=>{const m=o.material;if(m&&m.envMap)RF.set(m,m.reflectivity)});
-  let turn=0,dA=0;const api={G,body,gl,DX,seat:v(DX,.615,.235),wheelAt:SW,tilt:TL,get turn(){return turn},get door(){return dA},want:0,
+  let turn=0,dA=0;const api={G,body,gl,DX,fest:FU,kmh:0,st:0,seat:v(DX,.615,.235),wheelAt:SW,tilt:TL,get turn(){return turn},get door(){return dA},want:0,
     // steering angle, metres rolled, seconds
-    tick(dt,steer,dist,kmh,night,brake){turn+=(clamp(steer*4.4,-2.1,2.1)-turn)*(dt?Math.min(1,dt*14):1);sw.rotation.z=turn;for(const w of W4){if(w.st.position.z<0)w.st.rotation.y=(w.x<0?Math.PI:0)+steer;w.sp.rotation.x+=(w.x<0?1:-1)*dist/WR}dA+=clamp(this.want-dA,-dt*3.2,dt*2.6);door.rotation.y=dA;red.emissive.setRGB(brake?1.1:night?.42:0,brake?.05:night?.02:0,.01);head.color.set(night?0xfff6dc:0xaeb3b0);if(night)head.color.multiplyScalar(2.2);lens.emissive.setHex(night?0x6a6350:0);speedo(kmh,night)},
+    tick(dt,steer,dist,kmh,night,brake){this.kmh=kmh;this.st=steer;turn+=(clamp(steer*4.4,-2.1,2.1)-turn)*(dt?Math.min(1,dt*14):1);sw.rotation.z=turn;for(const w of W4){if(w.st.position.z<0)w.st.rotation.y=(w.x<0?Math.PI:0)+steer;w.sp.rotation.x+=(w.x<0?1:-1)*dist/WR}dA+=clamp(this.want-dA,-dt*3.2,dt*2.6);door.rotation.y=dA;red.emissive.setRGB(brake?1.1:night?.42:0,brake?.05:night?.02:0,.01);head.color.set(night?0xfff6dc:0xaeb3b0);if(night)head.color.multiplyScalar(2.2);lens.emissive.setHex(night?0x6a6350:0);speedo(kmh,night)},
     // daylight 0..1 dims every reflection
     sky(d){for(const[m,k]of RF)m.reflectivity=k*d},
     layer(l){G.traverse(o=>o.layers.set(l));for(const o of gl)o.visible=l===0}};
