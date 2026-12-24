@@ -90,7 +90,7 @@ const VCgrey=new THREE.MeshLambertMaterial({color:0x8b9196});
 function labels(){const L=[];for(const p of W.places){const d=Math.hypot(p.x-cam.position.x,p.z-cam.position.z);p.sp.visible=false;if(p.bd)p.bd.visible=d<900;const goal=route&&route.name===p.n;if((cfg.lab==='1'&&d<KR[p.k]||goal)&&riding)L.push([goal?0:d,p,d,goal])}L.sort((a,b)=>a[0]-b[0]);const used=[],pj=new V3();
   for(const[,p,d,goal]of L){if(used.length>11)break;const s=clamp(d,16,2600)*.056*(goal?1.25:1)*Math.min(1,cam.fov/62);p.sp.scale.set(s*p.ar,s,1);p.sp.position.set(p.x,W.H(p.x,p.z)+p.h+d*.012,p.z);pj.copy(p.sp.position).project(cam);if(pj.z>1)continue;{const hw=s*p.ar/d/cam.aspect/Math.tan(cam.fov*Math.PI/360)*1.05,hh=s/d/Math.tan(cam.fov*Math.PI/360)*2;if(used.some(u=>Math.abs(u[0]-pj.x)<u[2]+hw&&Math.abs(u[1]-pj.y)<hh))continue;used.push([pj.x,pj.y,hw])}p.sp.visible=true;p.sp.material.opacity=goal?1:clamp((KR[p.k]-d)/120,0,1)*clamp(d/14,0,1)*.95}}
 
-// ---- route guidance and auto ride share one path follower
+// ---- route guidance and Self Ride share one path follower
 let route=null;scene.add(NAV.mesh());
 const nx=i=>W.N[2*i],nz=i=>W.N[2*i+1],plen=n=>{let s=0;const c=[0];for(let i=1;i<n.length;i++)c.push(s+=Math.hypot(nx(n[i])-nx(n[i-1]),nz(n[i])-nz(n[i-1])));return c};
 function setRoute(name){cfg.to=name;for(const i of['to','to2'])$(i).value=name;route=null;NAV.clear();NAV.lim=lim;const p=W.places.find(p=>p.n===name);if(!p){save();return}const n=NAV.way(P,W.nodeAt(...(p.go||[p.x,p.z])),drive?'car':foot?'foot':'bike');if(!n||n.length<2){if(riding)say(n?tr('You are already there'):tr('No connected road to {0}',tr(name)));return}route={name,n,c:plen(n),i:0,off:0};if(!NAV.pts)plan();save()}
@@ -115,7 +115,7 @@ function follow(dt,bias){const o=navO();if(!NAV.n||NAV.free===!!route)plan();
   const ae=Math.abs(e);if(ae>.5)sv=Math.min(sv,lerp(drive?8:6,drive?3.2:2.2,clamp((ae-.5)/.9,0,1)));if(NAV.d-Math.abs(NAV.sh)>3)sv=Math.min(sv,drive?7:5);
   const mx=drive?lerp(.60,.055,Math.pow(clamp(v/25,0,1),.55)):lerp(.62,.10,clamp(v/13,0,1)),st=ae>1.35?Math.sign(e):clamp(Math.atan(2*(drive?2.4:1.08)*Math.sin(e)/D)/mx,-1,1);
   return{s:st,v:sv,e,on}}
-// auto drive passes something slow when the other side is clear, the road is straight and nothing turns off soon
+// Self Drive passes something slow when the other side is clear, the road is straight and nothing turns off soon
 // Keep left. Pull out only when the whole queue in front can be passed before anything comes the other way, then go back at the first gap.
 const OT={on:false,t:0,rest:0,drop:false};
 function overtake(dt,f){const S=NAV.pts,v=Math.max(0,P.v);OT.rest-=dt;NAV.want=0;
@@ -143,7 +143,7 @@ let jam=0;let gT=0;function guide(dt){const o=navO(),act=route||auto;
   if(!NAV.pts||NAV.d>40){if(++route.off>14){route.off=0;NAV.clear();setRoute(route.name);return}}else route.off=0;const i=NAV.i;route.i=i;const left=Math.max(0,route.c[route.c.length-1]-(route.c[i]||0)-NAV.off());
   if(left<(drive?14:10)||NAV.last&&NAV.pts&&NAV.left()<(drive?12:8)){say(tr('You have arrived: {0}',tr(route.name)),5);if(auto){setAuto(false);car.park=drive}route=null;NAV.clear();cfg.to='';$('to').value=$('to2').value='';save();return}
   const km=left>950?(left/1000).toFixed(1)+' km':Math.round(left/10)*10+' m';dest(tr(route.name),km)}
-function setAuto(v){if(v&&(foot||getoff)){say(tr('Get on the bicycle or in the car first'));return}auto=v;sgn=0;if(v||!route)NAV.clear();$('au').setAttribute('aria-pressed',v);if(v)say(route?tr(drive?'Self Drive: following the way to {0}':'Auto ride: following the way to {0}',tr(route.name)):tr(drive?'Self Drive on. Steer to choose a turning.':'Auto ride on. Steer to choose a turning.'))}
+function setAuto(v){if(v&&(foot||getoff)){say(tr('Get on the bicycle or in the car first'));return}auto=v;sgn=0;if(v||!route)NAV.clear();$('au').setAttribute('aria-pressed',v);if(v)say(route?tr(drive?'Self Drive: following the way to {0}':'Self Ride: following the way to {0}',tr(route.name)):tr(drive?'Self Drive on. Steer to choose a turning.':'Self Ride on. Steer to choose a turning.'))}
 
 // ---- traffic, train and egrets
 const cars=[],kinds=[];function mkKinds(){for(const[c,k]of[[0x8d9396,'sedan'],[0x2a2f33,'sedan'],[0xe4e4e0,'hatch'],[0x8e2a26,'hatch'],[0x35547d,'hatch'],[0xe6e6e2,'pickup'],[0x5b6165,'pickup'],[0xdcdcd6,'van'],[0x2f5f86,'lorry']])kinds.push({g:carGeo(c,k),v:1,big:k==='lorry'});for(const c of[[0x1d4fa3,0xe2b23a],[0xb3202a,0x2f3b46],[0x20242a,0x3f8f65],[0x2f8f8a,0xd6d6d0]])kinds.push({g:motoGeo(...c),v:0},{g:motoGeo(...c),v:0});for(const c of[[0xb9563f,0x2b3440],[0xdedad0,0x4a4338],[0x4f7a63,0x232628]])kinds.push({g:cycleGeo(...c),v:2});addAutos(kinds)}
@@ -182,7 +182,7 @@ const trAim=m=>{train.tgt=m;train.end=m+1250};
 // go and watch: the train is held back a little if needed, so there is time to look round
 function seeTrain(){if(!train)return;const p=trSpot();train.hide=false;travel(p.n,()=>{const left=train?(train.tgt-train.m)/TRV:20;place(...p.st);setRoute(cfg.to===p.n?'':cfg.to);if(!train)return;const m=trNear(train.L,P.x,P.z).m;trAim(m);train.m=m-TRV*Math.max(left,16);train.blew=0;train.d=0;const a=lineAt(train.L,m-70),e=Math.atan2(-(a[0]-P.x),-(a[1]-P.z))-P.yaw;view.yaw=Math.atan2(Math.sin(e),Math.cos(e));view.pitch=view.tp?-.16:-.08;view.idle=0;camera(1,true)})}
 const lineAt=(L,m)=>{let i=1;while(i<L.c.length-1&&L.c[i]<m)i++;const t=(m-L.c[i-1])/(L.c[i]-L.c[i-1]);return[lerp(L.p[i-1][0],L.p[i][0],t),lerp(L.p[i-1][1],L.p[i][1],t)]};
-// traffic, Auto ride and Self Drive wait at the crossing from 17 seconds before the engine until the arms are up again
+// traffic, Self Ride and Self Drive wait at the crossing from 17 seconds before the engine until the arms are up again
 const sigStop=SIG.stop.bind(SIG);SIG.stop=(x,z,dx,dz,v,t)=>{const q=sigStop(x,z,dx,dz,v,t);if(!XG.stop)return q;const X=LX.x-x,Z=LX.z-z,d=Math.hypot(X,Z);if(d>46||d<6.7||(X*dx+Z*dz)/d<.72)return q;return Math.min(q,d-6.9)};
 function gates(dt){if(!XG.arms.length)return;const e=train?train.m-(train.lx||(train.lx=trNear(train.L,LX.x,LX.z).m)):null,near=(x,z)=>Math.abs(x-LX.x)<24&&Math.abs(z-LX.z)<24,who=[];if(riding&&near(P.x,P.z))who.push([P.x,P.z,drive?2.1:foot?.4:1]);if(B.G&&!drive&&near(car.x,car.z))who.push([car.x,car.z,2.1]);if(park&&near(park.x,park.z))who.push([park.x,park.z,1]);for(const c of cars){const p=c.m.position;if(near(p.x,p.z))who.push([p.x,p.z,c.k.big?5:c.k.v===2?1:2.3])}
   XG.tick(dt,e,TRV,who,T,()=>{const d=Math.hypot(P.x-LX.x,P.z-LX.z);if(!riding||d>150||cfg.snd!=='1'||!au||document.hidden)return;const g=.075*Math.pow(1-d/150,2);tone(1245,.42,g,'sine');tone(2490,.2,g*.45,'sine');tone(3380,.1,g*.25,'sine')})}
@@ -352,7 +352,7 @@ function motor(dt){let st=(K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-J
   const la=P.v*P.v*Math.tan(P.steer)/2.4;car.ln=(car.ln||0)+(clamp(-la*.0095,-.06,.06)-(car.ln||0))*Math.min(1,dt*5);car.sq+=(clamp((P.v-pv)/Math.max(dt,1e-3)*.0042,-.03,.026)-car.sq)*Math.min(1,dt*5);P.lean=-car.ln*1.6+car.roll;P.pitch=car.pitch+car.sq;P.bump*=1-Math.min(1,dt*9);
   const rough=(off?.022:g.road&&g.road.c>=4?.010:.0022)*Math.min(1,Math.abs(P.v)/5);car.x=P.x;car.z=P.z;car.yaw=P.yaw;car.y=P.y;seatCar();carG.position.y+=rough*Math.sin(P.dist*3.1)+rough*.6*Math.sin(P.dist*7.7)-P.bump*.4;
   root.position.set(P.x,P.y,P.z);root.rotation.y=P.yaw;B.tick(dt,P.steer,fd,Math.abs(P.v)*3.6,!!spot.intensity,brake);rig.sit(dt,{seat:B.seat,wheelAt:B.wheelAt,tilt:B.tilt,turn:B.turn,gas:go,brake:brake&&!hb?1:0,look:clamp(P.steer*1.6,-.6,.6)});car.gas=go;sound(dt,go>0,off)}
-// auto drive keeps its distance from whatever is in front
+// Self Drive keeps its distance from whatever is in front
 function ahead(){const dx=-Math.sin(P.yaw),dz=-Math.cos(P.yaw);let m=99;for(const c of cars){const x=c.m.position.x-P.x,z=c.m.position.z-P.z,f=x*dx+z*dz,s=Math.abs(x*dz-z*dx);if(f<1||f>45||s>1.7)continue;const cv=-c.v*(Math.sin(c.yaw)*dx+Math.cos(c.yaw)*dz);m=Math.min(m,cv<-1?(s<1.2?Math.max(2.5,(f-9)*.5):99):Math.max(0,cv+(f-(c.k.big?11:c.k.v===2?5:7))*.6))}for(const f of folk){const x=f.g.position.x-P.x,z=f.g.position.z-P.z,a=x*dx+z*dz;if(a>1&&a<22&&Math.abs(x*dz-z*dx)<1.3)m=Math.min(m,Math.max(0,(a-4.5)*.7))}return m}
 const eye=new V3(),lookQ=new THREE.Euler(0,0,0,'YXZ'),cp=new V3();
 // keep houses from coming between the drone and the rider
@@ -436,7 +436,7 @@ function begin(){riding=true;firstCar();trR=Date.now()+trRand();radio(true);$('s
 $('go').onclick=begin;
 
 // ---- the button set changes with what you are doing
-function footHud(){const h=$('hud'),f=tr(foot?'Jog':drive?'Faster':'Sprint');h.classList.toggle('foot',foot);h.classList.toggle('car',drive);$('wt').textContent=tr(foot?'Ride':drive?'Get out':'Walk');$('sl').textContent=$('ls').textContent=f;$('ku').textContent=foot?'':'km/h';$('bt').textContent=tr(drive?'Horn':'Bell');$('at').textContent=tr(drive?'Self Drive':'Auto ride');$('jt').textContent=tr(drive?'Handbrake':'Wheelie');$('kw').textContent=tr(foot?'Forward':drive?'Gas':'Pedal');$('ks').textContent=tr(foot?'Back':'Brake');icon('wk',foot?'bike':drive?'exit':'walk');icon('be',drive?'horn':'bell');$('st').setAttribute('aria-label',tr('Menu'));$('st').title=tr('Menu')}
+function footHud(){const h=$('hud'),f=tr(foot?'Jog':drive?'Faster':'Sprint');h.classList.toggle('foot',foot);h.classList.toggle('car',drive);$('wt').textContent=tr(foot?'Ride':drive?'Get out':'Walk');$('sl').textContent=$('ls').textContent=f;$('ku').textContent=foot?'':'km/h';$('bt').textContent=tr(drive?'Horn':'Bell');$('at').textContent=tr(drive?'Self Drive':'Self Ride');$('jt').textContent=tr(drive?'Handbrake':'Wheelie');$('kw').textContent=tr(foot?'Forward':drive?'Gas':'Pedal');$('ks').textContent=tr(foot?'Back':'Brake');icon('wk',foot?'bike':drive?'exit':'walk');icon('be',drive?'horn':'bell');$('st').setAttribute('aria-label',tr('Menu'));$('st').title=tr('Menu')}
 const icon=(id,n)=>{const u=$(id).querySelector('use');if(u.getAttribute('href')!=='#i-'+n)u.setAttribute('href','#i-'+n)};
 // the on-screen keys light up with the keyboard and can be pressed with the mouse
 {const A={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD',ShiftRight:'ShiftLeft'},E={};document.querySelectorAll('#keys button').forEach(b=>{const c=b.dataset.c;E[c]=b;b.tabIndex=-1;const set=v=>{K[c]=v;b.classList.toggle('on',!!v)};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(1)});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>set(0))});

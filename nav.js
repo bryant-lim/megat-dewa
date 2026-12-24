@@ -1,4 +1,4 @@
-// The way ahead. One planner serves auto ride, auto drive and the blue path on the road.
+// The way ahead. One planner serves Self Ride, Self Drive and the blue path on the road.
 // It fixes a list of road nodes in advance, draws one smooth line through them on the left side of the road,
 // and gives every point of that line a safe speed. Straight on has priority; a turn is taken only when it was
 // asked for, when the set destination needs it, or when the road ahead is a dead end.

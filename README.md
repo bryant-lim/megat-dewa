@@ -31,7 +31,7 @@ The roads and most building positions come from real map data. The four traffic-
 | Shift | Sprint, jog on foot, or drive faster |
 | Space | Wheelie, or the handbrake in the car |
 | V | View from above or first person. Scroll to zoom |
-| R | Auto ride or auto drive. It goes straight on; tap left or right to take the next turning |
+| R | Self Ride or Self Drive. It goes straight on; tap left or right to take the next turning |
 | M | Map |
 | L | Bicycle light or headlights |
 | B | Bell or car horn |
@@ -44,7 +44,7 @@ On a phone, turn it sideways and use the on-screen joystick and buttons. Start o
 
 You can cycle, walk or drive. The cream Beetle waits near where you start and stays where you leave it. Traffic keeps to the left, and so should you. The car reaches about 90 km/h on the open road, or a little more with Shift.
 
-Auto ride and auto drive show their plan as a blue path on the road. With a destination set, they follow the route to it. Without one, they go straight at every junction unless you ask for a turning. Self Drive reaches 90 km/h on open roads and slows for bends, narrow roads, traffic, red lights and the crossing.
+Self Ride and Self Drive show their plan as a blue path on the road. With a destination set, they follow the route to it. Without one, they go straight at every junction unless you ask for a turning. Self Drive reaches 90 km/h on open roads and slows for bends, narrow roads, traffic, red lights and the crossing.
 
 A train passes at a random time, 3 to 5 minutes after the last one. A banner appears 30 seconds before, with a button that takes you to the railway crossing to watch. Under **Menu** you can choose every 5 or 10 minutes instead, turn trains off, or call one straight away (key **T**). The times are the game's own, not the KTM timetable. At the crossing the lights flash, a bell rings and the barriers come down until the train has passed.
 
