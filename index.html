@@ -13,7 +13,23 @@ button,select{font:700 16px/1 Outfit,"Trebuchet MS",sans-serif;color:var(--ink);
 button:focus-visible,select:focus-visible{outline:3px solid var(--padi);outline-offset:2px}
 [hidden]{display:none!important}
 .card{position:fixed;background:#fff;border-radius:14px;box-shadow:0 12px 40px #0006;overflow:auto;max-height:calc(100% - 24px)}
-#start{left:max(16px,4vw);bottom:calc(max(12px,3vh) + var(--b));max-height:calc(100% - 6vh);width:min(400px,calc(100% - 32px))}
+/* start screen: landmarks at dusk behind, controls on a dark fade at the side */
+#cover{position:fixed;inset:0;overflow:hidden;background:#1a0f17;transition:opacity .7s;--sl:env(safe-area-inset-left,0px)}#cover.gone{opacity:0;pointer-events:none}
+#cover i{position:absolute;inset:0 0 0 26%;background:var(--x) 50%/cover no-repeat;opacity:0;transition:opacity 1.6s;transform-origin:100% 45%}#cover i.on{opacity:1;animation:drift 12s linear both}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0f17 27%,#1a0f17d9 40%,#1c101870 56%,#1c101800 72%)}
+#cn{position:absolute;z-index:1;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(16px + var(--b));margin:0;color:#fff;font-size:15px;text-shadow:0 1px 8px #000b}
+#start{position:fixed;left:calc(clamp(18px,4.5vw,72px) + env(safe-area-inset-left,0px));top:0;bottom:0;margin:auto 0;height:max-content;max-height:100%;overflow:auto;width:min(440px,calc(100% - 36px));color:#fff;padding:20px 2px;scrollbar-width:none;font-family:Outfit,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+#start header{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:26px}#start h1{font-weight:600;font-size:clamp(34px,3.6vw,46px);line-height:1.06;letter-spacing:-.015em;margin:0}#start .sub{margin:10px 0 26px;color:#ffffffc4}
+#start .body{padding:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 14px}#start #go,#start .note{grid-column:1/-1}
+#start legend,#start label{font-size:14px;color:#ffdcb8;padding:0 0 6px}#start label{gap:6px;padding:0}
+#start fieldset{display:flex;gap:0;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff2e;border-radius:12px;position:relative}#start .body fieldset{margin-top:26px}#start legend{position:absolute;left:0;top:-26px;white-space:nowrap}
+#start fieldset button{border:0;background:none;color:#fff;font:500 15px/1 inherit;font-family:inherit;font-size:15px;font-weight:500;min-height:46px;border-radius:12px;padding:0 4px}#start fieldset button[aria-pressed=true]{background:#ffdcb8;color:#2a1720;font-weight:600}
+#start fieldset.lang button{min-height:44px;padding:0 16px;flex:none}#start [data-k=gfx] button{flex:1 1 auto}
+#start select{font-family:inherit;font-weight:500;font-size:16px;min-height:46px;color:#fff;border:0;box-shadow:inset 0 0 0 1px #ffffff2e;border-radius:12px;padding:0 34px 0 14px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:#ffffff1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23ffdcb8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") right 13px center/12px no-repeat}#start option,#start optgroup{color:#13241c;background:#fff}
+#start #go{font-family:inherit;font-weight:600;font-size:18px;min-height:54px;border-radius:14px;background:#ffb765;color:#2a1720;margin-top:4px;box-shadow:0 10px 30px #0006}#start #go:active{background:#ffa94a}#start #go:disabled{opacity:1;background:#ffffff24;color:#ffffffd8;box-shadow:none}
+#start .note{color:#ffffffb8}
+@media(orientation:portrait){#cover i{left:0;bottom:auto;height:58%;background-position:var(--y) 50%;transform-origin:50% 0}#cover::after{background:linear-gradient(#1c101800 20%,#1a0f17c4 42%,#1a0f17 57%,#160c13)}#start{top:auto;bottom:var(--b);margin:0;width:min(520px,calc(100% - 36px))}#cn{top:calc(18px + var(--t));bottom:auto}#start header{gap:16px}#start .sub{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){#cover i.on{animation:none}}
 .card header{background:var(--blue);color:#fff;padding:18px 22px 12px}
 h1,h2{font-weight:900;font-size:clamp(28px,5vw,36px);line-height:1.04;margin:0 0 6px;text-wrap:balance}h2{font-size:24px;margin:0}
 header p{margin:0}
@@ -44,7 +60,8 @@ label{display:grid;gap:4px;font-size:15px}.note{font-size:14px;margin:0;color:#4
 html[lang^=zh] #turn .l{flex-direction:column-reverse}html[lang^=zh] #turn h2{font-weight:500;font-size:clamp(19px,5.4vw,23px);color:#ffdcb8;letter-spacing:0}html[lang^=zh] #turn h2+h2{font-weight:600;font-size:clamp(30px,9vw,37px);letter-spacing:.05em;color:#fff}
 #turn button{margin-top:clamp(16px,2.8vh,26px);min-height:50px;padding:0 24px;border-radius:99px;border:1px solid #ffffff52;background:#ffffff1f;color:#fff;font:500 16px/1 Outfit,"PingFang SC","Noto Sans SC",sans-serif;flex:none}#turn button:active{background:#ffffff3d}#turn button span+span{margin-left:10px;color:#ffdcb8}}
 @keyframes tilt{0%,22%{transform:rotate(0)}44%,90%{transform:rotate(-90deg)}100%{transform:rotate(0)}}@keyframes show{0%,28%{opacity:0}38%,91%{opacity:1}97%,100%{opacity:0}}@media(prefers-reduced-motion:reduce){#ph>div{animation:none!important;transform:rotate(-90deg)}#ph i{animation:none!important}}
-@media(max-height:560px){#start{top:8px;bottom:8px;width:min(480px,calc(100% - 24px));left:calc(12px + env(safe-area-inset-left,0px));height:max-content}#start header{padding:9px 18px 5px}#start header p{display:none}#start h1{font-size:23px;margin:0}#start .body{grid-template-columns:1fr 1fr;gap:9px 12px;padding:10px 18px 12px}#go,#start .note{grid-column:1/-1}#start button{min-height:44px}#start [data-k=gfx] button{font-size:14px;padding:0}#set{top:8px}}
+@media(max-height:560px) and (orientation:landscape){#start{width:min(446px,54vw);padding:10px 2px}#start header{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}#start h1{font-size:clamp(20px,2.9vw,25px);text-wrap:nowrap}#start .sub{display:none}#start .body{gap:10px 12px;margin-top:8px}#start .body fieldset{margin-top:22px}#start legend{top:-22px}#start label{gap:4px}#start fieldset.lang button{padding:0 11px;font-size:14px}#start fieldset button,#start select{min-height:44px}#start #go{min-height:48px;margin-top:2px}#start [data-k=gfx] button{font-size:14px;padding:0}}
+@media(max-height:430px){#start .note{display:none}}@media(max-height:560px){#set{top:8px}}
 @media(pointer:coarse) and (orientation:portrait){#tools{top:112px}#where{max-width:60vw}}@media(max-width:760px) and (pointer:fine){#fnd{display:none!important}}
 #map{position:fixed;inset:0;background:#cfdcae;z-index:4}#map canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #map .bar{position:absolute;left:14px;right:14px;top:calc(14px + var(--t));display:flex;gap:8px;align-items:start;pointer-events:none}.bar button{pointer-events:auto}#map p{margin:0 auto 0 0;background:var(--blue);color:#fff;border-radius:8px;padding:12px 14px 9px}
@@ -78,7 +95,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 #dc{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;flex:none;scrollbar-width:none}#dc button{flex:none;border:2px solid var(--line);font-size:14px;min-height:40px;padding:2px 12px 0}#dc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 #dl{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 10px calc(14px + var(--b));flex:1}#dl div{display:flex;align-items:center;border-bottom:1px solid #e6ece8}#dl .go{flex:1;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;text-align:left;min-height:52px;padding:4px 8px;border-radius:8px}#dl .go:hover{background:#eef3f0}#dl i{width:11px;height:11px;border-radius:50%}#dl b{font-weight:600;line-height:1.2}#dl span{font-weight:500;font-size:14px;color:#41544a}#dl .rt{font-size:14px;color:var(--blue);background:#e8f0fa;min-height:40px;padding:2px 11px 0}
 #fade{position:fixed;inset:0;background:#10201a;color:#fff;display:grid;place-content:center;font-size:20px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .24s;z-index:6;padding:24px;text-align:center}#fade.on{opacity:1}
-.lang button{min-height:40px!important}
+.lang button{min-height:44px!important}
 @media(max-width:1180px) and (pointer:fine),(max-height:640px) and (pointer:fine){#keys{grid-template:"x w y h h" 54px "a s d p m" 54px/60px 60px 60px 76px 60px;gap:5px}#hud .t{width:68px;height:58px;padding-top:6px;gap:2px}#side{gap:6px}#grid{gap:6px}#spd{left:auto;right:calc(20px + var(--sr));transform:none}}
 @media(max-width:900px) and (pointer:fine){#fnd{display:none!important}}
 @media(pointer:coarse){.touch{display:block}.keyonly,#keys,#mb,#fnd,#hud kbd{display:none!important}
@@ -129,8 +146,10 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 </div>
 <aside id="drawer" inert aria-label="Places"><header><h2>Go to a place</h2><button id="dx">Close</button></header><p class="note">Tap a place to go straight there, or Route to ride there.</p><div id="dc"></div><div id="dl"></div></aside>
 <div id="fade" role="status"></div>
-<section id="start" class="card"><header><h1>Megat Dewa by bicycle</h1><p>Real roads and house positions within 5 km of Megat Dewa and Padang Sera.</p></header>
-<div class="body"><fieldset data-k="lang" class="lang"><button data-v="en">English</button><button data-v="zh">中文</button></fieldset><fieldset class="who" data-k="who"><legend>Who is riding?</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
+<div id="cover" aria-hidden="true"><i></i><i></i><p id="cn"></p></div>
+<section id="start"><header><h1>Megat Dewa by bicycle</h1><fieldset data-k="lang" class="lang"><button data-v="en" lang="en">English</button><button data-v="zh" lang="zh-Hans">中文</button></fieldset></header>
+<p class="sub">Real roads and house positions within 5 km of Megat Dewa and Padang Sera.</p>
+<div class="body"><fieldset data-k="who"><legend>Who is riding?</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
 <fieldset data-k="gfx"><legend>Graphics</legend><button data-v="low">Low</button><button data-v="med">Medium</button><button data-v="high">High</button></fieldset>
 <label>Start from<select id="from"></select></label>
 <label>Ride to<select id="to"></select></label>
@@ -155,6 +174,12 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <div class="l n"><p lang="en">Nothing happens? Turn off rotation lock.</p><p lang="zh-Hans">没有反应？请关闭方向锁定。</p></div>
 <button id="skip"><span lang="en">Ride upright</span><span lang="zh-Hans">竖屏继续</span></button></div>
 <script src="lang.js"></script>
+<script>
+// the landmarks behind the start screen: they take turns, and a place picked in the lists shows its own picture
+const COVER={go(){const big=!matchMedia('(pointer:coarse)').matches,S=[['mok','Bukit Mok Cun',8,57],['wat','Wat Boonyaram',100,100],['mas',"Masjid Jame' Assalam",100,85],['khb','Keng Heng Beow 慶興廟',25,64],['pei','SJK(C) Pei Min',48,73]],box=document.getElementById('cover'),two=box.querySelectorAll('i'),cap=document.getElementById('cn'),st=document.getElementById('start');let at=-1,face=0,want=0,tm=0;
+const name=()=>{if(at>=0)cap.textContent=tr(S[at][1])},show=n=>{clearTimeout(tm);want=n;const im=new Image(),u=`tex/${big?'l/':''}dusk-${S[n][0]}.webp`,next=()=>{if(!box.classList.contains('gone'))tm=setTimeout(()=>show((n+1)%S.length),8000)};im.onload=()=>{if(want!==n)return;if(at!==n){face^=1;const e=two[face];e.style.backgroundImage=`url(${u})`;e.style.setProperty('--x',S[n][2]+'%');e.style.setProperty('--y',S[n][3]+'%');e.classList.add('on');two[face^1].classList.remove('on');at=n;name()}next()};im.onerror=()=>{if(want===n)next()};im.src=u};
+st.addEventListener('change',e=>{const n=S.findIndex(s=>s[1]===e.target.value);if(n>=0)show(n)});st.addEventListener('click',()=>setTimeout(name,0));this.end=()=>{clearTimeout(tm);want=-1;box.classList.add('gone');setTimeout(()=>box.hidden=true,800)};show(0)},end(){}};COVER.go();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // photo textures first, then the game. A picture that fails is replaced by flat grey.
