@@ -7,6 +7,12 @@
   rep('envmap_fragment','envColor = envMapTexelToLinear( envColor );','envColor = envMapTexelToLinear( envColor );envColor.rgb=pow(envColor.rgb,vec3(2.2))*1.25;');
   rep('lights_phong_fragment','material.specularColor = specular;','material.specularColor = pow(specular,vec3(1.7));');
   rep('fog_fragment','fogColor, fogFactor','pow(fogColor,vec3(2.2))*1.25, fogFactor')})();
+// Seen from above, leaves between the camera and the rider or the road ahead thin out. a: screen centre, radius in pixels, depth; b: pixels to view space; c: height that stays whole, squash, camera height
+const CUTA={a:{value:new THREE.Vector4()},b:{value:new THREE.Vector4()},c:{value:new THREE.Vector4()}};
+const cutaway=m=>{const o=m.onBeforeCompile,ck=m.customProgramCacheKey();m.customProgramCacheKey=()=>ck+'cut';m.onBeforeCompile=(s,r)=>{o.call(m,s,r);s.uniforms.cutA=CUTA.a;s.uniforms.cutB=CUTA.b;s.uniforms.cutC=CUTA.c;s.fragmentShader='uniform vec4 cutA,cutB,cutC;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+#ifdef USE_FOG
+if(cutA.z>0.&&fogDepth<cutA.w){vec2 q=(gl_FragCoord.xy-cutA.xy)/cutA.z;q.y*=cutC.y;float r=dot(q,q);if(r<1.){vec3 v=vec3((gl_FragCoord.xy*cutB.xy-1.)*cutB.zw*fogDepth,-fogDepth);float y=cutC.z+dot(viewMatrix[1].xyz,v);if(y>cutC.x&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>smoothstep(.55,1.,r)*.95+.05)discard;}}
+#endif`)};return m};
 const LIN=c=>c.clone().convertGammaToLinear(2.2);
 
 // tiling random tile, green holds the next slice so one fetch gives smooth 3D noise

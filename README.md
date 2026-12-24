@@ -28,11 +28,10 @@ The roads and most building positions come from real map data. The four traffic-
 | W A S D or arrow keys | Ride, walk or drive. In the car, S brakes and then reverses |
 | E | Get off and walk, get back on, or call the bicycle over. In the car, get out |
 | C | Drive: walk to the car and get in, or call it over |
-| Mouse | Look around |
 | Shift | Sprint, jog on foot, or drive faster |
 | Space | Wheelie, or the handbrake in the car |
-| V | Drone or first-person view |
-| R | Auto ride or auto drive to your destination |
+| V | View from above or first person. Scroll to zoom |
+| R | Auto ride or auto drive. It goes straight on; tap left or right to take the next turning |
 | M | Map |
 | L | Bicycle light or headlights |
 | B | Bell or car horn |
@@ -44,6 +43,8 @@ The **中文 / EN** button at the top switches language. The **Places** button o
 On a phone, turn it sideways and use the on-screen joystick and buttons. Start on Low graphics if it feels slow.
 
 You can cycle, walk or drive. The cream Beetle waits near where you start and stays where you leave it. Traffic keeps to the left, and so should you. The car reaches about 90 km/h on the open road, or a little more with Shift.
+
+Auto ride and auto drive show their plan as a blue path on the road. With a destination set, they follow the route to it. Without one, they go straight at every junction unless you ask for a turning. Auto drive reaches 90 km/h on open roads and slows for bends, narrow roads, traffic, red lights and the crossing.
 
 A train passes at a random time, 3 to 5 minutes after the last one. A banner appears 30 seconds before, with a button that takes you to the railway crossing to watch. Under **Menu** you can choose every 5 or 10 minutes instead, turn trains off, or call one straight away (key **T**). The times are the game's own, not the KTM timetable. At the crossing the lights flash, a bell rings and the barriers come down until the train has passed.
 
@@ -75,6 +76,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 
 | File | What it holds |
 |---|---|
+| `nav.js` | Route planning, turnings and the blue path |
 | `game.js` | Riding, walking, driving, traffic, people, menus and sound |
 | `world.js`, `world.json`, `hills.json` | Terrain, roads, buildings and map data |
 | `rider.js`, `rider-guy.json`, `rider-girl.json` | The bicycle and riders |

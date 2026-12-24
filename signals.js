@@ -4,7 +4,7 @@ const SIG={js:[],
   // main road green 17 s, amber 3, all red 2, side road green 11, amber 3, all red 2
   state(j,ph,t){const c=(t+j.o)%38;return ph===0?(c<17?2:c<20?1:0):(c>=22&&c<33?2:c>=33&&c<36?1:0)},
   // metres to a stop line that must be obeyed, or Infinity
-  stop(x,z,dx,dz,v,t){for(const j of this.js){if(Math.abs(x-j.x)>70||Math.abs(z-j.z)>70)continue;for(const a of j.ap){if(a.dx*dx+a.dz*dz<.8)continue;const X=a.x-x,Z=a.z-z,f=X*a.dx+Z*a.dz,s=X*a.dz-Z*a.dx;if(f<.2||f>46||Math.abs(s)>a.hw+1.5)continue;const q=this.state(j,a.ph,t);if(q===0||q===1&&f>v*v/11)return f}}return Infinity},
+  stop(x,z,dx,dz,v,t){for(const j of this.js){if(Math.abs(x-j.x)>110||Math.abs(z-j.z)>110)continue;for(const a of j.ap){if(a.dx*dx+a.dz*dz<.8)continue;const X=a.x-x,Z=a.z-z,f=X*a.dx+Z*a.dz,s=X*a.dz-Z*a.dx;if(f<.2||f>(v>15?85:46)||Math.abs(s)>a.hw+1.5)continue;const q=this.state(j,a.ph,t);if(q===0||q===1&&f>v*v/11)return f}}return Infinity},
   tick(t){for(const j of this.js)for(let p=0;p<2;p++){const q=this.state(j,p,t);j.m[p].forEach((m,i)=>m.color.setRGB(...(i===q?[[5.5,.28,.16],[5,2.2,.18],[.25,4.2,1.7]][i]:[[.16,.02,.02],[.14,.09,.02],[.02,.10,.06]][i])))}}};
 const SIGP=[['KP34',1549,-2556],['KP33',3018,-1110],['KP32',4013,-291],['KP35',4279,37]];
 function signalHead(flat,k,G,x,y,z,yaw,m){const bk=[.035,.037,.04],h=new Kit();h.b(flat,0,-.55,0,.36,1.12,.26,bk);h.b(flat,0,-.66,-.12,.62,1.34,.03,bk);for(const dy of[.32,0,-.32])h.add(flat,new THREE.CylinderGeometry(.135,.135,.2,16,1,true,Math.PI*.5,Math.PI),M4(0,dy,.22,Math.PI/2,0,0),bk);k.merge(h,M4(x,y,z,0,yaw,0));[.32,0,-.32].forEach((dy,i)=>{const a=new THREE.Mesh(sigDisc,m[i]);a.position.set(x+Math.sin(yaw)*.165,y+dy,z+Math.cos(yaw)*.165);a.rotation.y=yaw;G.add(a)})}
