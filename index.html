@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Megat Dewa by bicycle</title>
+<title>Free Roam in Megat Dewa</title>
 <meta name="description" content="An open-world 3D bicycle ride through Megat Dewa and Padang Sera in Kedah, Malaysia, built from real map data. Pick a guy or girl rider, then roam in first or third person past paddy fields, kampung houses, canals, mosques, temples and limestone hills. Follows Malaysian time for day and night, with rain, traffic, villagers, flying birds, labelled places, route guidance, low to high graphics, and keyboard, mouse and touch controls. Cycling simulator, virtual hometown.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Overpass:wght@700;900&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@ html[lang^=zh] #turn .l{flex-direction:column-reverse}html[lang^=zh] #turn h2{fo
 #turn button{margin-top:clamp(16px,2.8vh,26px);min-height:50px;padding:0 24px;border-radius:99px;border:1px solid #ffffff52;background:#ffffff1f;color:#fff;font:500 16px/1 Outfit,"PingFang SC","Noto Sans SC",sans-serif;flex:none}#turn button:active{background:#ffffff3d}#turn button span+span{margin-left:10px;color:#ffdcb8}}
 @keyframes tilt{0%,22%{transform:rotate(0)}44%,90%{transform:rotate(-90deg)}100%{transform:rotate(0)}}@keyframes show{0%,28%{opacity:0}38%,91%{opacity:1}97%,100%{opacity:0}}@media(prefers-reduced-motion:reduce){#ph>div{animation:none!important;transform:rotate(-90deg)}#ph i{animation:none!important}}
 @media(max-height:560px) and (orientation:landscape){#start{width:min(446px,54vw);padding:10px 2px}#start header{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}#start h1{font-size:clamp(20px,2.9vw,25px);text-wrap:nowrap}#start .sub{display:none}#start .body{gap:10px 12px;margin-top:8px}#start .body fieldset{margin-top:22px}#start legend{top:-22px}#start label{gap:4px}#start fieldset.lang button{padding:0 11px;font-size:14px}#start fieldset button,#start select{min-height:44px}#start #go{min-height:48px;margin-top:2px}#start [data-k=gfx] button{font-size:14px;padding:0}}
-@media(max-height:430px){#start .note{display:none}}@media(max-height:560px){#set{top:8px}}
+@media(max-height:430px){#start .note:not(#gb){display:none}}@media(max-height:560px){#set{top:8px}}
 @media(pointer:coarse) and (orientation:portrait){#tools{top:112px}#where{max-width:60vw}}@media(max-width:760px) and (pointer:fine){#fnd{display:none!important}}
 #map{position:fixed;inset:0;background:#cfdcae;z-index:4}#map canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #map .bar{position:absolute;left:14px;right:14px;top:calc(14px + var(--t));display:flex;gap:8px;align-items:start;pointer-events:none}.bar button{pointer-events:auto}#map p{margin:0 auto 0 0;background:var(--blue);color:#fff;border-radius:8px;padding:12px 14px 9px}
@@ -84,8 +84,8 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 #tools{position:absolute;right:calc(20px + var(--sr));top:calc(16px + var(--t));display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 200px)}
 #tools button{background:var(--tile);border:1px solid var(--edge);color:#fff;border-radius:10px;min-width:48px;height:48px;padding:0 11px;font-size:15px;display:grid;place-items:center}#tools button:hover{background:#1c2427e6}#tools #st{padding:0}
 #tools>span{background:var(--tile);border-radius:10px;height:48px;padding:0 14px;display:flex;align-items:center;font-weight:600;font-size:15px;white-space:nowrap}#tools>span:empty{display:none}#tools #gd{color:var(--amb)}
-#spd{position:absolute;left:50%;bottom:calc(18px + var(--b));transform:translateX(-50%);display:flex;align-items:baseline;gap:7px;background:#0c1113b8;border-radius:12px;padding:7px 16px 6px;white-space:nowrap}#spd b{font:900 38px/1 Overpass,Outfit,sans-serif;min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums}#spd span{font-size:15px;color:#ffffffc4}#spd em{font:900 21px/1 Overpass,Outfit,sans-serif;color:var(--amb);min-width:1.1em}#spd em:empty{display:none}
-#spd i{align-self:center;width:0;height:0;border:9px solid transparent;margin-top:-4px;opacity:.35;transition:opacity .12s}#tl{border-right:14px solid #7f948c!important;border-left:0!important;margin-right:6px}#tr2{border-left:14px solid #7f948c!important;border-right:0!important;margin-left:6px}#spd i.on{opacity:1;filter:sepia(1) saturate(9) hue-rotate(-12deg) brightness(1.25)}.foot #spd i,.foot #kmh{display:none}
+#spd{position:absolute;left:50%;bottom:calc(18px + var(--b));transform:translateX(-50%);display:flex;align-items:baseline;gap:4px;background:#0c111380;border-radius:99px;padding:4px 11px;white-space:nowrap}#spd b{font:600 16px/1.1 Outfit,sans-serif;min-width:1.1em;text-align:right;font-variant-numeric:tabular-nums}#spd span{font-size:13px;color:#ffffffc4}#spd em{font:600 14px/1.1 Outfit,sans-serif;color:var(--amb);min-width:.7em;margin-left:3px}#spd em:empty{display:none}
+#spd i{align-self:center;width:0;height:0;border:5px solid transparent;opacity:0;transition:opacity .12s}#tl{border-right:8px solid #7f948c!important;border-left:0!important;margin-right:2px}#tr2{border-left:8px solid #7f948c!important;border-right:0!important;margin-left:2px}#spd i.on{opacity:1;filter:sepia(1) saturate(9) hue-rotate(-12deg) brightness(1.25)}.foot #spd i,.foot #kmh{display:none}
 #keys{position:absolute;left:calc(20px + var(--sl));bottom:calc(18px + var(--b));display:grid;grid-template:"x w y h h" 66px "a s d p m" 66px/76px 76px 76px 76px 76px;gap:7px}
 #hud .k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:0;padding:0;background:var(--tile);border:2px solid #0000;box-shadow:inset 0 0 0 1px var(--edge);border-radius:10px;color:#fff;touch-action:none}#hud .k b{font-size:18px;line-height:1;font-weight:700}#hud .k>span{font-size:13px;line-height:1.05;font-weight:600}
 .w{grid-area:w}.a{grid-area:a}.s{grid-area:s}.d{grid-area:d}.h{grid-area:h}.p{grid-area:p}.m{grid-area:m}#hud .k.h b,#hud .k.p b,#hud .k.m b{font-size:15px}#hud .k.on{border-color:var(--amb)}#hud button.k:hover{background:#1c2427e6}
@@ -94,6 +94,9 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 #drawer header{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--t)) 14px 12px 18px}#drawer .note{padding:10px 18px 0}
 #dc{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;flex:none;scrollbar-width:none}#dc button{flex:none;border:2px solid var(--line);font-size:14px;min-height:40px;padding:2px 12px 0}#dc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 #dl{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 10px calc(14px + var(--b));flex:1}#dl div{display:flex;align-items:center;border-bottom:1px solid #e6ece8}#dl .go{flex:1;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;text-align:left;min-height:52px;padding:4px 8px;border-radius:8px}#dl .go:hover{background:#eef3f0}#dl i{width:11px;height:11px;border-radius:50%}#dl b{font-weight:600;line-height:1.2}#dl span{font-weight:500;font-size:14px;color:#41544a}#dl .rt{font-size:14px;color:var(--blue);background:#e8f0fa;min-height:40px;padding:2px 11px 0}
+#wait{position:fixed;inset:0;z-index:8;background:#1a0f17f0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;transition:opacity .28s}#wait.off{opacity:0;pointer-events:none}
+#wait i{width:46px;height:46px;border-radius:50%;border:4px solid #ffffff26;border-top-color:#ffb765;animation:spin 1s linear infinite;will-change:transform}@keyframes spin{to{transform:rotate(360deg)}}#wait b{font-size:21px;font-weight:600;text-wrap:balance}#wait p{margin:0;font-size:15px;color:#ffffffc4;max-width:40ch;text-wrap:balance}
+#wait .br{width:min(300px,70vw);height:6px;border-radius:9px;background:#ffffff26;overflow:hidden}#wbr{display:block;height:100%;background:#ffb765;transform:scaleX(0);transform-origin:0 0}#wpc{font-size:15px;color:#ffdcb8;font-variant-numeric:tabular-nums}#wait button{background:#ffb765;color:#2a1720;font-weight:600;min-height:50px;border-radius:14px;padding:0 24px;margin-top:6px}#wait.bad i,#wait.bad .br,#wait.bad #wpc{display:none}
 #fade{position:fixed;inset:0;background:#10201a;color:#fff;display:grid;place-content:center;font-size:20px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .24s;z-index:6;padding:24px;text-align:center}#fade.on{opacity:1}
 .lang button{min-height:44px!important}
 @media(max-width:1180px) and (pointer:fine),(max-height:640px) and (pointer:fine){#keys{grid-template:"x w y h h" 54px "a s d p m" 54px/60px 60px 60px 76px 60px;gap:5px}#hud .t{width:68px;height:58px;padding-top:6px;gap:2px}#side{gap:6px}#grid{gap:6px}#spd{left:auto;right:calc(20px + var(--sr));transform:none}}
@@ -105,7 +108,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 #side{right:calc(12px + var(--sr));top:auto;bottom:calc(14px + var(--b));transform:none;gap:7px}#grid{gap:6px}#hud .t{width:62px;height:52px;padding:0 1px;gap:2px;font-size:12px}.t .i{width:22px;height:22px}
 #go2{display:flex;gap:6px}#hud #go2 .t{height:74px;font-size:13px;touch-action:none}#go2 .i{width:28px;height:28px}.car #hud #spr,#hud.car #spr,#hud.foot #spr{width:130px}
 #stick{position:absolute;left:calc(16px + var(--sl));bottom:calc(16px + var(--b));width:124px;height:124px;border-radius:50%;background:#0c111380;border:2px solid #ffffff70;pointer-events:auto;touch-action:none}#stick i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#ffffffeb}
-#spd{bottom:calc(14px + var(--b));padding:5px 12px 4px}#spd b{font-size:30px}#spd span{font-size:13px}#spd em{font-size:18px}
+#spd{bottom:calc(14px + var(--b));}
 #hud #msg{top:24%}}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:375px){#grid{grid-template-columns:repeat(3,auto)}#hud .t{height:46px}#hud #go2 .t{height:62px}}
 @media(pointer:coarse) and (min-width:1000px){#hud .t{width:76px;height:66px;font-size:13px}#hud #go2 .t{height:84px}#hud.car #spr,#hud.foot #spr{width:158px}}
@@ -146,15 +149,16 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 </div>
 <aside id="drawer" inert aria-label="Places"><header><h2>Go to a place</h2><button id="dx">Close</button></header><p class="note">Tap a place to go straight there, or Route to ride there.</p><div id="dc"></div><div id="dl"></div></aside>
 <div id="fade" role="status"></div>
+<div id="wait" role="status" hidden><i aria-hidden="true"></i><b id="wtx"></b><div class="br"><span id="wbr"></span></div><span id="wpc" aria-hidden="true"></span><p id="wnt"></p><button id="wgo" hidden></button></div>
 <div id="cover" aria-hidden="true"><i></i><i></i><p id="cn"></p></div>
-<section id="start"><header><h1>Megat Dewa by bicycle</h1><fieldset data-k="lang" class="lang"><button data-v="en" lang="en">English</button><button data-v="zh" lang="zh-Hans">中文</button></fieldset></header>
+<section id="start"><header><h1>Free Roam in Megat Dewa</h1><fieldset data-k="lang" class="lang"><button data-v="en" lang="en">English</button><button data-v="zh" lang="zh-Hans">中文</button></fieldset></header>
 <p class="sub">Real roads and house positions within 5 km of Megat Dewa and Padang Sera.</p>
-<div class="body"><fieldset data-k="who"><legend>Who is riding?</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
+<div class="body"><fieldset data-k="who"><legend>Gender</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
 <fieldset data-k="gfx"><legend>Graphics</legend><button data-v="low">Low</button><button data-v="med">Medium</button><button data-v="high">High</button></fieldset>
 <label>Start from<select id="from"></select></label>
 <label>Ride to<select id="to"></select></label>
 <button id="go" disabled>Loading map</button>
-<p class="note keyonly">W A S D or arrows to ride. All keys are shown on screen.</p><p class="note touch">Left thumb: ride. Right thumb: buttons. Drag anywhere else to look around.</p></div></section>
+<p class="note" id="gb" hidden></p><p class="note keyonly">W A S D or arrows to ride. All keys are shown on screen.</p><p class="note touch">Left thumb: ride. Right thumb: buttons. Drag anywhere else to look around.</p></div></section>
 <div id="scrim" hidden></div>
 <section id="set" class="card" hidden><header><h2>Settings</h2><button id="sx">Close</button></header><div class="body">
 <fieldset data-k="lang"><legend>Language</legend><button data-v="en">English</button><button data-v="zh">中文</button></fieldset>
@@ -163,7 +167,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <label>Weather<select id="wx"><option value="live">Live, Kedah weather</option><option value="clear">Clear</option><option value="cloud">Cloudy</option><option value="rain">Rain</option></select></label><p class="note" id="wn"></p>
 <label>Ride to<select id="to2"></select></label>
 <fieldset data-k="paddy"><legend>Paddy season</legend><button data-v="0">Flooded</button><button data-v="1">Green</button><button data-v="2">Golden</button></fieldset>
-<fieldset data-k="who"><legend>Rider</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
+<fieldset data-k="who"><legend>Gender</legend><button data-v="guy">Boy</button><button data-v="girl">Girl</button></fieldset>
 <fieldset data-k="mus"><legend>Music</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset><fieldset data-k="src"><legend>Music source</legend><button data-v="melody">FM Live</button><button data-v="soft">Soft music</button></fieldset><fieldset data-k="snd"><legend>Sound effects</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset>
 <fieldset data-k="trn"><legend>Train passes every</legend><button data-v="r">3–5 min</button><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="0">Off</button></fieldset><p class="note" id="tn"></p><button id="tc" style="border:2px solid var(--line)">Call a train now</button>
 <fieldset data-k="lab"><legend>Place labels</legend><button data-v="1">Show</button><button data-v="0">Hide</button></fieldset></div></section>
