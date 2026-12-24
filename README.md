@@ -6,7 +6,7 @@ Get on the bicycle and ride around, right in your browser.
 
 ![Riding past Tok Wan House, with the K106 railway bridge on the right](docs/tok-wan-house.jpg)
 
-**[Play it here](https://claude.ai/artifact/BkgP4ArXp9M7oQW4fbEZPV)**
+**[Play it here](https://bryant-lim.github.io/megat-dewa/)**
 
 ## Places to find
 
