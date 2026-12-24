@@ -22,7 +22,7 @@ function signalsBuild(W,scene){const{flat}=W.km,gv=[.52,.56,.58];
       signalHead(flat,k,G,p[0]-a.dx*.24,y+3,p[1]-a.dz*.24,yaw,m)}
     k.into(G);n.into(G,true)}}
 // ---- lamps. Two sizes, collected per chunk and drawn as instances
-const SL={list:[],G:null};
+const SL={list:[],poles:[],more:[],G:null};
 function lampSpots(W){const A=SL.list,add=(x,z,a,big)=>{if(W.bld(x,z,.6)||A.some(o=>Math.hypot(o.x-x,o.z-z)<(big?24:17)))return false;const q=W.road(x,z,1),c=W.canal(x,z);if(q&&q.e<.45||c&&c.e<.6||W.paved(x,z)||BR.at(x,z)&&BR.at(x,z).d<9||SIGP.some(j=>j[0]==='KP32'&&Math.hypot(j[1]-x,j[2]-z)<26))return false;A.push({x,z,a,big,y:W.H(x,z)});return true};
   const town=(x,z)=>W.mask(x,z,0)>.3,lm=W.places.filter(p=>p.nb||'sxt'.includes(p.k)&&p.k!=='v');
   for(const s of W.segs){if(s.c>3||s.brg||s.len<4)continue;const near=SIGP.reduce((d,j)=>Math.min(d,Math.hypot(s.ax+s.dx/2-j[1],s.az+s.dz/2-j[2])),1e9);
@@ -34,7 +34,18 @@ function lampsBuild(W){const ck=(x,z)=>Math.floor(x/CH)+','+Math.floor(z/CH),pus
   const geo=big=>{const k=new Kit(),st=[.60,.63,.64];if(big){k.taper(flat,[[0,0,0],[0,6.6,0],[0,8.2,.35],[0,8.9,1.4],[0,9.05,2.6]],.11,.045,st,16,8);k.b(flat,0,0,0,.44,.16,.44,[.55,.55,.53]);k.b(flat,0,.5,.1,.13,.5,.05,[.45,.48,.5]);k.add(flat,new THREE.SphereGeometry(1,12,7),M4(0,9.06,2.85,0,0,0,.17,.08,.44),[.42,.45,.47])}
       else{k.taper(flat,[[0,0,0],[0,4.6,0],[0,5.35,.18],[0,5.62,.95]],.065,.03,[.22,.27,.26],12,8);k.b(flat,0,0,0,.30,.35,.30,[.20,.24,.23]);k.add(flat,new THREE.SphereGeometry(1,12,7),M4(0,5.60,1.15,0,0,0,.15,.07,.32),[.30,.34,.34])}
     const p=k.part(flat),g=new THREE.BufferGeometry();for(const[n,a,s]of[['position',p.p,3],['uv',p.u,2],['color',p.c,3],['normal',p.n,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));const l=new THREE.PlaneGeometry(.20,.52);l.rotateX(Math.PI/2);l.translate(0,big?8.97:5.52,big?2.88:1.16);
-    const d=new THREE.PlaneGeometry(big?22:14,big?22:14);d.rotateX(-Math.PI/2);d.translate(0,0,big?3.2:1.4);return[g,l,d]};SL.g=[geo(false),geo(true)];
-  const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d'),q=c.createRadialGradient(64,64,0,64,64,63);q.addColorStop(0,'rgba(255,214,150,.62)');q.addColorStop(.25,'rgba(255,205,135,.36)');q.addColorStop(.6,'rgba(255,195,120,.10)');q.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=q;c.fillRect(0,0,128,128);
-  SL.pool=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8,visible:false})}
-function lampsChunk(W,key,grp){const L=SL.map&&SL.map.get(key);if(!L)return;for(const b of[0,1]){const l=L.filter(o=>+o.big===b);if(!l.length)continue;SL.g[b].forEach((g,n)=>{const I=new THREE.InstancedMesh(g,[W.km.flat,W.lampM,SL.pool][n],l.length);l.forEach((o,i)=>{let y=o.y;if(n===2){const f=b?3.2:1.4;y=Math.max(y,W.ground(o.x+Math.sin(o.a)*f,o.z+Math.cos(o.a)*f).y)+.05}I.setMatrixAt(i,M4(o.x,y,o.z,0,o.a,0))});I.frustumCulled=false;I.castShadow=n===0;I.renderOrder=n===2?3:0;grp.add(I)})}}
+    return[g,l]};SL.g=[geo(false),geo(true)]}
+function lampsChunk(W,key,grp){const L=SL.map&&SL.map.get(key);if(!L)return;for(const b of[0,1]){const l=L.filter(o=>+o.big===b);if(!l.length)continue;SL.g[b].forEach((g,n)=>{const I=new THREE.InstancedMesh(g,[W.km.flat,W.lampM][n],l.length);l.forEach((o,i)=>I.setMatrixAt(i,M4(o.x,o.y,o.z,0,o.a,0)));I.frustumCulled=false;I.castShadow=n===0;grp.add(I)})}}
+// ---- the light the lamps throw. Seen from straight above, a small map around the rider holds how much light arrives (blue),
+// the way to the lamp (red, green) and the lamp's height (alpha). film.js lights every surface from it: road, walls, trees, cars.
+const LF={n:512,s:1.5,at:null,cnt:0,all:null,
+  // reach, spread and strength of each kind: tall steel, short, pole
+  K:[[36,10.5,1],[20,6.2,.62],[21,7,.42]],
+  spots(){const o=[];for(const l of SL.list){const f=l.big?2.88:1.16;o.push([l.x+Math.sin(l.a)*f,l.y+(l.big?8.97:5.52),l.z+Math.cos(l.a)*f,l.big?0:1])}for(const l of SL.poles)o.push([l.x+Math.cos(l.a)*1.9,l.y+6.95,l.z-Math.sin(l.a)*1.9,2]);return o.concat(SL.more)},
+  tick(w,on,x,z,yaw){w.lfo.value.w=on?1:0;if(!on)return;const cnt=SL.list.length+SL.poles.length+SL.more.length;x-=Math.sin(yaw)*190;z-=Math.cos(yaw)*190;if(this.at&&cnt===this.cnt&&Math.hypot(x-this.at[0],z-this.at[1])<60)return;
+    if(cnt!==this.cnt||!this.all){this.all=this.spots();this.cnt=cnt}const n=this.n,s=this.s,x0=Math.round(x/s-n/2)*s,z0=Math.round(z/s-n/2)*s;this.at=[x,z];
+    if(!this.px){this.px=new Uint8Array(n*n*4);this.ac=new Float32Array(n*n*4);const t=this.tx=new THREE.DataTexture(this.px,n,n,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;w.lf.value=t}
+    const A=this.ac,B=this.px;A.fill(0);for(const l of this.all){const[R,a,I]=this.K[l[3]],u=(l[0]-x0)/s,v=(l[2]-z0)/s,r=R/s;if(u<-r||v<-r||u>n+r||v>n+r)continue;
+      for(let j=Math.max(0,Math.ceil(v-r-.5));j<Math.min(n,v+r-.5);j++)for(let i=Math.max(0,Math.ceil(u-r-.5));i<Math.min(n,u+r-.5);i++){const dx=(u-i-.5)*s,dz=(v-j-.5)*s,d=dx*dx+dz*dz;if(d>=R*R)continue;const q=1-d/(R*R),e=I*q*q/Math.pow(1+d/(a*a),1.5)+1e-6,k=(j*n+i)*4;A[k]+=dx*e;A[k+1]+=dz*e;A[k+2]+=e;A[k+3]+=l[1]*e}}
+    for(let k=0;k<A.length;k+=4){const e=A[k+2];if(!e){B[k]=B[k+1]=128;B[k+2]=B[k+3]=0;continue}B[k]=127.5+A[k]/e/36*127.5+.5;B[k+1]=127.5+A[k+1]/e/36*127.5+.5;B[k+2]=Math.min(255,Math.sqrt(e/2)*255+.5);B[k+3]=Math.max(0,Math.min(255,(A[k+3]/e+2)/62*255+.5))}
+    this.tx.needsUpdate=true;w.lfo.value.set(x0,z0,1/(n*s),1)}};
