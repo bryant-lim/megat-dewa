@@ -24,8 +24,16 @@ class Mesh3{ // collects quads and triangles with per-face normals, uv and colou
 const M4=(x,y,z,rx,ry,rz,sx,sy,sz)=>new THREE.Matrix4().compose(new V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),new V3(sx||1,sy||sx||1,sz||sx||1));
 const VC=new THREE.MeshLambertMaterial({vertexColors:true});
 
-function canvasTex(w,h,f,rep){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
-function photo(k,rep){const t=new THREE.Texture(IMG[k]);t.needsUpdate=true;t.anisotropy=8;if(rep!==false)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+// Phones close a tab that uses too much memory. Touch screens draw signs and walls at half size,
+// and every picture and static mesh is dropped from main memory once the graphics chip has its copy.
+const LITE=matchMedia('(pointer:coarse)').matches,freeCv=c=>{c.width=c.height=1};
+function canvasTex(w,h,f,rep){const c=document.createElement('canvas'),k=LITE&&Math.max(w,h)>256?.5:1,g=c.getContext('2d');c.width=Math.round(w*k);c.height=Math.round(h*k);if(k<1)g.scale(c.width/w,c.height/h);f(g,w,h);const t=new THREE.CanvasTexture(c);t.onUpdate=()=>freeCv(c);t.anisotropy=4;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const NOIMG=document.createElement('canvas');freeCv(NOIMG);
+function dropArrays(g){if(!g.boundingSphere)g.computeBoundingSphere();const f=function(){this.array=null};for(const k in g.attributes){const a=g.attributes[k];(a.isInterleavedBufferAttribute?a.data:a).onUpload(f)}if(g.index)g.index.onUpload(f)}
+// 44 bytes a vertex down to 28: normals and colours fit in single bytes
+function slim(root,skip){const seen=new Set(skip||[]);root.traverse(o=>{const g=o.geometry;if(!o.isMesh||o.isSkinnedMesh||!g||!g.attributes||seen.has(g))return;seen.add(g);const N=g.attributes.normal,C=g.attributes.color,put=(k,a,A,m)=>{const n=a.count,s=a.array,d=new A(n*4);for(let i=0;i<n;i++)for(let j=0;j<3;j++)d[i*4+j]=Math.round(s[i*3+j]*m);g.setAttribute(k,new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(d,4),3,0,true))},ok=a=>a&&a.itemSize===3&&a.array instanceof Float32Array&&a.array.every(v=>v>=-1&&v<=1);
+    if(ok(N))put('normal',N,Int8Array,127);if(ok(C)&&!C.isInstancedBufferAttribute&&C.array.every(v=>v>=0))put('color',C,Uint8Array,255);dropArrays(g)})}
+function photo(k,rep){const t=new THREE.Texture(IMG[k]);t.needsUpdate=true;t.onUpdate=()=>{t.image=NOIMG};t.anisotropy=8;if(rep!==false)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
 // photo surfaces shared by the ground, road and water shaders
 const TXU={gt:{value:photo('grass')},gn:{value:photo('grass_n')},at:{value:photo('asphalt')},an:{value:photo('asphalt_n')},md:{value:photo('mud')},dt:{value:photo('dirt')},pv:{value:photo('paving')},skyC:{value:new THREE.Color(.7,.8,.9)},tt:{value:0},wetR:{value:0}};
 const ENV=photo('env',false);ENV.mapping=THREE.EquirectangularReflectionMapping;
