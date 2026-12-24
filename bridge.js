@@ -21,6 +21,12 @@ function brPrep(W,D){const N=W.N;BR.pts.forEach(p=>{let d=9,k=-1;for(let i=0;i<N
   W.farkeep=(x,z)=>{if(rail(x,z,12))return true;const b=near(x,z)&&BR.at(x,z);return b&&(b.d<16||BR.oh(x,z))};
   PM.inside=(x,z)=>q(x,z)||near(x,z)&&(BR.at(x,z).d<6.2||BR.oh(x,z))}
 // ride height: on the deck, or on the ground passing underneath, told apart by the height you are already at
+// raised paving, porch slabs and the railway bed: the wheels and feet rest on what you see
+function floors(W){const LF=new Map();for(let i=0;i<LIFTS.length;i+=4)for(let k=0;k<LIFTS[i+2];k++)LF.set((LIFTS[i]+k)*65536+LIFTS[i+1],LIFTS[i+3]/100);const g=W.ground,RB=new Map(),C=24;for(const s of W.rl||[])for(let t=0;t<=s.len;t+=8){const i=Math.floor((s.ax+s.dx*t/s.len)/C),j=Math.floor((s.az+s.dz*t/s.len)/C);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const k=(i+a)*4096+j+b;let l=RB.get(k);if(!l)RB.set(k,l=[]);if(!l.includes(s))l.push(s)}}
+  const pr=[[0,.28],[1.45,.28],[2.3,.10],[6.4,.10],[7.4,0]],bed=(x,z)=>{const l=RB.get(Math.floor(x/C)*4096+Math.floor(z/C));if(!l)return 0;let y=0;for(const s of l){const t=clamp(((x-s.ax)*s.dx+(z-s.az)*s.dz)/(s.len*s.len),0,1),d=Math.hypot(x-s.ax-s.dx*t,z-s.az-s.dz*t);if(d>7.4)continue;y=Math.max(y,.10*clamp((7.4-d),0,1));const o=d;y=Math.max(y,o<1.45?.28:o<2.3?lerp(.28,.10,(o-1.45)/.85):0)}return y},
+    lift=W.lift=(x,z)=>{let y=bed(x,z);if(Math.abs(x-OH.x)<45&&Math.abs(z-OH.z)<45){const[u,v]=OH.to(x,z);if(u>-19.1&&u<18.5&&v>12.2&&v<21.6)y=Math.max(y,.16)}
+      if(Math.abs(x-WB.x)<150&&Math.abs(z-WB.z)<150&&WB.hard(...WB.to(x,z)))y=Math.max(y,.352);if(Math.abs(x-KH.x)<120&&Math.abs(z-KH.z)<120&&inPoly(KH.pad,...KH.to(x,z)))y=Math.max(y,.352);return y};
+  W.ground=(x,z,y0)=>{const r=g(x,z,y0);if(r.b)return r;const l=lift(x,z);if(l>0){const y=W.H(x,z)+l;if(y>r.y)r.y=y}const k=LF.get(Math.floor(x*2)*65536+Math.floor(z*2));if(k)r.y+=k;return r}}
 function brGround(W){const g=W.ground;W.ground=(x,z,y0)=>{const b=BR.at(x,z);if(b&&b.d<BR.w+.35&&b.m>.01&&b.m<BR.L-.01){const h=BR.h(b.m),y=W.H(b.x,b.z)+.4+h;if(h<.8||y0!==undefined&&y0>y-2.4)return{y,road:b.s.rs||(b.s.rs={c:1,hw:BR.w,y:.4,s:b.s}),q:null,c:null,b};const q=W.road(x,z,1,true),hh=W.H(x,z);let Y=hh,on=null;if(q){if(q.e<.3){Y+=q.s.y;on=q.s}else if(q.e<2.4)Y+=lerp(q.s.y,0,(q.e-.3)/2.1)}return{y:Y,road:on,q,c:null,under:b}}return g(x,z)};
   W.segY=(x,z,s)=>W.ground(x,z,s&&s.brg?99:-9).y;
   // walls: parapets on the deck, embankment walls and piers below. Returns the corrected spot or null

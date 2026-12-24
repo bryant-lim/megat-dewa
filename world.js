@@ -12,7 +12,7 @@ function makeWorld(D,scene,U){
   const W={};const[G,gx,gz,gw,gh]=D.grid,Hh=D.h.map(v=>v/10);
   W.B=D.b.map(v=>v/10);
   const inside=W.inside=(x,z)=>Math.min(Math.hypot(x,z),Math.hypot(x-W.B[0],z-W.B[1]));
-  const H=W.H=(x,z)=>{const u=clamp((x-gx)/G,0,gw-1.001),v=clamp((z-gz)/G,0,gh-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*gw+i,h00=Hh[k],h10=Hh[k+1],h01=Hh[k+gw],h11=Hh[k+gw+1];
+  const H=W.H=(x,z)=>{if(MOK.g&&MOK.in(x,z))return MOK.h(x,z);const u=clamp((x-gx)/G,0,gw-1.001),v=clamp((z-gz)/G,0,gh-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*gw+i,h00=Hh[k],h10=Hh[k+1],h01=Hh[k+gw],h11=Hh[k+gw+1];
     return a+b<=1?h00+(h10-h00)*a+(h01-h00)*b:h11+(h01-h11)*(1-a)+(h10-h11)*(1-b)};
   // ---- roads and the graph they form
   const N=new Float32Array(D.nodes.length);D.nodes.forEach((v,i)=>N[i]=v/10);W.N=N;
@@ -35,7 +35,7 @@ function makeWorld(D,scene,U){
   poly(D.wood,'#00c800');poly(D.waterPoly,'#0000ff');
   const sp=document.createElement('canvas');sp.width=sp.height=32;const sg=sp.getContext('2d'),gr=sg.createRadialGradient(16,16,3,16,16,16);gr.addColorStop(0,'rgba(255,0,0,.95)');gr.addColorStop(.5,'rgba(255,0,0,.7)');gr.addColorStop(1,'rgba(255,0,0,0)');sg.fillStyle=gr;sg.fillRect(0,0,32,32);
   const BL=W.buildings=D.buildings.map((b,i)=>({i,x:b[0]/10,z:b[1]/10,w:b[2]/10,d:b[3]/10,a:b[4]/100,k:b[5],f:b[6],c:Math.cos(b[4]/100),s:Math.sin(b[4]/100)}));
-  for(const b of BL){const r=24+Math.max(b.w,b.d)*.6;g.drawImage(sp,X(b.x-r),Z(b.z-r),r*2/ex*MS,r*2/ez*MS)}
+  W.RG=RG;MOK.prep(W,Hh,G,gx,gz,gw);for(const b of BL){if(b.i>=93000)continue;const r=24+Math.max(b.w,b.d)*.6;g.drawImage(sp,X(b.x-r),Z(b.z-r),r*2/ex*MS,r*2/ez*MS)}
   const md=g.getImageData(0,0,MS,MS).data,mask=W.mask=(x,z,c)=>{const i=X(x)|0,j=Z(z)|0;return i<0||j<0||i>=MS||j>=MS?0:md[(j*MS+i)*4+c]/255};
   const mt=new THREE.CanvasTexture(mc);mt.flipY=false;mt.generateMipmaps=false;mt.minFilter=THREE.LinearFilter;
   // ---- landmark footprints: temple halls and Pei Min school
@@ -53,7 +53,7 @@ function makeWorld(D,scene,U){
   W.bld=(x,z,pad)=>{let h=null;BG.near(x,z,b=>{const u=(x-b.x)*b.c+(z-b.z)*b.s,v=-(x-b.x)*b.s+(z-b.z)*b.c,p=b.w/2+pad-Math.abs(u),q=b.d/2+pad-Math.abs(v);if(p>0&&q>0)h={b,u,v,p,q}});return h};
   // ---- terrain
   U.mask={value:mt};U.season={value:1};U.sky={value:new THREE.Color()};U.wet={value:0};U.time={value:0};
-  const gm=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x000000});
+  const gm=W.groundM=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x000000});
   gm.onBeforeCompile=s=>{Object.assign(s.uniforms,{mask:U.mask,season:U.season,skyC:U.sky,wet:U.wet});
     s.vertexShader='varying vec3 wP;varying vec3 wN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwP=position;wN=normal;');
     Object.assign(s.uniforms,TXU);s.uniforms.skyC=U.sky;s.fragmentShader=`varying vec3 wP;varying vec3 wN;uniform sampler2D mask;uniform float season;uniform float wet;
@@ -95,7 +95,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
   const poles=new Map(),pw=[];
   D.roads.forEach((r,ri)=>{const c=r[0],hw=RW[c],y=RY[c],P=[];for(let i=3;i<r.length;i++)P.push(N[2*r[i]],N[2*r[i]+1]);const Q=dens(P);
     const tw=c===0&&(()=>{let a=0;for(let i=2;i<P.length;i+=2){const q=W.road((P[i]+P[i-2])/2,(P[i+1]+P[i-1])/2);if(q&&q.s.ow)a++}return a*2>P.length/2-1})();
-    const br=c===1&&r[2]&&Math.hypot(P[0]-1283,P[1]-1140)<30;if(!br)ribbon(tw?'trunk':c<=1?'major':c<=3?'minor':'dirt',Q,[[-hw,y,0],[hw,y,1]],c<=1?9:6);
+    const br=c===1&&r[2]&&Math.hypot(P[0]-1283,P[1]-1140)<30||c===5&&MOK.in(P[0],P[1]);if(!br)ribbon(tw?'trunk':c<=1?'major':c<=3?'minor':'dirt',Q,[[-hw,y,0],[hw,y,1]],c<=1?9:6);
     if(!r[2]&&c<5)ribbon('verge',Q,[[-hw-2.4,-.1,0],[-hw-1.1,y-.1,.5],[hw+1.1,y-.1,.5+(hw+1.1)*.8],[hw+2.4,-.1,1+(hw+1.1)*.8]],2.5);
     if(r[2]&&!br)for(const s of[-1,1])ribbon('para',Q,s<0?[[-hw-.3,y-.3,0],[-hw-.3,y+.75,.3],[-hw-.05,y+.75,.5],[-hw-.05,y-.1,1]]:[[hw+.05,y-.1,0],[hw+.05,y+.75,.5],[hw+.3,y+.75,.7],[hw+.3,y-.3,1]],4);
     // kerb along the median, open where another road crosses
@@ -103,11 +103,11 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
     if(tw||c>=1&&c<=3){const lf=tw?-1:1,of=tw?hw+4.2:hw+1.7;let acc=r[2]?1e9:20,last=null;for(let i=2;i<P.length;i+=2){const ax=P[i-2],az=P[i-1],dx=P[i]-ax,dz=P[i+1]-az,l=Math.hypot(dx,dz);if(!l)continue;while(acc<l){const x=ax+dx*acc/l-dz/l*of*lf,z=az+dz*acc/l+dx/l*of*lf,q=W.road(x,z);acc+=46;if(q&&q.e<1.2||W.bld(x,z,.4)||PM.inside(x,z)||PG.clear.some(c=>Math.hypot(x-c[0],z-c[1])<c[2])){last=null;continue}const o={x,z,a:Math.atan2(dx,dz)+(tw?Math.PI:0),y:H(x,z)};push(poles,ck(x,z),o);{const u=BR.at(x,z),v=last&&BR.at(last.x,last.z);if(u&&v&&u.o*v.o<0&&BR.h(u.m)>0)last=null}if(last&&Math.hypot(last.x-x,last.z-z)<70)o.p=last;last=o}acc-=l}}});
   D.water.forEach(w=>{const hw=w[0]/10,P=[];for(let i=1;i<w.length;i++)P.push(w[i]/10);ribbon('water',P,[[-hw-.4,.07,0],[hw+.4,.07,1]],10);for(const s of[-1,1]){const q=[[hw,.0,0],[hw+.7,.27,.3],[hw+2,.27,.7],[hw+3.4,-.1,1]].map(v=>[v[0]*s,v[1],v[2]]);ribbon('verge',P,s<0?q.reverse():q,6)}});
   D.waterPoly.forEach(p=>{const s=new THREE.Shape(),v=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push(new THREE.Vector2(r[i]/10,-r[i+1]/10));return o};const sh=new THREE.Shape(v(p[0]));sh.holes=p.slice(1).map(r=>new THREE.Path(v(r)));const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),mats.water);m.rotation.x=-Math.PI/2;m.position.y=.06;m.receiveShadow=true;W.later=W.later||[];W.later.push(m)});
-  D.rail.forEach(r=>{const P=r.map(v=>v/10);ribbon('verge',P,[[-7.4,-.1,0],[-6.4,.10,.3],[-4.4,.12,.8],[4.4,.12,1.6],[6.4,.10,2],[7.4,-.1,2.4]],3);for(const s of[-1,1])ribbon('laterite',P,s<0?[[-8.2,.10,0],[-4.3,.17,1]]:[[4.3,.17,0],[8.2,.10,1]],3);for(const o of[-2.05,2.05]){ribbon('ballast',P,[[o-2.3,.04,0],[o-1.45,.28,.2],[o+1.45,.28,.8],[o+2.3,.04,1]],2.4);for(const s of[-.5,.5])ribbon('steel',P,[[o+s-.04,.40,0],[o+s+.04,.40,1]],4)}});
+  D.rail.forEach(r=>{const P=r.map(v=>v/10);ribbon('verge',P,[[-7.4,-.1,0],[-6.4,.10,.3],[-4.4,.12,.8],[4.4,.12,1.6],[6.4,.10,2],[7.4,-.1,2.4]],3);/* each line of the map is one of the two tracks; the service path runs down the outside of the pair */ribbon('laterite',P,[[-6.1,.10,0],[-2.25,.17,1]],3);ribbon('ballast',P,[[-2.3,.04,0],[-1.45,.28,.2],[1.45,.28,.8],[2.3,.04,1]],2.4);for(const s of[-.5,.5])ribbon('steel',P,[[s-.04,.40,0],[s+.04,.40,1]],4)});
   tiles.forEach(b=>{const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(b.u,2));o.setIndex(b.ix);o.computeVertexNormals();const m=new THREE.Mesh(o,mats[b.kind]);m.receiveShadow=b.kind!=='steel';scene.add(m)});
   (W.later||[]).forEach(m=>scene.add(m));
   // overhead masts along the railway, and the high-voltage line
-  if(D.rail[0]){const P=D.rail[0],m=new Mesh3(),cc=RGB(0x9c9a92),st=RGB(0x8f979b);m.box(0,3.6,0,.26,7.2,.26,cc);m.box(1.75,6.35,0,3.5,.07,.07,st);m.box(1.6,5.75,0,3.2,.05,.05,st);m.box(3.3,6.05,0,.05,.66,.05,st);m.box(.7,6.0,0,.05,.6,.05,st);const L=[],w=[];let acc=0,last=null;for(let i=2;i<P.length;i+=2){const ax=P[i-2]/10,az=P[i-1]/10,dx=P[i]/10-ax,dz=P[i+1]/10-az,l=Math.hypot(dx,dz);while(acc<l){const x=ax+dx*acc/l,z=az+dz*acc/l,b=BR.at(x,z);acc+=50;const row=[];for(const s of[-1,1]){const px=x+dz/l*5.5*s,pz=z-dx/l*5.5*s;if(!(b&&b.d<9))L.push(M4(px,0,pz,0,Math.atan2(-dx,-dz)+(s>0?0:Math.PI),0));row.push([x+dz/l*2.05*s,H(x,z)+5.72,z-dx/l*2.05*s])}if(last)for(const k of[0,1])for(let q=0;q<6;q++){const f=(t,h)=>[lerp(last[k][0],row[k][0],t),lerp(last[k][1],row[k][1],t)+h,lerp(last[k][2],row[k][2],t)],sg=t=>.95-2.6*t*(1-t);w.push(...f(q/6,0),...f((q+1)/6,0),...f(q/6,sg(q/6)),...f((q+1)/6,sg((q+1)/6)))}last=row}acc-=l}
+  if(D.rail[0]){const P=D.rail[0],m=new Mesh3(),cc=RGB(0x9c9a92),st=RGB(0x8f979b);m.box(0,3.6,0,.26,7.2,.26,cc);m.box(1.75,6.35,0,3.5,.07,.07,st);m.box(1.6,5.75,0,3.2,.05,.05,st);m.box(3.3,6.05,0,.05,.66,.05,st);m.box(.7,6.0,0,.05,.6,.05,st);const L=[],w=[];let acc=0,last=null;for(let i=2;i<P.length;i+=2){const ax=P[i-2]/10,az=P[i-1]/10,dx=P[i]/10-ax,dz=P[i+1]/10-az,l=Math.hypot(dx,dz);while(acc<l){const x=ax+dx*acc/l,z=az+dz*acc/l,b=BR.at(x,z);acc+=50;const row=[];for(const s of[-1,1]){const of=s>0?3.3:-7.8,px=x+dz/l*of,pz=z-dx/l*of;if(!(b&&b.d<9))L.push(M4(px,0,pz,0,Math.atan2(-dx,-dz)+(s>0?0:Math.PI),0));const tr=s>0?0:-4.5;row.push([x+dz/l*tr,H(x,z)+5.72,z-dx/l*tr])}if(last)for(const k of[0,1])for(let q=0;q<6;q++){const f=(t,h)=>[lerp(last[k][0],row[k][0],t),lerp(last[k][1],row[k][1],t)+h,lerp(last[k][2],row[k][2],t)],sg=t=>.95-2.6*t*(1-t);w.push(...f(q/6,0),...f((q+1)/6,0),...f(q/6,sg(q/6)),...f((q+1)/6,sg((q+1)/6)))}last=row}acc-=l}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(w,3));scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x4a4f52})));const I=new THREE.InstancedMesh(m.geo(),VC,L.length);L.forEach((v,i)=>I.setMatrixAt(i,v));I.frustumCulled=false;scene.add(I)}
   {const p=[],ln=(a,b)=>p.push(...a,...b),T=[];for(let i=0;i<D.towers.length;i+=2)T.push([D.towers[i]/10,D.towers[i+1]/10]);
     for(const[x,z]of T){const y0=H(x,z),lv=[[0,3.2],[8,2.2],[15,1.3],[21,.8],[30,.5]],q=(i,k)=>[x+lv[i][1]*[1,1,-1,-1][k%4],y0+lv[i][0],z+lv[i][1]*[1,-1,-1,1][k%4]];for(let i=0;i<4;i++)for(let k=0;k<4;k++){ln(q(i,k),q(i+1,k));ln(q(i,k),q(i+1,k+1));ln(q(i+1,k),q(i+1,k+1))}for(const h of[20,24,28])ln([x-4,y0+h,z],[x+4,y0+h,z])}
@@ -120,7 +120,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
     if(!L.length)continue;const I=new THREE.InstancedMesh(bg,bm,L.length),c=new THREE.Color();L.forEach((m,i)=>{I.setMatrixAt(i,m);I.setColorAt(i,c.setRGB(...C[i]))});I.frustumCulled=false;I.userData={x:tx+BT/2,z:tz+BT/2};blobs.push(I);scene.add(I)}
   // ---- detailed chunks
   const schools=D.signs.filter(s=>s[1]==='s').map(s=>[s[2]/10,s[3]/10]),geos={palm:palmGeo(),b1:broadGeo(4,1),b2:broadGeo(9,.8),ban:bananaGeo()};
-  W.geos=geos;const poleG=(()=>{const m=new Mesh3();m.add(new THREE.CylinderGeometry(.09,.14,8,6),M4(0,4,0),RGB(0xa7a49a));m.add(new THREE.CylinderGeometry(.139,.146,.85,8),M4(0,1.75,0),[1.05,1.05,1.02]);m.add(new THREE.CylinderGeometry(.147,.152,.55,8),M4(0,.75,0),RGB(0x3c3a38));m.box(0,7.6,0,1.3,.1,.1,RGB(0x77736a));m.box(-1,7,0,1.8,.06,.06,RGB(0x8f8f8a));return m.geo()})(),lampG=new THREE.BoxGeometry(.5,.08,.2);lampG.translate(-1.9,6.95,0);
+  W.geos=geos;W.palmFar=palmGeo(true);const poleG=(()=>{const m=new Mesh3();m.add(new THREE.CylinderGeometry(.09,.14,8,6),M4(0,4,0),RGB(0xa7a49a));m.add(new THREE.CylinderGeometry(.139,.146,.85,8),M4(0,1.75,0),[1.05,1.05,1.02]);m.add(new THREE.CylinderGeometry(.147,.152,.55,8),M4(0,.75,0),RGB(0x3c3a38));m.box(0,7.6,0,1.3,.1,.1,RGB(0x77736a));m.box(-1,7,0,1.8,.06,.06,RGB(0x8f8f8a));return m.geo()})(),lampG=new THREE.BoxGeometry(.5,.08,.2);lampG.translate(-1.9,6.95,0);
   W.lampM=new THREE.MeshBasicMaterial({color:0x99998f});const wireM=new THREE.LineBasicMaterial({color:0x2a2c2c});
   W.make=(cx,cz)=>{const grp=new THREE.Group(),x0=cx*CH,z0=cz*CH,key=cx+','+cz,r=rng(cx*73856+cz*19349+5e6);grp.userData={x:x0+CH/2,z:z0+CH/2,geo:[]};
     if(inside(grp.userData.x,grp.userData.z)>5500)return grp;
@@ -129,9 +129,9 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
     for(let z=z0;z<z0+CH;z+=st)for(let x=x0;x<x0+CH;x+=st){const px=x+r()*st,pz=z+r()*st,k=r(),t=r(),sc=.75+r()*.6,ro=r()*6;if(inside(px,pz)>5300)continue;const v=mask(px,pz,0),w=mask(px,pz,1),h=H(px,pz);if(mask(px,pz,2)>.3)continue;
       const p=(h>4?(w>.3?.8:.4):Math.max(v*.78,w*.85))*(W.thin||1);if(k>p&&k<.9985)continue;const q=W.road(px,pz);if(q&&q.e<2.2)continue;if(W.bld(px,pz,1.6)||W.paved(px,pz)||W.keep(px,pz)||Math.hypot(px-MJ.x,pz-MJ.z)<115)continue;const c=W.canal(px,pz);if(c&&c.e<1.5)continue;
       const ty=h>4?(t<.5?'b1':'b2'):k>=.9985?'palm':t<.44?'palm':t<.56?'ban':t<.8?'b1':'b2',ss=ty==='ban'?sc:ty==='palm'?.95+t*.9+(sc-.75)*.45:sc*(h>4?1.35:1);T[ty].push(M4(px,h-.05,pz,0,ro,0,ss,ss*(.85+t*.3),ss))}
-    for(const k in T)if(T[k].length){const I=new THREE.InstancedMesh(geos[k],VC2,T[k].length);const cc=new THREE.Color();T[k].forEach((m,i)=>{I.setMatrixAt(i,m);const v=.82+r()*.34;I.setColorAt(i,cc.setRGB(v*(.94+r()*.2),v,v*(.85+r()*.2)))});I.customDepthMaterial=VC2d;I.frustumCulled=false;I.castShadow=true;grp.add(I)}
+    for(const k in T)if(T[k].length){const I=new THREE.InstancedMesh(geos[k],VC2,T[k].length);const cc=new THREE.Color();T[k].forEach((m,i)=>{I.setMatrixAt(i,m);const v=.82+r()*.34;I.setColorAt(i,cc.setRGB(v*(.94+r()*.2),v,v*(.85+r()*.2)))});I.customDepthMaterial=VC2d;I.frustumCulled=false;I.castShadow=true;if(k==='palm')I.userData.lod=[geos.palm,W.palmFar];grp.add(I)}
     const po=poles.get(key);if(po){const I=new THREE.InstancedMesh(poleG,VC,po.length),J=new THREE.InstancedMesh(lampG,W.lampM,po.length),L=[];po.forEach((o,i)=>{const m=M4(o.x,o.y,o.z,0,o.a+Math.PI,0);I.setMatrixAt(i,m);J.setMatrixAt(i,m);if(o.p)for(const s of[-.55,.55])for(let k=0;k<4;k++){const f=t=>[lerp(o.p.x,o.x,t)+Math.cos(o.a)*s,lerp(o.p.y,o.y,t)+7.65-2*t*(1-t),lerp(o.p.z,o.z,t)-Math.sin(o.a)*s];L.push(...f(k/4),...f((k+1)/4))}});I.frustumCulled=J.frustumCulled=false;I.castShadow=true;grp.add(I,J);if(L.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(L,3));grp.add(new THREE.LineSegments(g,wireM));grp.userData.geo.push(g)}}
-    return grp};
+    lampsChunk(W,key,grp);return grp};
   // ---- height the wheels sit at
   W.ground=(x,z)=>{const h=H(x,z),q=W.road(x,z);let y=h,on=null;if(q){const e=q.e;if(e<.3){const nx=-q.s.dz/q.s.len,nz=q.s.dx/q.s.len;y=(h>.05?Math.max(h,H(q.x,q.z),H(q.x+nx*3,q.z+nz*3),H(q.x-nx*3,q.z-nz*3)):h)+q.s.y;on=q.s}else if(e<2.4)y=h+lerp(q.s.y,0,(e-.3)/2.1)}
     if(!on&&W.paved(x,z))y=Math.max(y,h+.16);else if(!on&&W.wshopKeep(x,z))y=Math.max(y,h+.19);const c=on?null:W.canal(x,z);if(c&&c.e>0&&c.e<3.4)y=Math.max(y,h+(c.e<2?.27:.27*(3.4-c.e)/1.4));return{y,road:on,q,c}};
@@ -145,8 +145,8 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
   {const p=W.places.find(p=>/Pei Min/.test(p.n)),a=PM.at(4,9);p.x=a[0];p.z=a[1];p.top=16.5;p.nb=true}
   W.places=W.places.filter(p=>p.n!=='慶興廟');{const p=W.places.find(p=>p.n==='庆兴庙'),a=KH.at(2,18.5);Object.assign(p,{n:'Keng Heng Beow 慶興廟',x:a[0],z:a[1],top:13,nb:true})}{const p=W.places.find(p=>p.n==='Wat Boonyaram');p.nb=true}
   {const a=BR.pos(BR.mc+14,0);W.places.push({n:'K106 Railway Bridge',k:'x',x:a[0],z:a[1],top:12,nb:true})}{const a=OH.at(-12,20);W.places.push({n:'Tok Wan House',k:'x',x:a[0],z:a[1],go:[1326,1113],st:[1280.8,1126.7,-1.08],top:9,nb:true})}{const a=ML.at(36,-10);W.places.push({n:'Megat Dewa Rice Mill',k:'x',x:a[0],z:a[1],go:[1662,961],st:[1628,977,-1.09],top:33,nb:true})}
-  W.places.push({n:"Masjid Jame' Assalam",k:'m',x:MJ.x,z:MJ.z,top:27});placesList(W);
-  brGround(W);
+  W.places.push({n:"Masjid Jame' Assalam",k:'m',x:MJ.x,z:MJ.z,top:27});placesList(W);mokPlace(W);
+  floors(W);brGround(W);MOK.hooks(W);LX.hooks(W);
   landmarks(W,scene);smkBuild(W,scene);W.names=D.names;W.RG=RG;W.BG=BG;return W}
 
 const VC2=new THREE.MeshLambertMaterial({vertexColors:true,map:leafTex,alphaTest:.42,side:THREE.DoubleSide}),VC2d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:leafTex,alphaTest:.42,side:THREE.DoubleSide});
