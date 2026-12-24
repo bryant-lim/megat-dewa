@@ -31,6 +31,7 @@ The roads and most building positions come from real map data. The four traffic-
 | Shift | Sprint, jog on foot, or drive faster |
 | Space | Wheelie, or the handbrake in the car |
 | V | View from above or first person. Scroll to zoom |
+| Q | Look around with the mouse. Click, or press Q or Esc, to stop |
 | R | Self Ride or Self Drive. It goes straight on; tap left or right to take the next turning |
 | M | Map |
 | L | Bicycle light or headlights |
