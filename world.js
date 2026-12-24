@@ -12,7 +12,7 @@ function makeWorld(D,scene,U){
   const W={};const[G,gx,gz,gw,gh]=D.grid,Hh=D.h.map(v=>v/10);
   W.B=D.b.map(v=>v/10);
   const inside=W.inside=(x,z)=>Math.min(Math.hypot(x,z),Math.hypot(x-W.B[0],z-W.B[1]));
-  const H=W.H=(x,z)=>{const u=clamp((x-gx)/G,0,gw-1.001),v=clamp((z-gz)/G,0,gh-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*gw+i,h00=Hh[k],h10=Hh[k+1],h01=Hh[k+gw],h11=Hh[k+gw+1];
+  const H=W.H=(x,z)=>{if(MOK.g&&MOK.in(x,z))return MOK.h(x,z);const u=clamp((x-gx)/G,0,gw-1.001),v=clamp((z-gz)/G,0,gh-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*gw+i,h00=Hh[k],h10=Hh[k+1],h01=Hh[k+gw],h11=Hh[k+gw+1];
     return a+b<=1?h00+(h10-h00)*a+(h01-h00)*b:h11+(h01-h11)*(1-a)+(h10-h11)*(1-b)};
   // ---- roads and the graph they form
   const N=new Float32Array(D.nodes.length);D.nodes.forEach((v,i)=>N[i]=v/10);W.N=N;
@@ -35,7 +35,7 @@ function makeWorld(D,scene,U){
   poly(D.wood,'#00c800');poly(D.waterPoly,'#0000ff');
   const sp=document.createElement('canvas');sp.width=sp.height=32;const sg=sp.getContext('2d'),gr=sg.createRadialGradient(16,16,3,16,16,16);gr.addColorStop(0,'rgba(255,0,0,.95)');gr.addColorStop(.5,'rgba(255,0,0,.7)');gr.addColorStop(1,'rgba(255,0,0,0)');sg.fillStyle=gr;sg.fillRect(0,0,32,32);
   const BL=W.buildings=D.buildings.map((b,i)=>({i,x:b[0]/10,z:b[1]/10,w:b[2]/10,d:b[3]/10,a:b[4]/100,k:b[5],f:b[6],c:Math.cos(b[4]/100),s:Math.sin(b[4]/100)}));
-  for(const b of BL){const r=24+Math.max(b.w,b.d)*.6;g.drawImage(sp,X(b.x-r),Z(b.z-r),r*2/ex*MS,r*2/ez*MS)}
+  W.RG=RG;MOK.prep(W,Hh,G,gx,gz,gw);for(const b of BL){if(b.i>=93000)continue;const r=24+Math.max(b.w,b.d)*.6;g.drawImage(sp,X(b.x-r),Z(b.z-r),r*2/ex*MS,r*2/ez*MS)}
   const md=g.getImageData(0,0,MS,MS).data,mask=W.mask=(x,z,c)=>{const i=X(x)|0,j=Z(z)|0;return i<0||j<0||i>=MS||j>=MS?0:md[(j*MS+i)*4+c]/255};
   const mt=new THREE.CanvasTexture(mc);mt.flipY=false;mt.generateMipmaps=false;mt.minFilter=THREE.LinearFilter;
   // ---- landmark footprints: temple halls and Pei Min school
@@ -53,7 +53,7 @@ function makeWorld(D,scene,U){
   W.bld=(x,z,pad)=>{let h=null;BG.near(x,z,b=>{const u=(x-b.x)*b.c+(z-b.z)*b.s,v=-(x-b.x)*b.s+(z-b.z)*b.c,p=b.w/2+pad-Math.abs(u),q=b.d/2+pad-Math.abs(v);if(p>0&&q>0)h={b,u,v,p,q}});return h};
   // ---- terrain
   U.mask={value:mt};U.season={value:1};U.sky={value:new THREE.Color()};U.wet={value:0};U.time={value:0};
-  const gm=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x000000});
+  const gm=W.groundM=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x000000});
   gm.onBeforeCompile=s=>{Object.assign(s.uniforms,{mask:U.mask,season:U.season,skyC:U.sky,wet:U.wet});
     s.vertexShader='varying vec3 wP;varying vec3 wN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwP=position;wN=normal;');
     Object.assign(s.uniforms,TXU);s.uniforms.skyC=U.sky;s.fragmentShader=`varying vec3 wP;varying vec3 wN;uniform sampler2D mask;uniform float season;uniform float wet;
@@ -95,7 +95,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
   const poles=new Map(),pw=[];
   D.roads.forEach((r,ri)=>{const c=r[0],hw=RW[c],y=RY[c],P=[];for(let i=3;i<r.length;i++)P.push(N[2*r[i]],N[2*r[i]+1]);const Q=dens(P);
     const tw=c===0&&(()=>{let a=0;for(let i=2;i<P.length;i+=2){const q=W.road((P[i]+P[i-2])/2,(P[i+1]+P[i-1])/2);if(q&&q.s.ow)a++}return a*2>P.length/2-1})();
-    const br=c===1&&r[2]&&Math.hypot(P[0]-1283,P[1]-1140)<30;if(!br)ribbon(tw?'trunk':c<=1?'major':c<=3?'minor':'dirt',Q,[[-hw,y,0],[hw,y,1]],c<=1?9:6);
+    const br=c===1&&r[2]&&Math.hypot(P[0]-1283,P[1]-1140)<30||c===5&&MOK.in(P[0],P[1]);if(!br)ribbon(tw?'trunk':c<=1?'major':c<=3?'minor':'dirt',Q,[[-hw,y,0],[hw,y,1]],c<=1?9:6);
     if(!r[2]&&c<5)ribbon('verge',Q,[[-hw-2.4,-.1,0],[-hw-1.1,y-.1,.5],[hw+1.1,y-.1,.5+(hw+1.1)*.8],[hw+2.4,-.1,1+(hw+1.1)*.8]],2.5);
     if(r[2]&&!br)for(const s of[-1,1])ribbon('para',Q,s<0?[[-hw-.3,y-.3,0],[-hw-.3,y+.75,.3],[-hw-.05,y+.75,.5],[-hw-.05,y-.1,1]]:[[hw+.05,y-.1,0],[hw+.05,y+.75,.5],[hw+.3,y+.75,.7],[hw+.3,y-.3,1]],4);
     // kerb along the median, open where another road crosses
@@ -145,8 +145,8 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
   {const p=W.places.find(p=>/Pei Min/.test(p.n)),a=PM.at(4,9);p.x=a[0];p.z=a[1];p.top=16.5;p.nb=true}
   W.places=W.places.filter(p=>p.n!=='慶興廟');{const p=W.places.find(p=>p.n==='庆兴庙'),a=KH.at(2,18.5);Object.assign(p,{n:'Keng Heng Beow 慶興廟',x:a[0],z:a[1],top:13,nb:true})}{const p=W.places.find(p=>p.n==='Wat Boonyaram');p.nb=true}
   {const a=BR.pos(BR.mc+14,0);W.places.push({n:'K106 Railway Bridge',k:'x',x:a[0],z:a[1],top:12,nb:true})}{const a=OH.at(-12,20);W.places.push({n:'Tok Wan House',k:'x',x:a[0],z:a[1],go:[1326,1113],st:[1280.8,1126.7,-1.08],top:9,nb:true})}{const a=ML.at(36,-10);W.places.push({n:'Megat Dewa Rice Mill',k:'x',x:a[0],z:a[1],go:[1662,961],st:[1628,977,-1.09],top:33,nb:true})}
-  W.places.push({n:"Masjid Jame' Assalam",k:'m',x:MJ.x,z:MJ.z,top:27});placesList(W);
-  floors(W);brGround(W);
+  W.places.push({n:"Masjid Jame' Assalam",k:'m',x:MJ.x,z:MJ.z,top:27});placesList(W);mokPlace(W);
+  floors(W);brGround(W);MOK.hooks(W);
   landmarks(W,scene);smkBuild(W,scene);W.names=D.names;W.RG=RG;W.BG=BG;return W}
 
 const VC2=new THREE.MeshLambertMaterial({vertexColors:true,map:leafTex,alphaTest:.42,side:THREE.DoubleSide}),VC2d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:leafTex,alphaTest:.42,side:THREE.DoubleSide});

@@ -113,7 +113,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // photo textures first, then the game. A picture that fails is replaced by flat grey.
-window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','rider.js','folk.js','autos.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','signals.js','train.js','music.js','radio.js','lifts.js','world.js','game.js'];let n=0;
+window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','rider.js','folk.js','autos.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','places.js','signals.js','mok.js','train.js','music.js','radio.js','lifts.js','world.js','game.js'];let n=0;
 // fetch the code, the map and the rider alongside the photos, so they are ready when their turn comes
 const pre=(as,h)=>{const l=document.createElement('link');l.rel='preload';l.as=as;l.href=h;if(as==='fetch')l.crossOrigin='anonymous';document.head.appendChild(l)};F.forEach(f=>pre('script',f));pre('fetch','world.json');
 let who='guy';try{who=JSON.parse(localStorage.getItem('mdbike')||'{}').cfg.who||who}catch(e){}pre('fetch',`rider-${who==='girl'?'girl':'guy'}.json`);
