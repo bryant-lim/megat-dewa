@@ -116,6 +116,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
   // ---- distant tree canopy, shrinks away close to the rider where real trees stand
   const bg=standGeo(),bm=new THREE.MeshLambertMaterial({vertexColors:true,map:leafTex,alphaTest:.4,side:THREE.DoubleSide});U.near={value:600};U.eye={value:new V3()};
   bm.onBeforeCompile=s=>{s.uniforms.near=U.near;s.uniforms.eye=U.eye;s.vertexShader='uniform float near;uniform vec3 eye;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position;{vec2 o=vec2(instanceMatrix[3][0],instanceMatrix[3][2]);transformed*=smoothstep(near-90.,near,distance(o,eye.xz));}').replace('#include <lights_lambert_vertex>','#include <lights_lambert_vertex>\nvLightBack=vLightFront;vIndirectBack=vIndirectFront;')};
+  cutaway(bm);
   const blobs=W.blobs=[],BT=1500;for(let tz=gz;tz<gz+ez;tz+=BT)for(let tx=gx;tx<gx+ex;tx+=BT){const r=rng(tx*3+tz*7+99991),L=[],C=[];for(let z=tz;z<tz+BT;z+=27)for(let x=tx;x<tx+BT;x+=27){const px=x+r()*22,pz=z+r()*22,h=H(px,pz),m=Math.max(mask(px,pz,0),mask(px,pz,1)*.9),k=r();if(W.farkeep(px,pz)||h<4&&(m<.35||k>.72)||h>=4&&mask(px,pz,1)<.3&&k>.55)continue;const s=(h>4?9:7)*(1+r()*.7);L.push(M4(px,h-1,pz,0,r()*3,0,s*2,s*(1.35+r()*.6),s*2));const v=.85+r()*.4;C.push([v*(.95+r()*.2),v,v*.9])}
     if(!L.length)continue;const I=new THREE.InstancedMesh(bg,bm,L.length),c=new THREE.Color();L.forEach((m,i)=>{I.setMatrixAt(i,m);I.setColorAt(i,c.setRGB(...C[i]))});I.frustumCulled=false;I.userData={x:tx+BT/2,z:tz+BT/2};blobs.push(I);scene.add(I)}
   // ---- detailed chunks
@@ -137,14 +138,14 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
     if(!on&&W.paved(x,z))y=Math.max(y,h+.16);else if(!on&&W.wshopKeep(x,z))y=Math.max(y,h+.19);const c=on?null:W.canal(x,z);if(c&&c.e>0&&c.e<3.4)y=Math.max(y,h+(c.e<2?.27:.27*(3.4-c.e)/1.4));return{y,road:on,q,c}};
   // ---- shortest way between two road nodes
   W.nodeAt=(x,z,low)=>{const q=W.road(x,z,4,low)||W.anyRoad(x,z);return q.t<.5?q.s.a:q.s.b};
-  W.route=(a,b)=>{const D2=new Map([[a,0]]),pr=new Map(),h=[[0,a]],up=()=>{let i=h.length-1;while(i){const p=i-1>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}},pop=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1][0]<h[c][0])c++;if(h[i][0]<=h[c][0])break;[h[i],h[c]]=[h[c],h[i]];i=c}}return t};
-    while(h.length){const[d,n]=pop();if(n===b)break;if(d>D2.get(n))continue;for(const e of adj.get(n)||[]){const v=d+e.s.len*(e.s.c>=4?1.5:e.s.c===0?1.25:1)*(e.s.ow&&e.s.a!==n?1.5:1)*(e.s.back?8:1);if(v<(D2.has(e.n)?D2.get(e.n):1e12)){D2.set(e.n,v);pr.set(e.n,n);h.push([v,e.n]);up()}}}
-    if(!D2.has(b))return null;const o=[b];while(o[0]!==a)o.unshift(pr.get(o[0]));return o};
+  W.route=(a,b,foot)=>{const D2=new Map([[a,0]]),pr=new Map(),h=[[0,a]],up=()=>{let i=h.length-1;while(i){const p=i-1>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}},pop=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1][0]<h[c][0])c++;if(h[i][0]<=h[c][0])break;[h[i],h[c]]=[h[c],h[i]];i=c}}return t};
+    while(h.length){const[d,n]=pop();if(n===b)break;if(d>D2.get(n))continue;for(const e of adj.get(n)||[]){const v=d+e.s.len*(e.s.c>=4?1.5:e.s.c===0?1.25:1)*(e.s.ow&&e.s.a!==n?(foot?1:14):1)*(e.s.back?8:1);if(v<(D2.has(e.n)?D2.get(e.n):1e12)){D2.set(e.n,v);pr.set(e.n,n);h.push([v,e.n]);up()}}}
+    if(!D2.has(b))return null;const o=[b];while(o[0]!==a)o.unshift(pr.get(o[0]));o.cost=D2.get(b);return o};
   W.places=[...D.villages.map(v=>({n:v[0].replace(/^Kampung /,'Kg '),k:'v',x:v[1]/10,z:v[2]/10}))];for(const s of D.signs)if(!W.places.some(p=>p.n===s[0]))W.places.push({n:s[0],k:s[1],x:s[2]/10,z:s[3]/10});
   {const h=WSHOP.at(0,6);W.places.push({n:'Hui Car Paint Workshop',k:'h',x:h[0],z:h[1]})}
   {const p=W.places.find(p=>/Pei Min/.test(p.n)),a=PM.at(4,9);p.x=a[0];p.z=a[1];p.top=16.5;p.nb=true}
   W.places=W.places.filter(p=>p.n!=='慶興廟');{const p=W.places.find(p=>p.n==='庆兴庙'),a=KH.at(2,18.5);Object.assign(p,{n:'Keng Heng Beow 慶興廟',x:a[0],z:a[1],top:13,nb:true})}{const p=W.places.find(p=>p.n==='Wat Boonyaram');p.nb=true}
-  {const a=BR.pos(BR.mc+14,0);W.places.push({n:'K106 Railway Bridge',k:'x',x:a[0],z:a[1],top:12,nb:true})}{const a=OH.at(-12,20);W.places.push({n:'Tok Wan House',k:'x',x:a[0],z:a[1],go:[1326,1113],st:[1280.8,1126.7,-1.08],top:9,nb:true})}{const a=ML.at(36,-10);W.places.push({n:'Megat Dewa Rice Mill',k:'x',x:a[0],z:a[1],go:[1662,961],st:[1628,977,-1.09],top:33,nb:true})}
+  {const a=BR.pos(BR.mc+14,0);W.places.push({n:'K106 Railway Bridge',k:'x',x:a[0],z:a[1],top:12,nb:true})}{const a=OH.at(-12,20);W.places.push({n:'Ah Gong House',k:'x',x:a[0],z:a[1],go:[1326,1113],st:[1280.8,1126.7,-1.08],top:9,nb:true})}{const a=ML.at(36,-10);W.places.push({n:'Megat Dewa Rice Mill',k:'x',x:a[0],z:a[1],go:[1662,961],st:[1628,977,-1.09],top:33,nb:true})}
   W.places.push({n:"Masjid Jame' Assalam",k:'m',x:MJ.x,z:MJ.z,top:27});placesList(W);mokPlace(W);
   floors(W);brGround(W);MOK.hooks(W);LX.hooks(W);
   landmarks(W,scene);smkBuild(W,scene);W.names=D.names;W.RG=RG;W.BG=BG;return W}
@@ -158,7 +159,7 @@ VC2.onBeforeCompile=s=>{s.uniforms.tt=TXU.tt;s.vertexShader='uniform float tt;\n
 #if NUM_DIR_LIGHTS>0
 {float leafy=smoothstep(1.4,2.6,position.y);vec3 L=directionalLights[0].direction;float bk=pow(clamp(dot(-geometry.viewDir,L),0.,1.),3.);vLightFront+=leafy*directionalLights[0].color*vec3(.95,1.05,.40)*(.05+.55*bk);}
 #endif
-vLightBack=vLightFront;vIndirectBack=vIndirectFront;`)};
+vLightBack=vLightFront;vIndirectBack=vIndirectFront;`)};cutaway(VC2);
 const mats=(()=>{const ph=(o)=>new THREE.MeshPhongMaterial(Object.assign({specular:0,shininess:30,side:THREE.DoubleSide},o)),
   asp=(f)=>canvasTex(256,512,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(const x of[68,188]){const d=g.createLinearGradient(x-34,0,x+34,0);d.addColorStop(0,'#0000');d.addColorStop(.5,'#0000002e');d.addColorStop(1,'#0000');g.fillStyle=d;g.fillRect(x-34,0,68,h)}f(g,w,h)},true),
   bal=canvasTex(128,64,(g,w,h)=>{g.fillStyle='#8d8780';g.fillRect(0,0,w,h);speck(g,0,0,w,h,1200,50,210);g.fillStyle='#b9b3a8';g.fillRect(28,6,72,12);g.fillRect(28,38,72,12)},true);
