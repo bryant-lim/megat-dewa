@@ -28,10 +28,10 @@ const MENARA=(()=>{const X=5026,Z=23429,BIG=2.6;let m=null,u=null;
         fragmentShader:`uniform vec3 hz,sn,sc;uniform float dy,cl,tt;varying vec3 n,q;varying float vk;float w(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(fract(sin(i*12.99)*4375.),fract(sin((i+1.)*12.99)*4375.),f);}void main(){vec3 h=pow(hz,vec3(2.2)),f=normalize(n);if(!gl_FrontFacing)f=-f;float l=max(dot(f,sn),0.),y=q.y,gl=step(.5,vk)*step(vk,1.5),st=step(1.5,vk)*step(vk,2.5),sh=step(2.5,vk)*step(vk,3.5),tr=step(3.5,vk);
 vec3 a=mix(vec3(.74,.75,.80),vec3(.13,.17,.24),gl);a=mix(a,vec3(.40,.42,.47),st);a*=1.-.40*sh*smoothstep(20.,76.,y);
 // a line of trees round its foot, cut out of one flat strip: crowns on top, thinning out to both sides
-float tx=0.;if(tr>.5){tx=length(q.xz)*sign(q.x);float e=1.-smoothstep(90.,250.,abs(tx)),bu=fract(tx*.071+w(tx*.05)),cr=sqrt(max(0.,1.-pow(bu*2.-1.,2.)));if(y>(2.+9.*w(tx*.045+3.)*e+5.*e*cr+1.6*w(tx*.9))*(.25+.75*e))discard;f=vec3(0.,1.,0.);l=.3;a=vec3(.16,.24,.13)*(.75+.5*w(tx*.4+y*.6));}
+float tx=0.,tf=1.;if(tr>.5){tx=length(q.xz)*sign(q.x);float e=1.-smoothstep(90.,250.,abs(tx)),bu=fract(tx*.071+w(tx*.05)),cr=sqrt(max(0.,1.-pow(bu*2.-1.,2.)));tf=e;if(e<.01||y>(2.+9.*w(tx*.045+3.)*e+5.*e*cr+1.6*w(tx*.9))*(.25+.75*e))discard;f=vec3(0.,1.,0.);l=.3;a=vec3(.16,.24,.13)*(.75+.5*w(tx*.4+y*.6));}
 // window posts
 float an=atan(q.z,q.x),po=smoothstep(.80,.92,abs(fract(an*6.366)-.5)*2.)*gl*step(78.,y);a=mix(a,vec3(.55,.56,.60),po);
-vec3 b=a*(h*(.30+.16*f.y)*mix(.55,1.,dy)+sc*.20*l),c=mix(h,b,cl*mix(.93,mix(.35,.72,smoothstep(-6.,8.,y)),tr));
+vec3 b=a*(h*(.30+.16*f.y)*mix(.55,1.,dy)+sc*.20*l),c=mix(h,b,cl*mix(.93,mix(.35,.72,smoothstep(-6.,8.,y))*tf,tr));
 float nt=1.-dy;c+=cl*nt*(vec3(1.,.78,.48)*(gl*(1.-po)*step(78.,y)*.62+(1.-gl)*(1.-st)*(1.-tr)*(.05+.10*smoothstep(0.,1.,-f.y)))+vec3(3.,.10,.04)*step(162.5,y)*step(.5,fract(tt*.6)));gl_FragColor=vec4(c,1.);}`}));
       m.rotation.y=TURN;
       m.matrixAutoUpdate=true;scene.add(m)},
