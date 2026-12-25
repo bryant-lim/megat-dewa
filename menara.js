@@ -1,6 +1,6 @@
 // Menara Alor Setar on the southern skyline. It stands 22.6 km from the K106 bridge, across the open padi, so it is only seen from there on a clear day.
 // Position and height (165.5 m) from OpenStreetMap. True direction; drawn 2.6 times its real size, as a screen shows far things much smaller than the eye does.
-const MENARA=(()=>{const X=5026,Z=23429,BIG=2.6;let m=null,u=null,t=0,told=false;
+const MENARA=(()=>{const X=5026,Z=23429,BIG=2.6;let m=null,u=null;
   return{
     // the open strip of land you look down from the crown of the bridge: no tall trees are planted in it
     line(x,z,far){const c=this.at||(this.at=BR.pos(BR.mc,0)),L=Math.hypot(X-c[0],Z-c[1]),ux=(X-c[0])/L,uz=(Z-c[1])/L,dx=x-c[0],dz=z-c[1],a=dx*ux+dz*uz;return a>5&&a<(far?1700:950)&&Math.abs(dx*uz-dz*ux)<(far?48:26)},
@@ -14,5 +14,8 @@ float nt=1.-dy;c+=cl*nt*(vec3(1.,.80,.50)*(.05+.55*pod)+vec3(3.,.10,.04)*step(15
       m.matrixAutoUpdate=true;scene.add(m)},
     // keeps its true bearing from wherever you stand, drawn in by the same rule as the far hills, so Gunung Jerai stays behind it
     tick(cam,h,rain,T){if(!m)return;const dx=X-cam.position.x,dz=Z-cam.position.z,d=Math.hypot(dx,dz),k=(5000+3300*(1-Math.exp(-(d-5000)/14000)))/d;m.position.set(cam.position.x+dx*k,cam.position.y*(1-k)-12*k,cam.position.z+dz*k);m.scale.setScalar(k*BIG);u.hz.value.copy(h.hz.value);u.sn.value.copy(h.sn.value);u.sc.value.copy(h.sc.value);u.dy.value=h.dy.value;u.tt.value=T;u.cl.value=Math.max(0,1-rain*2.2);m.visible=u.cl.value>0},
-    // true once, after a steady look at it from the top of the bridge
-    spotted(cam,onTop,dt){if(told||!m||!m.visible||!onTop){t=0;return false}const f=cam.getWorldDirection(new V3()),dx=X-cam.position.x,dz=Z-cam.position.z,d=Math.hypot(dx,dz);t=(f.x*dx+f.z*dz)/d>.93?t+dt:0;if(t<1.2)return false;told=true;return true}}})();
+    get seen(){return !!m&&m.visible},
+    // a point on the tower, by its height in metres, as a direction to look in
+    at3(o,h){return o.set(X,BIG*h-12,Z)},
+    // the viewpoint for the close look: just past the southern parapet at the crown
+    eye(o,W){const a=BR.pos(BR.mc,BR.w+1.1),b=BR.pos(BR.mc,-BR.w-1.1),p=a[1]>b[1]?a:b,c=BR.pos(BR.mc,1.5);return o.set(p[0],W.ground(c[0],c[1],99).y+2.4,p[1])}}})();

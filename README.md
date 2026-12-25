@@ -32,6 +32,7 @@ The roads and most building positions come from real map data. The four traffic-
 | Space | Wheelie, or the handbrake in the car |
 | V | View from above or first person. Scroll to zoom |
 | Q | Look around with the mouse. Click, or press Q or Esc, to stop |
+| Z | On top of the K106 bridge: zoom in on Alor Setar Tower |
 | R | Self Ride or Self Drive. It goes straight on; tap left or right to take the next turning |
 | M | Map |
 | L | Bicycle light or headlights |

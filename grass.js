@@ -1,6 +1,6 @@
 // Grass and young padi close to the rider: clumps of real blades that lean, sway and part around you.
 // The clumps live in a square that travels with the rider. One that falls off the back edge is planted again at the front,
-// so only a handful are worked out per frame. Shape, wind and colour are done on the graphics chip.
+// so only a handful are worked out per frame. Colour is set at planting; shape and wind are done on the graphics chip.
 const GRASS=(()=>{const canvas2=n=>{const c=document.createElement('canvas');c.width=c.height=n;return c.getContext('2d')};
   const LV={low:{n:1700,box:28,b:8},med:{n:5000,box:34,b:14},high:{n:12000,box:46,b:17}};
   // the average colour of the lawn photograph, so that a clump's foot matches the ground it stands in
