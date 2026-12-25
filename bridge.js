@@ -19,7 +19,7 @@ function brPrep(W,D){const N=W.N;BR.pts.forEach(p=>{let d=9,k=-1;for(let i=0;i<N
   const RL=[];for(const l of D.rail)for(let i=2;i<l.length;i+=2)RL.push(mkSeg(l[i-2]/10,l[i-1]/10,l[i]/10,l[i+1]/10,{}));W.rl=RL;for(const s of RL){s.x0=Math.min(s.ax,s.ax+s.dx);s.x1=Math.max(s.ax,s.ax+s.dx);s.z0=Math.min(s.az,s.az+s.dz);s.z1=Math.max(s.az,s.az+s.dz)}const rail=(x,z,d)=>{for(const s of RL)if(x>s.x0-d&&x<s.x1+d&&z>s.z0-d&&z<s.z1+d&&segD(x,z,s).d<d)return true;return false};
   W.keep=(x,z)=>{if(k(x,z)||rail(x,z,8.5))return true;if(!near(x,z))return false;if(BR.oh(x,z))return true;const b=BR.at(x,z);return b.d<8&&b.m>0&&b.m<BR.L};
   W.farkeep=(x,z)=>{if(rail(x,z,12))return true;const b=near(x,z)&&BR.at(x,z);return b&&(b.d<16||BR.oh(x,z))};
-  PM.inside=(x,z)=>q(x,z)||near(x,z)&&(BR.at(x,z).d<6.2||BR.oh(x,z))}
+  PM.inside=(x,z)=>q(x,z)||near(x,z)&&((BR.at(x,z)||{d:99}).d<6.2||BR.oh(x,z))}
 // ride height: on the deck, or on the ground passing underneath, told apart by the height you are already at
 // raised paving, porch slabs and the railway bed: the wheels and feet rest on what you see
 function floors(W){const LF=new Map();for(let i=0;i<LIFTS.length;i+=4)for(let k=0;k<LIFTS[i+2];k++)LF.set((LIFTS[i]+k)*65536+LIFTS[i+1],LIFTS[i+3]/100);const g=W.ground,RB=new Map(),C=24;for(const s of W.rl||[])for(let t=0;t<=s.len;t+=8){const i=Math.floor((s.ax+s.dx*t/s.len)/C),j=Math.floor((s.az+s.dz*t/s.len)/C);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const k=(i+a)*4096+j+b;let l=RB.get(k);if(!l)RB.set(k,l=[]);if(!l.includes(s))l.push(s)}}

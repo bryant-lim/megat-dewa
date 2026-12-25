@@ -19,8 +19,8 @@ const LIN=c=>c.clone().convertGammaToLinear(2.2);
 const NZ=(()=>{const n=256,a=new Uint8Array(n*n*4),r=(()=>{let s=1234567;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}})(),v=new Uint8Array(n*n);for(let i=0;i<n*n;i++)v[i]=r()*256;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x;a[i*4]=v[i];a[i*4+1]=v[((y-17)&255)*n+((x-37)&255)];a[i*4+2]=v[((y+91)&255)*n+((x+53)&255)];a[i*4+3]=255}
   const t=new THREE.DataTexture(a,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t})();
-const SKU={top:{value:new THREE.Color()},hor:{value:new THREE.Color()},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color()},cov:{value:.3},nt:{value:0},d0:{value:null},d1:{value:null},dx:{value:1}};
-const GL_SKY=`uniform vec3 top,hor,sd,sc;uniform float cov,nt,dx;uniform sampler2D d0,d1;
+const SKU={zm:{value:1},top:{value:new THREE.Color()},hor:{value:new THREE.Color()},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color()},cov:{value:.3},nt:{value:0},d0:{value:null},d1:{value:null},dx:{value:1}};
+const GL_SKY=`uniform vec3 top,hor,sd,sc;uniform float cov,nt,dx,zm;uniform sampler2D d0,d1;
 vec3 skyAir(vec3 v){float y=max(v.y,0.),s=max(dot(v,sd),0.);vec3 c=mix(hor,top,pow(y,.46));c+=sc*(pow(s,60.)*.22+pow(s,7.)*.17)*(1.-cov*.85);return pow(c,vec3(2.2))*1.25;}
 vec4 dome(vec3 v){vec2 q=vec2(atan(v.x,-v.z)/6.2831853+.5,sqrt(asin(clamp(v.y,0.,1.))/1.5707963));return mix(texture2D(d0,q),texture2D(d1,q),dx);}
 vec3 skyAll(vec3 v){vec3 c=skyAir(v);vec4 k=dome(v);return c*(1.-k.a)+k.rgb;}

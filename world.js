@@ -1,5 +1,5 @@
 // Turns world.json into the landscape. Units are metres, x east, z south, origin at the Megat Dewa pin.
-const CH=250,QUAL={low:{pr:1,R:380,tuft:1400,thin:.55,sh:0,far:2300,cars:9,folk:7},med:{pr:1.5,R:700,tuft:5000,sh:1024,far:3400,cars:18,folk:14},high:{pr:2,R:1100,tuft:11000,sh:2048,far:5200,cars:28,folk:22}};
+const CH=250,QUAL={low:{pr:1,R:380,tuft:1400,thin:.55,sh:0,far:2300,cars:9,folk:4},med:{pr:1.5,R:700,tuft:5000,sh:1024,far:3400,cars:18,folk:8},high:{pr:2,R:1100,tuft:11000,sh:2048,far:5200,cars:28,folk:12}};
 const RY=[.42,.4,.36,.34,.3,.24],RW=[4.3,3.6,2.6,2.1,1.6,.9];
 class Grid{constructor(s){this.s=s;this.m=new Map()}k(i,j){return i*4096+j}
   add(x,z,v){const k=this.k(Math.floor(x/this.s)+1000,Math.floor(z/this.s)+1000);let a=this.m.get(k);if(!a)this.m.set(k,a=[]);if(a[a.length-1]!==v)a.push(v)}

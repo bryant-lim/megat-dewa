@@ -39,7 +39,7 @@ vLightFront*=.72+.34*gy;vIndirectFront*=.66+.42*gy;vLightFront*=1.-.15*gn8;vIndi
     m=new THREE.Mesh(g,mat);m.frustumCulled=false;m.receiveShadow=true;m.matrixAutoUpdate=false;un.gR.value=v.box/2;L=[];for(let i=0;i<v.n;i++)L.push(q()*v.box,q()*v.box,q());scene.add(m);X=1e9;fr=true;return m}
   // what grows here: height, width, kind, ground height. null where nothing does
   const o={h:0,w:0,k:0,y:0};
-  function plant(W,x,z,k,season){if(W.paved(x,z))return null;if(Math.abs(x-1480)<270&&Math.abs(z-1050)<140&&BR.at(x,z).d<6)return null;const r=W.road(x,z),e=r?r.e:9;if(e<.30)return null;const vg=r&&e<2.2&&r.s.c<4;if(!vg&&(W.mask(x,z,2)>.3||W.keep(x,z)))return null;if(W.bld(x,z,.3))return null;const c=W.canal(x,z),ce=c?c.e:9;if(ce<.5)return null;const y=W.H(x,z),v=Math.max(W.mask(x,z,0),W.mask(x,z,1)*.8);
+  function plant(W,x,z,k,season){if(W.paved(x,z))return null;if(Math.abs(x-1480)<270&&Math.abs(z-1050)<140){const b=BR.at(x,z);if(b&&b.d<6)return null}const r=W.road(x,z),e=r?r.e:9;if(e<.30)return null;const vg=r&&e<2.2&&r.s.c<4;if(!vg&&(W.mask(x,z,2)>.3||W.keep(x,z)))return null;if(W.bld(x,z,.3))return null;const c=W.canal(x,z),ce=c?c.e:9;if(ce<.5)return null;const y=W.H(x,z),v=Math.max(W.mask(x,z,0),W.mask(x,z,1)*.8);
     if(v<.17&&e>2.6&&ce>3.5&&y<1){const s=Math.hypot(x-1180,z-1560)<700?0:season;o.k=s===0?3:s;o.h=s===0?.30:.80*(.86+k*.28);o.w=s===0?.42:.62;o.y=y-.03;return o}
     // short by the wheel tracks, taller where nobody walks
     o.k=0;o.h=(e<1.2?.07:.09)+k*k*k*(e<1.2?.14:.30);o.w=.55+k*.30;o.y=y+(e<1.1?r.s.y-.10:e<2.4?Math.max(0,lerp(r.s.y-.10,-.1,(e-1.1)/1.3)):ce<2?.24:0)-.015;return o}
