@@ -32,6 +32,7 @@ The roads and most building positions come from real map data. The four traffic-
 | Space | Wheelie, or the handbrake in the car |
 | V | View from above or first person. Scroll to zoom |
 | Q | Look around with the mouse. Click, or press Q or Esc, to stop |
+| Z | On top of the K106 bridge: zoom in on Alor Setar Tower |
 | R | Self Ride or Self Drive. It goes straight on; tap left or right to take the next turning |
 | M | Map |
 | L | Bicycle light or headlights |
@@ -86,6 +87,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `world.js`, `world.json`, `hills.json` | Terrain, roads, buildings and map data |
 | `rider.js`, `rider-guy.json`, `rider-girl.json` | The bicycle and riders |
 | `beetle.js` | The car you can drive, and its engine sound |
+| `driver.js` | What the driver's hands and feet do: steering, gears, handbrake, pedals |
 | `folk.js`, `folk.json` | Villagers |
 | `signals.js` | Traffic lights and street lamps |
 | `cny.js` | Lunar New Year: lanterns, dragon joss sticks, family and visitors, the decorated car, songs |
@@ -98,6 +100,8 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `film.js` | Lighting, clouds and haze |
 | `models.js`, `autos.js` | Trees, people, cars and motorbikes |
 | `tokwan.js`, `bridge.js` | Ah Gong House and the K106 bridge |
+| `grass.js` | Grass and young padi near the rider |
+| `menara.js` | Alor Setar Tower on the far southern skyline, its sign and viewpoint on the K106 bridge |
 | `mill.js`, `places.js`, `landmarks.js` and the rest | Landmarks |
 | `tex/` | Surface textures |
 
