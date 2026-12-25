@@ -39,6 +39,9 @@ The roads and most building positions come from real map data. The four traffic-
 | B | Bell or car horn |
 | N | Music on or off |
 | T | Call a train |
+| F | Photo mode |
+| H | Kampung hunt |
+| I | Read the story of the place you are at |
 
 The **EN / BM / 中文** button at the top opens the list of languages: English, Bahasa Malaysia and 中文. Choose **Ride, Drive or Walk** on the first page, or later under **Menu**. The **Places** button opens a list of landmarks. Pick one to go there straight away.
 
@@ -55,6 +58,21 @@ During Lunar New Year (5 to 20 February 2027) the village is dressed with lanter
 At 00:00 on 1 January 2027, Malaysia time, fireworks go up wherever you are: a ten-second countdown, a three-minute show, then a few stray ones until 1 am. The view tilts up to the sky for the show. Press **View** to go back.
 
 Live radio (Melody FM) is under **Menu > Music source**. It uses the station's own stream and mobile data, and is not affiliated with this project. Soft music and New Year songs need no data.
+
+## Things to do
+
+- **30-second tour.** It plays on your first visit and shows six places. Skip it any time, or play it again from the menu.
+- **Stories.** A **Story** button appears near eight landmarks. You can also tap the name label above the place.
+- **Photo mode.** Turn the camera round the rider, choose tall or wide, and take a framed picture to share or save.
+- **Kampung hunt.** Ten things are hidden around the map. Get close and look at one to collect it. Find all ten for a badge. Your progress stays in your own browser.
+
+## Add an old photo or a voice to a story
+
+The stories are in `stories/stories.json`, in English, Bahasa Malaysia and Chinese. To use your own material:
+
+1. Put the photo in `stories/`, landscape 3:2, about 960 by 640 pixels, and set `"photo"` to its path.
+2. Add a `"credit"`, such as `"Family photo, 1994"`. Without one, the caption says the picture comes from this 3D world.
+3. Put a recording in `stories/` as an MP3 and add `"audio": "stories/my-recording.mp3"`. For one recording per language, use `"audio": {"en": "...", "ms": "...", "zh": "..."}`. A **Listen** button then appears, and the music waits while it plays.
 
 ## Run it yourself
 
@@ -92,6 +110,11 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `signals.js` | Traffic lights and street lamps |
 | `cny.js` | Lunar New Year: lanterns, dragon joss sticks, family and visitors, the decorated car, songs |
 | `fireworks.js` | New Year countdown and fireworks |
+| `stories.js`, `stories/` | Stories at the landmarks: words, pictures and recordings |
+| `tour.js` | The 30-second tour |
+| `photo.js` | Photo mode and the card for sharing or saving a picture |
+| `hunt.js` | The kampung hunt and its badge |
+| `share.jpg` | The picture shown when the link is shared |
 | `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
 | `train.js` | The old diesel train and its sounds |
 | `crossing.js` | Barriers, lights and bell at the railway crossing |

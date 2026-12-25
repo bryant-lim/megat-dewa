@@ -1,0 +1,74 @@
+{
+ "Ah Gong House": {
+  "photo": "stories/ah-gong-house.webp",
+  "near": 80,
+  "text": {
+   "en": "This is my old house, and the place where every ride begins. I lived in Megat Dewa about 30 years ago. Look for the red tractor under the porch, the old couple on the bench and the water lilies in the pond beside the house.",
+   "ms": "Inilah rumah lama saya, tempat setiap perjalanan bermula. Saya tinggal di Megat Dewa kira-kira 30 tahun dahulu. Cari traktor merah di bawah anjung, pasangan tua di atas bangku dan bunga teratai di kolam sebelah rumah.",
+   "zh": "这是我的老家，每一次旅程都从这里开始。大约三十年前，我住在 Megat Dewa。找找看：屋檐下的红色拖拉机、长凳上的老夫妻，还有屋旁池塘里的睡莲。"
+  }
+ },
+ "SJK(C) Pei Min": {
+  "photo": "stories/pei-min.webp",
+  "near": 110,
+  "text": {
+   "en": "My primary school, in Padang Sera. You can ride here from Ah Gong House: follow the main road past the paddy fields and go in through the front gate.",
+   "ms": "Sekolah rendah saya, di Padang Sera. Anda boleh mengayuh ke sini dari Rumah Ah Gong: ikut jalan besar, melalui sawah padi, lalu masuk melalui pintu pagar depan.",
+   "zh": "我的小学，在 Padang Sera。你可以从阿公的家骑车过来：沿着大路，经过稻田，再从正门进去。"
+  }
+ },
+ "Keng Heng Beow 慶興廟": {
+  "photo": "stories/keng-heng-beow.webp",
+  "near": 80,
+  "text": {
+   "en": "The temple in Padang Sera. Dragons wind around the porch columns and stone lions guard the gate. At Lunar New Year the empty yard fills with lanterns, giant dragon joss sticks and people.",
+   "ms": "Tokong di Padang Sera. Naga melingkari tiang anjung dan singa batu mengawal pintu pagar. Pada Tahun Baru Cina, halaman yang kosong dipenuhi tanglung, colok naga gergasi dan orang ramai.",
+   "zh": "Padang Sera 的庆兴庙。龙盘绕在门廊的柱子上，石狮守着大门。农历新年时，空旷的庙埕挂满灯笼，点起巨大的龙香，也聚满了人。"
+  }
+ },
+ "Wat Boonyaram": {
+  "photo": "stories/wat-boonyaram.webp",
+  "near": 120,
+  "text": {
+   "en": "A Thai Buddhist temple in Padang Sera. Its name is written in Thai on the wall by the road: วัดบุญญาราม. Go through the gate to find the halls, the pond and the clipped trees inside.",
+   "ms": "Wat Buddha Thai di Padang Sera. Namanya ditulis dalam tulisan Thai di dinding tepi jalan: วัดบุญญาราม. Masuk melalui pintu gerbang untuk melihat dewan, kolam dan pokok hiasan di dalam.",
+   "zh": "Padang Sera 的泰国佛寺。路边的墙上用泰文写着它的名字：วัดบุญญาราม。穿过牌楼，里面有殿堂、池塘和修剪过的树。"
+  }
+ },
+ "K106 Railway Bridge": {
+  "photo": "stories/k106-bridge.webp",
+  "near": 70,
+  "text": {
+   "en": "The K106 climbs over the railway here, right beside Ah Gong House. From the top you can see paddy fields on both sides, watch the trains pass underneath, and spot Alor Setar Tower 22 km to the south.",
+   "ms": "Jalan K106 merentasi landasan kereta api di sini, betul-betul di sebelah Rumah Ah Gong. Dari atas, anda boleh melihat sawah padi di kedua-dua belah, kereta api lalu di bawah, dan Menara Alor Setar 22 km ke selatan.",
+   "zh": "K106 公路在这里跨过铁路，就在阿公的家旁边。站在桥顶，两边都是稻田，火车从桥下经过，还能望见南边 22 公里外的亚罗士打塔。"
+  }
+ },
+ "Masjid Jame' Assalam": {
+  "photo": "stories/masjid-assalam.webp",
+  "near": 90,
+  "text": {
+   "en": "The mosque of Megat Dewa, about 250 metres from Ah Gong House. Look for its white domes and two minarets beside the paddy fields.",
+   "ms": "Masjid di Megat Dewa, kira-kira 250 meter dari Rumah Ah Gong. Cari kubah putih dan dua menaranya di tepi sawah padi.",
+   "zh": "Megat Dewa 的清真寺，离阿公的家大约 250 米。稻田旁的白色圆顶和两座宣礼塔就是它。"
+  }
+ },
+ "Hui Car Paint Workshop": {
+  "photo": "stories/hui-workshop.webp",
+  "near": 70,
+  "text": {
+   "en": "The family workshop on Jalan Kodiang. There is a swing outside the porch, with a tree and flower pots beside it. The yard is wide, so this is where we have our barbecue, by the round table in front of the red shrine.",
+   "ms": "Bengkel keluarga di Jalan Kodiang. Ada buaian di luar anjung, dengan pokok dan pasu bunga di sebelahnya. Halamannya luas, jadi di sinilah kami berbarbeku, dekat meja bulat di hadapan tokong kecil merah.",
+   "zh": "Jalan Kodiang 上的家庭喷漆厂。门廊外有一架秋千，旁边是树和花盆。院子很宽敞，我们常在红色神龛前的圆桌旁烧烤。"
+  }
+ },
+ "Bukit Mok Cun": {
+  "photo": "stories/bukit-mok-cun.webp",
+  "near": 110,
+  "text": {
+   "en": "A limestone hill that people come to hike. Start at the big sign and follow the dirt trail through the trees. It ends at a lookout with a bench, just below the cliff.",
+   "ms": "Bukit batu kapur yang menjadi tempat mendaki. Mula dari papan tanda besar dan ikut denai tanah melalui pokok-pokok. Ia berakhir di tempat meninjau dengan bangku, betul-betul di bawah tebing.",
+   "zh": "大家常来健行的石灰岩山。从大招牌出发，沿着林间的泥路往上走，终点是悬崖下的观景台，那里有一张长凳。"
+  }
+ }
+}
