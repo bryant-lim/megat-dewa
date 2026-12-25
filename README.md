@@ -105,6 +105,14 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `mill.js`, `places.js`, `landmarks.js` and the rest | Landmarks |
 | `tex/` | Surface textures |
 
+## Author
+
+Bryant Lim
+
+## License
+
+The code is released under the [MIT License](LICENSE), © 2026 Bryant Lim. The map data, photos and libraries listed below keep their own licenses. In particular, the map data in `world.json` comes from OpenStreetMap and stays under the ODbL.
+
 ## Credits
 
 - Map data: © OpenStreetMap contributors (ODbL)
