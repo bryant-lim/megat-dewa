@@ -20,9 +20,9 @@ const PHOTO={on:false,wide:false,rider:true,yaw:.6,pitch:-.13,d:5,shot:null,h:nu
   try{await document.fonts.load('700 60px Outfit')}catch(e){}
   const u=w/1080,m=54*u,o=g.createLinearGradient(0,h-300*u,0,h);o.addColorStop(0,'#0a050800');o.addColorStop(1,'#0a0508d0');g.fillStyle=o;g.fillRect(0,h-300*u,w,300*u);g.strokeStyle='#ffdc8c';g.lineWidth=4*u;g.strokeRect(24*u,24*u,w-48*u,h-48*u);
   const F='Outfit,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif',at=this.h.place();g.textBaseline='alphabetic';g.fillStyle='#ffdc8c';g.font=`700 ${74*u}px ${F}`;g.fillText('Megat Dewa',m,h-100*u);g.fillStyle='#fff';g.font=`500 ${32*u}px ${F}`;g.fillText(at?`${tr(at)}, Kedah`:'Kedah, Malaysia',m,h-54*u,w*.52);
-  g.textAlign='right';g.font=`500 ${28*u}px ${F}`;g.fillText('megatdewa.creativatestudio.my',w-m,h-54*u,w*.42);this.show(c,'megat-dewa',tr('Your picture'))},
+  g.textAlign='right';g.font=`500 ${28*u}px ${F}`;g.fillText('megatdewa.aidaya.my',w-m,h-54*u,w*.42);this.show(c,'megat-dewa',tr('Your picture'))},
  // one card for photos and for the hunt badge
  show(c,name,title){const{$,tr}=this.h;c.toBlob(b=>{if(!b){this.h.say(tr('That picture did not work. Try again.'));return}this.shut();this.shot={b,name:name+'.jpg',u:URL.createObjectURL(b)};const f=new File([b],this.shot.name,{type:'image/jpeg'});let s=false;try{s=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}this.shot.f=f;$('ii').src=this.shot.u;$('ii').alt=title;$('it').textContent=title;$('ia').hidden=!s;$('in').hidden=!this.h.touch;$('pic').hidden=false;this.h.veil();$('ix').focus({preventScroll:true})},'image/jpeg',.92)},
- share(){const s=this.shot;if(s)navigator.share({files:[s.f],title:'Megat Dewa',text:'https://megatdewa.creativatestudio.my/'}).catch(e=>{if(e.name!=='AbortError')this.save()})},
+ share(){const s=this.shot;if(s)navigator.share({files:[s.f],title:'Megat Dewa',text:'https://megatdewa.aidaya.my/'}).catch(e=>{if(e.name!=='AbortError')this.save()})},
  save(){const s=this.shot;if(!s)return;const a=document.createElement('a');a.href=s.u;a.download=s.name;document.body.append(a);a.click();a.remove()},
  shut(){const s=this.shot;this.shot=null;if(s)URL.revokeObjectURL(s.u);this.h.$('ii').removeAttribute('src');this.h.$('pic').hidden=true;this.h.veil()}};

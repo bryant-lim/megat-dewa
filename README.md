@@ -6,7 +6,7 @@ Ride the bicycle, or get off and walk, right in your browser. In English, Bahasa
 
 ![Riding past Ah Gong House, with the K106 railway bridge on the right](docs/ah-gong-house.jpg)
 
-**[Play it here](https://megatdewa.creativatestudio.my/)**
+**[Play it here](https://megatdewa.aidaya.my/)**
 
 ## Places to find
 

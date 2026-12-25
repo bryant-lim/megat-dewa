@@ -2,7 +2,7 @@
 // The counting is done by GoatCounter (goatcounter.com): no cookies, and no IP addresses kept.
 // code: 'mysite' for mysite.goatcounter.com. While it is empty nothing is sent and nothing is shown.
 // page: the name this site is counted under, so other sites on the same account stay out of the number.
-const COUNTER={code:'creativatestudio',page:'/megat-dewa',home:'megatdewa.creativatestudio.my',
+const COUNTER={code:'creativatestudio',page:'/megat-dewa',home:'megatdewa.aidaya.my',
  // copies of the page, test runs and robots are not visits
  real(){return location.hostname===this.home&&self===top&&!navigator.webdriver},
  async run(){if(!this.code||!this.real())return;const u='https://'+this.code+'.goatcounter.com/',q=new URLSearchParams({p:this.page,t:document.title,r:document.referrer,s:screen.width,rnd:Math.random().toString(36).slice(2,7)});
