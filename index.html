@@ -131,6 +131,9 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 @media(pointer:coarse) and (orientation:portrait){#where{max-width:42vw;top:calc(62px + var(--t))}#spd{left:calc(16px + var(--sl));bottom:calc(154px + var(--b));transform:none}}
 @media(max-height:560px){.lang{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#drawer,#fade{transition:none!important}}
+/* visitor counter, on the first page only */
+#vc{position:fixed;z-index:2;right:calc(20px + env(safe-area-inset-right,0px));top:calc(18px + var(--t));margin:0;display:flex;align-items:center;gap:6px;color:#fff;font-size:15px;text-shadow:0 1px 8px #000b;pointer-events:none}#vc[hidden],#start[hidden]~#vc{display:none}#vc .i{width:19px;height:19px}#vc b{font-weight:600;font-variant-numeric:tabular-nums}
+@media(orientation:portrait){#vc{right:auto;left:calc(20px + env(safe-area-inset-left,0px))}}
 /* tour, photos and the hunt */
 #hud.cine>*{display:none!important}
 #lr{position:absolute;left:calc(20px + var(--sl));top:calc(148px + var(--t));display:flex;gap:7px;align-items:flex-start;pointer-events:none}#hud #lr button{position:static}
@@ -204,6 +207,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <label>Go to<select id="to"></select></label>
 <button id="go" disabled>Loading map</button>
 <p class="note" id="gb" hidden></p><p class="note touch">Left thumb: move. Right thumb: buttons. Change mode any time in the menu.</p></div></section>
+<p id="vc" hidden><svg class="i" aria-hidden="true"><use href="#i-view"/></svg><b></b> <span>visits</span></p>
 <div id="scrim" hidden></div><div id="sc2" hidden></div>
 <section id="tour" hidden><p id="tl2"></p><div class="bar2"><i id="tb2"></i></div><button id="tk"><span>Skip</span></button></section>
 <section id="photo" hidden><div id="ps"><div id="pf"><i id="pl2"></i><p>Megat Dewa</p></div></div><p id="pn" class="touch">Drag to turn. Pinch to move closer.</p><div id="pc"><button id="pw"><span>Wide</span></button><button id="pr"><span>Hide rider</span></button><button id="pt" aria-label="Take the picture"><i></i></button><button id="px"><span>Close</span></button></div></section>
@@ -229,6 +233,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <div class="l n"><p lang="en">Nothing happens? Turn off rotation lock.</p><p lang="ms">Tiada apa berlaku? Matikan kunci putaran.</p><p lang="zh-Hans">没有反应？请关闭方向锁定。</p></div>
 <button id="skip"><span lang="en">Roam upright</span><span lang="ms">Jelajah menegak</span><span lang="zh-Hans">竖屏继续</span></button></div>
 <script src="lang.js"></script>
+<script src="counter.js"></script>
 <script>
 // the landmarks behind the start screen: they take turns, and a place picked in the lists shows its own picture
 const COVER={go(){const big=!matchMedia('(pointer:coarse)').matches,S=[['mok','Bukit Mok Cun',8,57],['wat','Wat Boonyaram',100,100],['mas',"Masjid Jame' Assalam",100,85],['khb','Keng Heng Beow 慶興廟',25,64],['pei','SJK(C) Pei Min',48,73]],box=document.getElementById('cover'),two=box.querySelectorAll('i'),cap=document.getElementById('cn'),st=document.getElementById('start');let at=-1,face=0,want=0,tm=0;

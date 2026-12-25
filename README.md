@@ -64,6 +64,16 @@ Live radio (Melody FM) is under **Menu > Music source**. It uses the station's o
 - **Photo mode.** Turn the camera round the rider, choose tall or wide, and take a framed picture to share or save.
 - **Kampung hunt.** Ten things are hidden around the map. Get close and look at one to collect it. Find all ten for a badge. Your progress stays in your own browser.
 
+## Visitor counter
+
+The first page can show how many visits the site has had. [GoatCounter](https://www.goatcounter.com) does the counting. It uses no cookies and does not keep IP addresses. To switch it on:
+
+1. Make a free GoatCounter account and choose a site code.
+2. In its settings, turn on **Allow adding visitor counts on your website**.
+3. Put the code in `counter.js`, as `code:'your-code'`.
+
+While the code is empty, nothing is sent and nothing is shown. Coming back within 8 hours counts as the same visit, and the number refreshes every few hours. Add `?ref=facebook` to a link you share to see how many visits it brought.
+
 ## Run it yourself
 
 There is nothing to build. Serve the folder with any web server:
@@ -103,6 +113,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `tour.js` | The 30-second tour |
 | `photo.js` | Photo mode and the card for sharing or saving a picture |
 | `hunt.js` | The kampung hunt and its badge |
+| `counter.js` | Visitor counter on the first page |
 | `share.jpg` | The picture shown when the link is shared |
 | `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
 | `train.js` | The old diesel train and its sounds |

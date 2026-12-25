@@ -30,7 +30,7 @@ const MS={
 // tour, photos and the hunt: [English, Chinese, Bahasa Malaysia]
 for(const[e,z,m]of[
 ['Photo','拍照','Gambar'],['Kampung hunt','甘榜寻宝','Pemburuan kampung'],
-['Skip','跳过','Langkau'],['Play the 30-second tour','播放 30 秒导览','Mainkan lawatan 30 saat'],
+['Skip','跳过','Langkau'],['visits','次访问','lawatan'],['visit','次访问','lawatan'],['Play the 30-second tour','播放 30 秒导览','Mainkan lawatan 30 saat'],
 ['Wide','横幅','Lebar'],['Tall','直幅','Tegak'],['Hide rider','隐藏人物','Sorok watak'],['Show rider','显示人物','Tunjuk watak'],['Drag to turn. Pinch to move closer.','拖动可转向，双指可拉近。','Seret untuk pusing. Cubit untuk dekat.'],['Your picture','你的照片','Gambar anda'],['That picture did not work. Try again.','这张没拍成，请再试一次。','Gambar itu tidak menjadi. Cuba lagi.'],['Share','分享','Kongsi'],['Save','保存','Simpan'],['You can also press and hold the picture to save it.','也可以长按图片来保存。','Anda juga boleh tekan lama pada gambar untuk menyimpannya.'],
 ['See my badge','查看我的徽章','Lihat lencana saya'],['Your badge','你的徽章','Lencana anda'],['Found','已找到','Dijumpai'],['Found: {0}. {1} of {2}','找到：{0}（{1}/{2}）','Dijumpai: {0}. {1}/{2}'],['You found all {0}! Your badge is ready.','{0} 样全部找到！徽章已准备好。','Semua {0} dijumpai! Lencana anda sudah siap.'],['Found all {0} hidden things','找齐 {0} 样隐藏的东西','Menjumpai semua {0} benda tersembunyi'],['You found everything. Here is your badge.','全部找到了，这是你的徽章。','Semuanya sudah dijumpai. Ini lencana anda.'],['Get close to each one and look at it. Found {0} of {1}.','走近并看着它，就算找到。已找到 {0}/{1}。','Dekati setiap satu dan pandang ke arahnya. Dijumpai {0}/{1}.'],
 ['Red tractor','红色拖拉机','Traktor merah'],['It rests under the porch of Ah Gong House.','它停在阿公的家的屋檐下。','Ia berehat di bawah anjung Rumah Ah Gong.'],
