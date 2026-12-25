@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Free Roam in Megat Dewa</title>
+<link rel="canonical" href="https://megatdewa.creativatestudio.my/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Free Roam in Megat Dewa">
+<meta property="og:title" content="Free Roam in Megat Dewa"><meta property="og:url" content="https://megatdewa.creativatestudio.my/">
+<meta property="og:description" content="My hometown in Kedah, rebuilt in 3D. Walk, ride or drive past the paddy fields, temples, my old school and Ah Gong House.">
+<meta property="og:image" content="https://megatdewa.creativatestudio.my/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ah Gong House and a cream Beetle beside the K106 bridge at sunset"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="An open-world 3D bicycle ride through Megat Dewa and Padang Sera in Kedah, Malaysia, built from real map data. Pick a guy or girl rider, then roam in first or third person past paddy fields, kampung houses, canals, mosques, temples and limestone hills. Follows Malaysian time for day and night, with rain, traffic, villagers, flying birds, labelled places, route guidance, low to high graphics, and keyboard, mouse and touch controls. Cycling simulator, virtual hometown.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Overpass:wght@700;900&display=swap" rel="stylesheet">
@@ -125,6 +131,28 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 @media(pointer:coarse) and (orientation:portrait){#where{max-width:42vw;top:calc(62px + var(--t))}#spd{left:calc(16px + var(--sl));bottom:calc(154px + var(--b));transform:none}}
 @media(max-height:560px){.lang{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#drawer,#fade{transition:none!important}}
+/* visitor counter, on the first page only */
+#vc{position:fixed;z-index:2;right:calc(20px + env(safe-area-inset-right,0px));top:calc(18px + var(--t));margin:0;display:flex;align-items:center;gap:6px;color:#fff;font-size:15px;text-shadow:0 1px 8px #000b;pointer-events:none}#vc[hidden],#start[hidden]~#vc{display:none}#vc .i{width:19px;height:19px}#vc b{font-weight:600;font-variant-numeric:tabular-nums}
+@media(orientation:portrait){#vc{right:auto;left:calc(20px + env(safe-area-inset-left,0px))}}
+/* tour, photos and the hunt */
+#hud.cine>*{display:none!important}
+#lr{position:absolute;left:calc(20px + var(--sl));top:calc(148px + var(--t));display:flex;gap:7px;align-items:flex-start;pointer-events:none}#hud #lr button{position:static}
+#tools #hb{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}#hb .i{width:22px;height:22px}#tools #hb.near{background:var(--amb);border-color:var(--amb);color:#15100a;animation:hbn 1.3s ease-in-out infinite}@keyframes hbn{50%{box-shadow:0 0 0 6px #f2ab3f55}}
+#sc2{position:fixed;inset:0;z-index:4;background:#0a171266;cursor:pointer}.pop{z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,calc(100% - 28px));max-height:calc(100% - 20px);display:flex;flex-direction:column;overflow:hidden}.pop header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;flex:none}.pop h2{font-size:21px}.pop p{margin:0}
+#hd,#ib{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px 20px calc(16px + var(--b))}
+.act{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--padi);min-height:48px;padding:0 20px;margin-top:14px}.act.two{background:#fff;border:2px solid var(--line)}.act .i{width:22px;height:22px}
+#hl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}#hl li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:56px;padding:7px 0;border-top:1px solid #e6ece8}#hl i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Outfit,sans-serif;background:#e8eeea;color:#41544a}#hl .got i{background:var(--padi);color:var(--ink)}#hl b{font-weight:500;font-size:15px;line-height:1.3}#hl .got b{font-weight:700}#hl span{font-size:14px;color:#41544a;white-space:nowrap}
+#ib{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}#ii{max-height:min(66vh,560px);max-width:min(100%,460px);border-radius:8px;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#ib>div{display:flex;flex-direction:column;gap:10px;width:200px}#ib .act{margin:0;width:100%}#pic{width:max-content;max-width:calc(100% - 28px)}
+#tour,#photo{position:fixed;inset:0;z-index:3;color:#fff}#tour{pointer-events:none;background:linear-gradient(#0a050800 62%,#0a0508b0)}#tl2{position:absolute;left:calc(clamp(18px,4.5vw,64px) + env(safe-area-inset-left,0px));right:170px;bottom:calc(clamp(26px,7vh,60px) + var(--b));margin:0;font-size:clamp(24px,4vw,44px);font-weight:600;line-height:1.1;text-wrap:balance;text-shadow:0 2px 18px #0009}
+.bar2{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff30}#tb2{display:block;height:100%;background:#ffb765;transform:scaleX(0);transform-origin:0 0}#tk{position:absolute;right:calc(clamp(18px,4vw,56px) + env(safe-area-inset-right,0px));bottom:calc(clamp(24px,6vh,54px) + var(--b));pointer-events:auto;min-height:50px;padding:0 26px;border-radius:99px;background:#0c1113c0;border:1px solid #ffffff66;color:#fff;font-weight:600}
+#ps{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;cursor:grab;touch-action:none}#ps:active{cursor:grabbing}#pf{position:relative;box-shadow:0 0 0 200vmax #0a0f0c9c;outline:2px solid #ffdc8c}#pf p{position:absolute;left:5%;bottom:4%;margin:0;color:#ffdc8c;font-size:clamp(17px,3.4vh,30px);font-weight:700;text-shadow:0 1px 10px #000a}#pl2{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#pl2.go{animation:pfl .45s ease-out}@keyframes pfl{0%{opacity:.9}100%{opacity:0}}
+#pc{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;width:118px}#pc button{background:#0c1113d9;border:1px solid #ffffff3d;color:#fff;border-radius:10px;font-size:15px;font-weight:600;min-height:46px;width:100%;padding:0 8px;line-height:1.15}#pc #pt{width:72px;height:72px;border-radius:50%;background:#fff;border:0;padding:0;display:grid;place-items:center;box-shadow:0 4px 18px #0008}#pt i{width:58px;height:58px;border-radius:50%;border:3px solid #15100a}#pc #pt:active{background:#ffdc8c}
+#pn{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));top:calc(14px + var(--t));margin:0;font-size:14px;max-width:150px;pointer-events:none;color:#ffffffd8}
+@media(orientation:portrait),(max-width:600px){#pc{right:0;left:0;top:auto;bottom:calc(16px + var(--b));transform:none;flex-direction:row;justify-content:center;width:auto;gap:9px;padding:0 10px}#pc button{width:auto;flex:1 1 0}#pc #pt{flex:none;order:0}#pn{max-width:none}#hl{grid-template-columns:1fr}#tl2{right:130px}}
+@media(max-height:430px){.pop header{padding:5px 8px 5px 18px}.pop h2{font-size:19px}#hd,#ib{padding-top:12px;padding-bottom:calc(10px + var(--b))}#pc{gap:8px}#pc #pt{width:64px;height:64px}#pt i{width:51px;height:51px}#pc button{min-height:44px}#ii{max-height:calc(100vh - 92px)}}
+@media(pointer:coarse){#lr{left:calc(12px + var(--sl));top:calc(106px + var(--t))}#hud #lr button{font-size:13px;min-height:44px;padding:0 11px}#hb span{font-size:13px}}
+@media(pointer:coarse) and (orientation:portrait){#lr{flex-direction:column}#hud #av{top:calc(208px + var(--t))}}
+@media(prefers-reduced-motion:reduce){#tools #hb.near,#pl2.go{animation:none!important}}
 #seth{user-select:none;-webkit-user-select:none;touch-action:manipulation}
 </style></head><body>
 <canvas id="view" aria-label="3D view from the bicycle"></canvas>
@@ -145,14 +173,16 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <symbol id="i-fast" viewBox="0 0 24 24"><path d="m6 12.500 6-6 6 6M6 18.500l6-6 6 6"/></symbol>
 <symbol id="i-wheelie" viewBox="0 0 24 24"><g transform="rotate(-32 5.700 16) translate(-.6 2.600)"><circle cx="5.700" cy="16" r="3.700"/><circle cx="18.300" cy="16" r="3.700"/><path d="M5.700 16 9.500 9h6l2.800 7M9.500 9l3 7H5.700M12.500 16l3-7-.8-2.500H17M8 9h3"/></g></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><path d="M3.500 8h3.700l1.500-2.500h6.600L16.800 8h3.700v11h-17z"/><circle cx="12" cy="13.200" r="3.500"/></symbol>
+<symbol id="i-hunt" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.300 15.300 5.200 5.200M10.500 7.300l1 2.100 2.200.3-1.600 1.600.4 2.300-2-1.100-2 1.100.4-2.300-1.600-1.600 2.200-.3z"/></symbol>
 <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 2v5M8 9.500h8l-1.500 3.500h-5zM9.500 9.500 10.500 7h3l1 2.500M10.800 13 10 21.500M13.200 13l.8 8.500M8 21.500h8"/></symbol></defs></svg>
 <div id="hud" hidden>
  <button id="mini" aria-label="Open the map"><canvas width="248" height="248"></canvas></button>
  <div id="where"><b id="pl"></b><span id="rd"></span><span id="dist"></span><span id="ds" hidden><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M4 1.500v17h2v-6.500h10.500L14 7l2.500-5H6v-.5z"/></svg><span></span><b></b></span></div>
- <button id="pb" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 1a6.5 6.5 0 0 0-6.5 6.5C3.5 12.3 10 19 10 19s6.5-6.700 6.5-11.500A6.5 6.5 0 0 0 10 1zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Places</span><kbd>P</kbd></button>
+ <div id="lr"><button id="pb" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 1a6.5 6.5 0 0 0-6.5 6.5C3.5 12.3 10 19 10 19s6.5-6.700 6.5-11.500A6.5 6.5 0 0 0 10 1zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Places</span><kbd>P</kbd></button></div>
  <button id="av" aria-pressed="false" hidden><svg class="i" aria-hidden="true"><use href="#i-tower"/></svg><b>Alor Setar Tower</b><span id="avt">Zoom in</span><kbd>Z</kbd></button>
  <div id="am" aria-hidden="true" hidden><b>Alor Setar Tower</b></div>
- <div id="tools"><span id="fnd"></span><div id="lb"><button id="lg" aria-label="Language" aria-expanded="false" aria-controls="lm"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span id="ln">EN</span></button><fieldset id="lm" data-k="lang" aria-label="Language" hidden><button data-v="en" lang="en">English</button><button data-v="ms" lang="ms">Bahasa Malaysia</button><button data-v="zh" lang="zh-Hans">中文</button></fieldset></div><button id="st" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+ <div id="tools"><span id="fnd"></span><button id="pho" aria-label="Photo" title="Photo (F)"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></button><button id="hb" aria-label="Kampung hunt" title="Kampung hunt (H)"><svg class="i" aria-hidden="true"><use href="#i-hunt"/></svg><span id="hn">0/10</span></button><div id="lb"><button id="lg" aria-label="Language" aria-expanded="false" aria-controls="lm"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span id="ln">EN</span></button><fieldset id="lm" data-k="lang" aria-label="Language" hidden><button data-v="en" lang="en">English</button><button data-v="ms" lang="ms">Bahasa Malaysia</button><button data-v="zh" lang="zh-Hans">中文</button></fieldset></div><button id="st" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
  <div id="gd" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><b></b></div>
  <div id="spd"><i id="tl"></i><b id="kmh">0</b> <span id="ku">km/h</span><em id="gr"></em><i id="tr2"></i></div>
  <div id="tb" hidden><p><b id="tt"></b><span id="tw" role="status"></span></p><button id="tg"><span>Go there</span><kbd>T</kbd></button><button id="tx" aria-label="Close">×</button></div>
@@ -177,11 +207,17 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <label>Go to<select id="to"></select></label>
 <button id="go" disabled>Loading map</button>
 <p class="note" id="gb" hidden></p><p class="note touch">Left thumb: move. Right thumb: buttons. Change mode any time in the menu.</p></div></section>
-<div id="scrim" hidden></div>
+<p id="vc" hidden><svg class="i" aria-hidden="true"><use href="#i-view"/></svg><b></b> <span>visits</span></p>
+<div id="scrim" hidden></div><div id="sc2" hidden></div>
+<section id="tour" hidden><p id="tl2"></p><div class="bar2"><i id="tb2"></i></div><button id="tk"><span>Skip</span></button></section>
+<section id="photo" hidden><div id="ps"><div id="pf"><i id="pl2"></i><p>Megat Dewa</p></div></div><p id="pn" class="touch">Drag to turn. Pinch to move closer.</p><div id="pc"><button id="pw"><span>Wide</span></button><button id="pr"><span>Hide rider</span></button><button id="pt" aria-label="Take the picture"><i></i></button><button id="px"><span>Close</span></button></div></section>
+<section id="hunt" class="card pop" role="dialog" aria-labelledby="ht" hidden><header><h2 id="ht">Kampung hunt</h2><button id="hx">Close</button></header><div id="hd"><p id="hp"></p><button id="hg" class="act" hidden><span>See my badge</span></button><ul id="hl"></ul></div></section>
+<section id="pic" class="card pop" role="dialog" aria-labelledby="it" hidden><header><h2 id="it"></h2><button id="ix">Close</button></header><div id="ib"><img id="ii" alt=""><div><button id="ia" class="act"><span>Share</span></button><button id="is" class="act two"><span>Save</span></button><p class="note" id="in">You can also press and hold the picture to save it.</p></div></div></section>
 <section id="set" class="card" hidden><header><h2 id="seth">Settings</h2><button id="sx">Close</button></header><div class="body">
 <fieldset data-k="mode" class="mode"><legend>Mode</legend><button data-v="ride"><svg class="i" aria-hidden="true"><use href="#i-bike"/></svg><span>Ride</span></button><button data-v="drive"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><span>Drive</span></button><button data-v="walk"><svg class="i" aria-hidden="true"><use href="#i-walk"/></svg><span>Walk</span></button></fieldset>
 <fieldset data-k="lang"><legend>Language</legend><button data-v="en" lang="en">English</button><button data-v="ms" lang="ms">Bahasa Malaysia</button><button data-v="zh" lang="zh-Hans">中文</button></fieldset>
 <fieldset data-k="gfx"><legend>Graphics</legend><button data-v="low">Low</button><button data-v="med">Medium</button><button data-v="high">High</button></fieldset>
+<button id="ta" style="border:2px solid var(--line)">Play the 30-second tour</button>
 <label>Time of day<select id="tm"><option value="live">Live, Malaysian time</option><option value="7.6">Morning</option><option value="12.8">Midday</option><option value="18.9">Sunset</option><option value="21.5">Night</option></select></label>
 <label>Weather<select id="wx"><option value="live">Live, Kedah weather</option><option value="clear">Clear</option><option value="cloud">Cloudy</option><option value="rain">Rain</option></select></label><p class="note" id="wn"></p>
 <label>Go to<select id="to2"></select></label>
@@ -197,6 +233,7 @@ kbd{font:700 12px/1 Outfit,sans-serif;display:inline-grid;place-items:center;min
 <div class="l n"><p lang="en">Nothing happens? Turn off rotation lock.</p><p lang="ms">Tiada apa berlaku? Matikan kunci putaran.</p><p lang="zh-Hans">没有反应？请关闭方向锁定。</p></div>
 <button id="skip"><span lang="en">Roam upright</span><span lang="ms">Jelajah menegak</span><span lang="zh-Hans">竖屏继续</span></button></div>
 <script src="lang.js"></script>
+<script src="counter.js"></script>
 <script>
 // the landmarks behind the start screen: they take turns, and a place picked in the lists shows its own picture
 const COVER={go(){const big=!matchMedia('(pointer:coarse)').matches,S=[['mok','Bukit Mok Cun',8,57],['wat','Wat Boonyaram',100,100],['mas',"Masjid Jame' Assalam",100,85],['khb','Keng Heng Beow 慶興廟',25,64],['pei','SJK(C) Pei Min',48,73]],box=document.getElementById('cover'),two=box.querySelectorAll('i'),cap=document.getElementById('cn'),st=document.getElementById('start');let at=-1,face=0,want=0,tm=0;
@@ -206,7 +243,7 @@ st.addEventListener('change',e=>{const n=S.findIndex(s=>s[1]===e.target.value);i
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // photo textures first, then the game. A picture that fails is replaced by flat grey.
-window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','grass.js','rider.js','driver.js','folk.js','autos.js','beetle.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','menara.js','places.js','signals.js','mok.js','train.js','crossing.js','cny.js','fireworks.js','music.js','radio.js','lifts.js','world.js','nav.js','game.js'];let n=0;
+window.IMG={};(async()=>{const go=document.getElementById('go'),lite=matchMedia('(pointer:coarse)').matches,L=['grass','grass_n','asphalt','asphalt_n','mud','dirt','paving','walls','leaf','rice','env'].concat(lite?[]:'walls_n'),F=['film.js','models.js','grass.js','rider.js','driver.js','folk.js','autos.js','beetle.js','landmarks.js','workshop.js','assalam.js','smk.js','peimin.js','wat.js','kengheng.js','tokwan.js','bridge.js','mill.js','menara.js','places.js','signals.js','mok.js','train.js','crossing.js','tour.js','photo.js','hunt.js','cny.js','fireworks.js','music.js','radio.js','lifts.js','world.js','nav.js','game.js'];let n=0;
 // fetch the code, the map and the rider alongside the photos, so they are ready when their turn comes
 const pre=(as,h)=>{const l=document.createElement('link');l.rel='preload';l.as=as;l.href=h;if(as==='fetch')l.crossOrigin='anonymous';document.head.appendChild(l)};F.forEach(f=>pre('script',f));pre('fetch','world.json');
 let who='guy';try{who=JSON.parse(localStorage.getItem('mdbike')||'{}').cfg.who||who}catch(e){}pre('fetch',`rider-${who==='girl'?'girl':'guy'}.json`);
