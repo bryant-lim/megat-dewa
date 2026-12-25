@@ -14,6 +14,20 @@ float nt=1.-dy;c+=cl*nt*(vec3(1.,.80,.50)*(.05+.55*pod)+vec3(3.,.10,.04)*step(15
       m.matrixAutoUpdate=true;scene.add(m)},
     // keeps its true bearing from wherever you stand, drawn in by the same rule as the far hills, so Gunung Jerai stays behind it
     tick(cam,h,rain,T){if(!m)return;const dx=X-cam.position.x,dz=Z-cam.position.z,d=Math.hypot(dx,dz),k=(5000+3300*(1-Math.exp(-(d-5000)/14000)))/d;m.position.set(cam.position.x+dx*k,cam.position.y*(1-k)-12*k,cam.position.z+dz*k);m.scale.setScalar(k*BIG);u.hz.value.copy(h.hz.value);u.sn.value.copy(h.sn.value);u.sc.value.copy(h.sc.value);u.dy.value=h.dy.value;u.tt.value=T;u.cl.value=Math.max(0,1-rain*2.2);m.visible=u.cl.value>0},
+    // brown viewpoint board on the southern wall at the crown, readable from both directions; the arrow points to the tower
+    board(W,scene){const{mt,flat}=W.km,k=BR.mc+9,a=BR.pos(k,1),b=BR.pos(k,-1),s=a[1]>b[1]?1:-1,p=BR.pos(k,s*(BR.w+.35)),dx=p[3],dz=-p[2],c=BR.pos(k,1.5),y=W.ground(c[0],c[1],99).y,G=new THREE.Group(),q=new Kit(),st=[.62,.64,.66],w=3.3,h=1.85,cy=3.45,ox=dx<0?.75:-.75;/* leans away from the traffic */
+      G.position.set(p[0],y,p[1]);G.rotation.y=Math.atan2(dx,dz);
+      for(const x of[-.35,.35])q.add(flat,new THREE.CylinderGeometry(.05,.05,cy-h/2-1.3,10),M4(x+ox*.35,(cy-h/2+1.4)/2,0),st);
+      q.b(flat,ox*.35,1.5,0,1,.05,.36,st);q.b(flat,ox,cy-h/2,0,w,h,.12,[.30,.31,.32]);
+      const face=right=>canvasTex(1080,600,(g,W2,H2)=>{const F='Overpass,Outfit,Arial,sans-serif',X=right?0:210;g.fillStyle='#f4f1ea';g.fillRect(0,0,W2,H2);g.fillStyle='#6b3a1c';g.beginPath();g.moveTo(14,14);g.lineTo(W2-14,14);g.lineTo(W2-14,H2-14);g.lineTo(14,H2-14);g.fill();
+        g.fillStyle='#f4f1ea';g.textBaseline='alphabetic';g.textAlign='left';const t=(s,x,y,px,wt,m)=>{g.font=`${wt} ${px}px ${F}`;g.fillText(s,x,y,m)};
+        t('VIEWPOINT',X+205,124,84,700,600);t('Menara',X+205,262,140,900,620);t('Alor Setar',X+205,402,140,900,620);t('22 km',X+205,546,118,900);
+        // the tower
+        g.save();g.translate(X+118,0);g.beginPath();g.moveTo(-5,70);g.lineTo(5,70);g.lineTo(9,190);g.lineTo(26,206);g.lineTo(54,236);g.lineTo(58,268);g.lineTo(22,300);g.lineTo(20,480);g.lineTo(38,540);g.lineTo(-38,540);g.lineTo(-20,480);g.lineTo(-22,300);g.lineTo(-58,268);g.lineTo(-54,236);g.lineTo(-26,206);g.lineTo(-9,190);g.fill();g.fillStyle='#6b3a1c';g.fillRect(-50,244,100,10);g.restore();
+        // the arrow, towards the south
+        g.save();g.translate(right?958:122,300);if(!right)g.scale(-1,1);g.beginPath();g.moveTo(-78,-24);g.lineTo(6,-24);g.lineTo(6,-74);g.lineTo(88,0);g.lineTo(6,74);g.lineTo(6,24);g.lineTo(-78,24);g.fill();g.restore()});
+      for(const f of[-1,1]){const tx=face((f<0)===(dx>0)),m=new THREE.Mesh(new THREE.PlaneGeometry(w-.02,h-.02),new THREE.MeshLambertMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.24}));m.position.set(ox,cy,f*.066);if(f<0)m.rotation.y=Math.PI;G.add(m)}
+      q.into(G);scene.add(G);W.sites.push({g:G,x:p[0],z:p[1],r:700})},
     get seen(){return !!m&&m.visible},
     // a point on the tower, by its height in metres, as a direction to look in
     at3(o,h){return o.set(X,BIG*h-12,Z)},
