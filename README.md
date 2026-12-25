@@ -98,6 +98,8 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `film.js` | Lighting, clouds and haze |
 | `models.js`, `autos.js` | Trees, people, cars and motorbikes |
 | `tokwan.js`, `bridge.js` | Ah Gong House and the K106 bridge |
+| `grass.js` | Grass and young padi near the rider |
+| `menara.js` | Alor Setar Tower on the far southern skyline |
 | `mill.js`, `places.js`, `landmarks.js` and the rest | Landmarks |
 | `tex/` | Surface textures |
 

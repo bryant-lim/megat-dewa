@@ -29,7 +29,7 @@ function mokBuild(W,scene,cars){const K=W.km,{mt,R,LG,plas,conc,flat,brick}=K,r=
   // ---- the slopes
   {const n=MOK.n+1,g=MOK.g,p=[],nr=[],ix=[],h=(i,j)=>g[clamp(j,0,n-1)*n+clamp(i,0,n-1)];for(let j=0;j<n;j++)for(let i=0;i<n;i++){p.push(MOK.x0+i*4,h(i,j)-(h(i,j)<.02?.05:0),MOK.z0+j*4);const a=h(i-1,j)-h(i+1,j),b=h(i,j-1)-h(i,j+1),l=Math.hypot(a,8,b);nr.push(a/l,8/l,b/l)}
    for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const k=j*n+i,q=k+n;if(g[k]+g[k+1]+g[q]+g[q+1]>.02)ix.push(k,q,k+1,k+1,q,q+1)}
-   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));o.setIndex(ix);const m=new THREE.Mesh(o,W.groundM);m.receiveShadow=true;far.add(m)}
+   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));o.setIndex(ix);const m=new THREE.Mesh(o,W.groundM);m.renderOrder=3;m.receiveShadow=true;far.add(m)}
   // ---- the block: bulging walls over a narrower foot, bedding ledges, upright flutes, a domed top
   const rockT=canvasTex(1024,1024,(g,w,h)=>{R(g,'#cfcac0',0,0,w,h);for(let i=0;i<70;i++){const y=r()*h,t=2+r()*9;g.globalAlpha=.10+r()*.22;R(g,r()<.6?'#6d665b':'#f4ecdc',0,y,w,t);g.globalAlpha=1}
      g.lineCap='round';for(let i=0;i<150;i++){const x=r()*w,y=r()*h,l=60+r()*330,a=r();R(g,LG(g,0,y,0,y+l,[0,`rgba(${a<.55?'58,56,54':'236,228,214'},0)`],[.25,`rgba(${a<.55?'58,56,54':'236,228,214'},${.12+r()*.34})`],[1,'rgba(70,66,60,0)']),x,y,3+r()*22,l)}
