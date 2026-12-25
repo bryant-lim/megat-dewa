@@ -66,11 +66,13 @@ Live radio (Melody FM) is under **Menu > Music source**. It uses the station's o
 
 ## Visitor counter
 
-The first page can show how many visits the site has had. [GoatCounter](https://www.goatcounter.com) does the counting. It uses no cookies and does not keep IP addresses. To switch it on:
+The first page can show how many visits the site has had. [GoatCounter](https://www.goatcounter.com) does the counting. It uses no cookies and does not keep IP addresses. To set it up:
 
 1. Make a free GoatCounter account and choose a site code.
 2. In its settings, turn on **Allow adding visitor counts on your website**.
 3. Put the code in `counter.js`, as `code:'your-code'`.
+
+If you copy this project, change the code to your own, and `home` to your own address.
 
 While the code is empty, nothing is sent and nothing is shown. Coming back within 8 hours counts as the same visit, and the number refreshes every few hours. Add `?ref=facebook` to a link you share to see how many visits it brought.
 
