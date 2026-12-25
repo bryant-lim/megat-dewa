@@ -2,7 +2,7 @@
 
 A tribute to my hometown, Megat Dewa in Kedah, Malaysia, where I lived about 30 years ago. I'm trying to bring it back to life, for the nostalgia: the kampung roads, the paddy fields, the school, the temples, and the old house.
 
-Ride the bicycle, or get off and walk, right in your browser. In English or 中文.
+Ride the bicycle, or get off and walk, right in your browser. In English, Bahasa Malaysia or 中文.
 
 ![Riding past Ah Gong House, with the K106 railway bridge on the right](docs/ah-gong-house.jpg)
 
@@ -40,7 +40,7 @@ The roads and most building positions come from real map data. The four traffic-
 | N | Music on or off |
 | T | Call a train |
 
-The **中文 / EN** button at the top switches language. Choose **Ride, Drive or Walk** on the first page, or later under **Menu**. The **Places** button opens a list of landmarks. Pick one to go there straight away.
+The **EN / BM / 中文** button at the top opens the list of languages: English, Bahasa Malaysia and 中文. Choose **Ride, Drive or Walk** on the first page, or later under **Menu**. The **Places** button opens a list of landmarks. Pick one to go there straight away.
 
 On a phone, turn it sideways and use the on-screen joystick and buttons. Choose Low graphics if it feels slow.
 
