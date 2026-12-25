@@ -87,6 +87,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `world.js`, `world.json`, `hills.json` | Terrain, roads, buildings and map data |
 | `rider.js`, `rider-guy.json`, `rider-girl.json` | The bicycle and riders |
 | `beetle.js` | The car you can drive, and its engine sound |
+| `driver.js` | What the driver's hands and feet do: steering, gears, handbrake, pedals |
 | `folk.js`, `folk.json` | Villagers |
 | `signals.js` | Traffic lights and street lamps |
 | `cny.js` | Lunar New Year: lanterns, dragon joss sticks, family and visitors, the decorated car, songs |
@@ -100,7 +101,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `models.js`, `autos.js` | Trees, people, cars and motorbikes |
 | `tokwan.js`, `bridge.js` | Ah Gong House and the K106 bridge |
 | `grass.js` | Grass and young padi near the rider |
-| `menara.js` | Alor Setar Tower on the far southern skyline |
+| `menara.js` | Alor Setar Tower on the far southern skyline, its sign and viewpoint on the K106 bridge |
 | `mill.js`, `places.js`, `landmarks.js` and the rest | Landmarks |
 | `tex/` | Surface textures |
 

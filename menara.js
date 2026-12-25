@@ -28,6 +28,9 @@ float nt=1.-dy;c+=cl*nt*(vec3(1.,.80,.50)*(.05+.55*pod)+vec3(3.,.10,.04)*step(15
         g.save();g.translate(right?958:122,300);if(!right)g.scale(-1,1);g.beginPath();g.moveTo(-78,-24);g.lineTo(6,-24);g.lineTo(6,-74);g.lineTo(88,0);g.lineTo(6,74);g.lineTo(6,24);g.lineTo(-78,24);g.fill();g.restore()});
       for(const f of[-1,1]){const tx=face((f<0)===(dx>0)),m=new THREE.Mesh(new THREE.PlaneGeometry(w-.02,h-.02),new THREE.MeshLambertMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.24}));m.position.set(ox,cy,f*.066);if(f<0)m.rotation.y=Math.PI;G.add(m)}
       q.into(G);scene.add(G);W.sites.push({g:G,x:p[0],z:p[1],r:700})},
+    // the stopping place on the crown: left lane heading south, looking at the tower
+    place(W){const yw=k=>{const p=BR.pos(k,0),q=BR.pos(k+8,0);return Math.atan2(p[0]-q[0],p[1]-q[1])},f=Math.cos(yw(BR.mc-8))<0?1:-1,at=k=>{const p=BR.pos(k,1.5),q=BR.pos(k,-1.5),y=yw(k-4)+(f>0?0:Math.PI),L=[-Math.cos(y),Math.sin(y)];return((p[0]-q[0])*L[0]+(p[1]-q[1])*L[1]>0?p:q).slice(0,2).concat(y)},st=at(BR.mc-11*f);
+      W.places.push({n:'Alor Setar Tower viewpoint',k:'x',x:st[0],z:st[1],st,look:Math.atan2(st[0]-X,st[1]-Z),top:14.5,nb:true,br:true})},
     get seen(){return !!m&&m.visible},
     // a point on the tower, by its height in metres, as a direction to look in
     at3(o,h){return o.set(X,BIG*h-12,Z)},

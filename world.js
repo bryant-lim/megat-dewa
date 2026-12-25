@@ -146,7 +146,7 @@ diffuseColor.rgb=c*mix(1.,.80,wet);diffuseColor.rgb=pow(max(diffuseColor.rgb,vec
   {const h=WSHOP.at(0,6);W.places.push({n:'Hui Car Paint Workshop',k:'h',x:h[0],z:h[1]})}
   {const p=W.places.find(p=>/Pei Min/.test(p.n)),a=PM.at(4,9);p.x=a[0];p.z=a[1];p.top=16.5;p.nb=true}
   W.places=W.places.filter(p=>p.n!=='慶興廟');{const p=W.places.find(p=>p.n==='庆兴庙'),a=KH.at(2,18.5);Object.assign(p,{n:'Keng Heng Beow 慶興廟',x:a[0],z:a[1],top:13,nb:true})}{const p=W.places.find(p=>p.n==='Wat Boonyaram');p.nb=true}
-  {const a=BR.pos(BR.mc+14,0);W.places.push({n:'K106 Railway Bridge',k:'x',x:a[0],z:a[1],top:12,nb:true})}{const a=OH.at(-12,20);W.places.push({n:'Ah Gong House',k:'x',x:a[0],z:a[1],go:[1326,1113],st:[1280.8,1126.7,-1.08],top:9,nb:true})}{const a=ML.at(36,-10);W.places.push({n:'Megat Dewa Rice Mill',k:'x',x:a[0],z:a[1],go:[1662,961],st:[1628,977,-1.09],top:33,nb:true})}
+  {const a=BR.pos(BR.mc+14,0);W.places.push({n:'K106 Railway Bridge',k:'x',x:a[0],z:a[1],top:12,nb:true,br:true})}MENARA.place(W);{const a=OH.at(-12,20);W.places.push({n:'Ah Gong House',k:'x',x:a[0],z:a[1],go:[1326,1113],st:[1280.8,1126.7,-1.08],top:9,nb:true})}{const a=ML.at(36,-10);W.places.push({n:'Megat Dewa Rice Mill',k:'x',x:a[0],z:a[1],go:[1662,961],st:[1628,977,-1.09],top:33,nb:true})}
   W.places.push({n:"Masjid Jame' Assalam",k:'m',x:MJ.x,z:MJ.z,top:27});placesList(W);mokPlace(W);
   floors(W);brGround(W);MOK.hooks(W);LX.hooks(W);
   landmarks(W,scene);smkBuild(W,scene);W.names=D.names;W.RG=RG;W.BG=BG;return W}
