@@ -42,7 +42,7 @@ for(const[e,z,m]of[
 ['Joss paper burner','金炉','Tempat bakar kertas sembahyang'],['A little pagoda in the yard of Keng Heng Beow.','庆兴庙庙埕里的一座小塔。','Pagoda kecil di halaman Keng Heng Beow.'],
 ['Rock garden pond','石景池塘','Kolam taman batu'],['Still water ringed with stones, inside Wat Boonyaram.','Wat Boonyaram 里，被石头围绕的一池静水。','Air tenang dikelilingi batu, di dalam Wat Boonyaram.'],
 ['Garden swing','秋千','Buaian taman'],['Somewhere to sit outside the car paint workshop.','喷漆厂门外可以坐下的地方。','Tempat duduk di luar bengkel cat kereta.'],
-['Making a wish','许愿中','Sedang berhajat'],['Your number','你的号码','Nombor anda'],['Your number is {0}','你的号码是 {0}','Nombor anda ialah {0}'],['Just for fun. It is a random number.','纯属娱乐，号码是随机的。','Sekadar suka-suka. Nombor ini rawak.'],['Stand up','起身','Bangun'],
+['Making a wish','许愿中','Sedang berhajat'],['Your number','你的号码','Nombor anda'],['Your number is {0}','你的号码是 {0}','Nombor anda ialah {0}'],['Just for fun. It is a random number.','纯属娱乐，号码是随机的。','Sekadar suka-suka. Nombor ini rawak.'],['Stand up','起身','Bangun'],['Get out','下车','Keluar'],['Get off','下车','Turun'],['Bicycle','脚车','Basikal'],['Car','车子','Kereta'],
 ['The lookout','观景台','Tempat meninjau'],['Follow the trail on Bukit Mok Cun until it ends.','沿着 Bukit Mok Cun 的山路走到尽头。','Ikut denai Bukit Mok Cun sampai ke hujung.']]){ZH[e]=z;MS[e]=m}
 const TL={zh:ZH,ms:MS},HTML={en:'en',zh:'zh-Hans',ms:'ms'};
 let LANG='en';const known=k=>k in ZH||k in MS,tr=(s,...a)=>{let t=(TL[LANG]||{})[s]||s;a.forEach((v,i)=>t=t.replace('{'+i+'}',v));return t};
