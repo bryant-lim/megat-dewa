@@ -133,6 +133,22 @@ function buildRig(){
         set(4+i*4,lim(sh,k.k.clone().sub(sh),k.N));set(5+i*4,lim(k.k,k.e.clone().sub(k.k),k.N));
         const hj=v3(...b.hp).applyQuaternion(QP).add(H),an=v3(0,0,0),[pt,yw]=DRIVER.foot(i,an),l=ik(hj,an,TH,SH,v3(s*(i?.20:.14),1,-.25));set(6+i*4,lim(hj,l.k.clone().sub(hj),l.N));set(7+i*4,lim(l.k,l.e.clone().sub(l.k),l.N));feet[i].position.copy(l.e);feet[i].quaternion.setFromEuler(eu.set(pt,yw,0))});
       ease(dt);const k=dt?Math.min(1,dt*12):1;eye.x+=(PH.x-eye.x)*k;eye.y+=(PH.y+.045-eye.y)*k;eye.z+=(PH.z-.06-eye.z)*k},
+    // down on both knees with joined hands. k: 0 standing, 1 kneeling. p: hands together 0..1. b: how deep the bow is 0..1
+    kneel(dt,k,p,b){tm+=dt;foot=0;if(!D)return;const S=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},U=(a,c)=>S((k-a)/(c-a)),br=Math.sin(tm*1.6);
+      // right foot back, right knee down, then the left one follows
+      const r1=U(0,.34),dn=U(.12,.62),l1=U(.60,.96),H=v3(.012*Math.sin(Math.PI*k),lerp(.925,.505,dn)-b*.075+br*.0015,lerp(.02,.115,dn)+b*.13),LN=-.02-.16*Math.sin(Math.PI*clamp(k,0,1))-b*.80+br*.005;
+      const an=[v3(.115,.088+.06*Math.sin(Math.PI*r1),lerp(.03,.50,r1)),v3(-.115,.088+.10*Math.sin(Math.PI*l1),lerp(.03,.50,l1))],pit=[-1.18*U(.10,.55),-1.18*l1];
+      const QP=new THREE.Quaternion().setFromEuler(eu.set(LN*.55,0,0)),QS=new THREE.Quaternion().setFromEuler(eu.set(LN*.8,0,0)),QC=new THREE.Quaternion().setFromEuler(eu.set(LN,0,0)),PS=v3(0,.12,0).applyQuaternion(QP).add(H),PC=v3(0,.16,0).applyQuaternion(QS).add(PS),PH=v3(0,.302,-.012).applyQuaternion(QC).add(PC);
+      set(0,cm(H,QP));set(1,cm(PS,QS));set(2,cm(PC,QC));set(3,cm(PH,new THREE.Quaternion().setFromEuler(eu.set(LN*1.05-.20*p,0,0))));
+      [1,-1].forEach((s,i)=>{const n=i?'L':'R',B=D.bind[n],sh=v3(B.sh[0],B.sh[1]-.28,B.sh[2]).applyQuaternion(QC).add(PC);
+        // hanging at the side, or palm to palm in front of the chest
+        const dr=(q,x)=>v3(x,-Math.cos(q),-Math.sin(q)).normalize().applyQuaternion(QC),w0=sh.clone().addScaledVector(dr(.04,s*.13),UA).addScaledVector(dr(.24,s*.03),FA),f=v3(-s*.02,.86,-.50).normalize(),w1=v3(s*.026,.045,-.235).applyQuaternion(QC).add(PC),q=S(p),wr=w0.lerp(w1,q);wr.z-=.10*Math.sin(Math.PI*q);
+        const r=ik(sh,wr,UA,FA,v3(s*lerp(.35,.75,q),lerp(-.15,-.8,q),lerp(1,.35,q)).applyQuaternion(QC));set(4+i*4,lim(sh,r.k.clone().sub(sh),r.N));set(5+i*4,lim(r.k,r.e.clone().sub(r.k),r.N));
+        const z=r.k.clone().sub(r.e).normalize().lerp(f.negate().applyQuaternion(QC),q).normalize(),y=v3(s,0,.15*(1-q)).applyQuaternion(QC);y.addScaledVector(z,-y.dot(z)).normalize();hands[i].quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V3().crossVectors(y,z),y,z));hands[i].position.copy(r.e).sub(v3(-s*.001,.004,.100).applyQuaternion(hands[i].quaternion));
+        // the ball of the foot stays on the ground as the heel comes up
+        an[i].y+=.128*Math.sin(-pit[i])*.92-.05*(1-Math.cos(pit[i]));const hj=v3(...B.hp).applyQuaternion(QP).add(H),l=ik(hj,an[i],TH,SH,v3(s*.10,.1,-1));set(6+i*4,lim(hj,l.k.clone().sub(hj),l.N));set(7+i*4,lim(l.k,l.e.clone().sub(l.k),l.N));feet[i].position.copy(l.e);feet[i].quaternion.setFromEuler(eu.set(pit[i],-s*.08,0))});
+      ease(dt);eye.set(PH.x,PH.y+.05,PH.z-.07)},
+    hands,
     // drives getting on and off; returns the speed the rider can reach at this moment
     want(dt,go,br,v){if(v>3.2&&mode!=='ride')this.seat();
       if(mode==='stand'){if(go){mode='mount';mt=0;ang=Math.PI}return go?0:null}

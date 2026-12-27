@@ -44,7 +44,7 @@ The roads and most building positions come from real map data. The four traffic-
 
 The **EN / BM / 中文** button at the top opens the list of languages: English, Bahasa Malaysia and 中文. Choose **Ride, Drive or Walk** on the first page, or later under **Menu**. The **Places** button opens a list of landmarks. Pick one to go there straight away.
 
-On a phone, turn it sideways and use the on-screen joystick and buttons. Choose Low graphics if it feels slow.
+On a phone, turn it sideways and use the on-screen joystick and buttons. **Get out** leaves the car and **Get off** leaves the bicycle. On foot, **Bicycle** and **Car** take you back, or call them over. Choose Low graphics if it feels slow.
 
 You can cycle, walk or drive. The cream Beetle waits near where you start and stays where you leave it. Traffic keeps to the left, and so should you. The car reaches about 90 km/h on the open road, or a little more with Shift.
 
@@ -62,6 +62,7 @@ Live radio (Melody FM) is under **Menu > Music source**. It uses the station's o
 
 - **30-second tour.** It plays on your first visit and shows six places. Skip it any time, or play it again from the menu.
 - **Photo mode.** Turn the camera round the rider, choose tall or wide, and take a framed picture to share or save.
+- **Make a wish.** Walk up to the red shrine at Hui Car Paint Workshop. Your character kneels, bows three times and makes a wish, then a random four-digit number appears. Tap to skip ahead. It is just for fun.
 - **Kampung hunt.** Ten things are hidden around the map. Get close and look at one to collect it. Find all ten for a badge. Your progress stays in your own browser.
 
 ## Visitor counter
@@ -115,6 +116,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `tour.js` | The 30-second tour |
 | `photo.js` | Photo mode and the card for sharing or saving a picture |
 | `hunt.js` | The kampung hunt and its badge |
+| `wish.js` | The wish at the red shrine and its number |
 | `counter.js` | Visitor counter on the first page |
 | `share.jpg` | The picture shown when the link is shared |
 | `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
