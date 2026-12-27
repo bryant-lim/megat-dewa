@@ -62,6 +62,7 @@ Live radio (Melody FM) is under **Menu > Music source**. It uses the station's o
 
 - **30-second tour.** It plays on your first visit and shows six places. Skip it any time, or play it again from the menu.
 - **Photo mode.** Turn the camera round the rider, choose tall or wide, and take a framed picture to share or save.
+- **Make a wish.** Walk up to the red shrine at Hui Car Paint Workshop. Your character kneels, bows three times and makes a wish, then a random four-digit number appears. Tap to skip ahead. It is just for fun.
 - **Kampung hunt.** Ten things are hidden around the map. Get close and look at one to collect it. Find all ten for a badge. Your progress stays in your own browser.
 
 ## Visitor counter
@@ -115,6 +116,7 @@ Please share only photos you took or have permission to use, and avoid ones that
 | `tour.js` | The 30-second tour |
 | `photo.js` | Photo mode and the card for sharing or saving a picture |
 | `hunt.js` | The kampung hunt and its badge |
+| `wish.js` | The wish at the red shrine and its number |
 | `counter.js` | Visitor counter on the first page |
 | `share.jpg` | The picture shown when the link is shared |
 | `music.js`, `radio.js`, `lang.js` | Background music, live radio, Chinese text |
