@@ -1,4 +1,4 @@
-// The red shrine in the yard of Hui Car Paint Workshop. Walk up to it and the visitor kneels, bows three times,
+// 求Datuk公: the red Datuk Gong shrine in the yard of Hui Car Paint Workshop. Walk up to it and the visitor kneels, bows three times,
 // makes a wish, and is given a number of four digits. The number is drawn at random and means nothing.
 const WISH={on:false,ph:'',t:0,k:0,p:0,b:0,wait:0,armed:true,num:'',shown:-1,h:null,
  WALK:2.2,DOWN:1.9,BOW:1.25,HOPE:1.7,DIGIT:.62,UP:1.7,
@@ -22,7 +22,7 @@ const WISH={on:false,ph:'',t:0,k:0,p:0,b:0,wait:0,armed:true,num:'',shown:-1,h:n
   if(this.ph==='walk'){const X=this.o[0]-P.x,Z=this.o[1]-P.z,d=Math.hypot(X,Z),q=Math.min(1.1,d*4),near=d<.05,w=near?this.yaw:Math.atan2(-X,-Z),e=Math.atan2(Math.sin(w-P.face),Math.cos(w-P.face)),a=Math.max(-4.5*dt,Math.min(4.5*dt,e));P.face+=a;tn=dt?a/dt:0;
     if(!near&&Math.abs(e)<1.2){mx=X/d*q;mz=Z/d*q;P.x+=mx*dt;P.z+=mz*dt}if(near&&Math.abs(e)<.03||T>this.WALK+1.5){P.x=this.o[0];P.z=this.o[1];P.face=this.yaw;rig.snap(0,0,.5);this.go('down')}}
   else if(this.ph==='down'){this.k=T/this.DOWN;this.p=T/.9;if(this.k>=1)this.go('bow')}
-  else if(this.ph==='bow'){this.say(tr('Making a wish'));const n=T/this.BOW;this.b=n<3?Math.pow(Math.sin(Math.PI*(n%1)),1.5):0;if(n>=3)this.go('hope')}
+  else if(this.ph==='bow'){this.say('求Datuk公');const n=T/this.BOW;this.b=n<3?Math.pow(Math.sin(Math.PI*(n%1)),1.5):0;if(n>=3)this.go('hope')}
   else if(this.ph==='hope'){this.b=.22*S(T/.5)*(1-S((T-this.HOPE+.4)/.4));if(T>this.HOPE){this.go('draw');this.h.$('wish').classList.add('num');this.say(tr('Your number'));this.h.tone(196,1.6,.09,'sine',188)}}
   else if(this.ph==='draw'){const E=this.h.$('win').children,n=Math.min(4,Math.floor(T/this.DIGIT));for(let i=0;i<4;i++){if(i<n){if(this.shown<i){this.shown=i;E[i].textContent=this.num[i];E[i].className='set';this.h.tone([784,880,1047,1319][i],.5,.06)}}else{const s=String(Math.floor(T*18+i*3.7)%10);if(E[i].textContent!==s)E[i].textContent=s}}
     if(n===4){this.go('done');this.h.$('wish').classList.add('done');this.h.$('wia').textContent=tr('Your number is {0}',this.num.split('').join(' '));this.h.$('wic').focus({preventScroll:true})}}
